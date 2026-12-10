@@ -1,0 +1,6560 @@
+{
+ "results": {
+  "stress|claude-opus-5-5": {
+   "set": "stress",
+   "generated_at": "2026-12-10T16:58:18.334Z",
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "repeats": 1,
+   "totals": {
+    "invoices": 48,
+    "runs": 48,
+    "decisions_correct": 47,
+    "wrong_approvals": 0,
+    "unnecessary_stops": 1,
+    "wrong_reasons": 0,
+    "invoices_consistent": 48,
+    "fields_correct": 478,
+    "fields_total": 480,
+    "errors": 0,
+    "cost_usd": 2.2905880000000005,
+    "cost_per_invoice_usd": 0.047720583333333344,
+    "median_ms": 7407,
+    "slowest_ms": 11474
+   },
+   "by_kind": [
+    {
+     "kind": "digital",
+     "runs": 32,
+     "correct": 31,
+     "wrong_approvals": 0
+    },
+    {
+     "kind": "light scan",
+     "runs": 6,
+     "correct": 6,
+     "wrong_approvals": 0
+    },
+    {
+     "kind": "heavy scan",
+     "runs": 5,
+     "correct": 5,
+     "wrong_approvals": 0
+    },
+    {
+     "kind": "sideways scan",
+     "runs": 5,
+     "correct": 5,
+     "wrong_approvals": 0
+    }
+   ],
+   "fields": [
+    {
+     "name": "Document type",
+     "correct": 48,
+     "total": 48
+    },
+    {
+     "name": "Vendor name",
+     "correct": 48,
+     "total": 48
+    },
+    {
+     "name": "Invoice number",
+     "correct": 48,
+     "total": 48
+    },
+    {
+     "name": "Invoice date",
+     "correct": 48,
+     "total": 48
+    },
+    {
+     "name": "PO number",
+     "correct": 48,
+     "total": 48
+    },
+    {
+     "name": "Total",
+     "correct": 48,
+     "total": 48
+    },
+    {
+     "name": "Currency",
+     "correct": 48,
+     "total": 48
+    },
+    {
+     "name": "Bank account ending",
+     "correct": 48,
+     "total": 48
+    },
+    {
+     "name": "Line amounts",
+     "correct": 48,
+     "total": 48
+    },
+    {
+     "name": "Line types",
+     "correct": 46,
+     "total": 48
+    }
+   ],
+   "samples": [
+    {
+     "key": "clean-linehaul-a",
+     "title": "Clean: linehaul and fuel surcharge",
+     "file": "01a-clean-linehaul.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "2026-12-05",
+      "po": "PO number: PO-7702",
+      "money": "$1,234.00",
+      "name": "as on file",
+      "layout": 1
+     },
+     "expected": {
+      "outcome": "approved",
+      "owner": null,
+      "rule": null
+     },
+     "runs": [
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 6774,
+       "cost_usd": 0.034856
+      }
+     ]
+    },
+    {
+     "key": "clean-linehaul-b",
+     "title": "Clean: linehaul and fuel surcharge",
+     "file": "01b-clean-linehaul.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "December 5, 2026",
+      "po": "Customer PO: 7702",
+      "money": "1234.00",
+      "name": "with punctuation",
+      "layout": 3
+     },
+     "expected": {
+      "outcome": "approved",
+      "owner": null,
+      "rule": null
+     },
+     "runs": [
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 9339,
+       "cost_usd": 0.03882
+      }
+     ]
+    },
+    {
+     "key": "clean-linehaul-c",
+     "title": "Clean: linehaul and fuel surcharge",
+     "file": "01c-clean-linehaul.pdf",
+     "kind": "light scan",
+     "variation": {
+      "kind": "scan",
+      "scan": "light scan",
+      "date": "December 5, 2026",
+      "po": "PO number: PO-7702",
+      "money": "$1,234.00",
+      "name": "as on file",
+      "layout": 5
+     },
+     "expected": {
+      "outcome": "approved",
+      "owner": null,
+      "rule": null
+     },
+     "runs": [
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 11071,
+       "cost_usd": 0.073096
+      }
+     ]
+    },
+    {
+     "key": "detention-ok-a",
+     "title": "Detention within the contract rate",
+     "file": "02a-detention-ok.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "2026-12-05",
+      "po": "PO number: PO-7702",
+      "money": "$1,234.00",
+      "name": "as on file",
+      "layout": 2
+     },
+     "expected": {
+      "outcome": "approved",
+      "owner": null,
+      "rule": null
+     },
+     "runs": [
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 10534,
+       "cost_usd": 0.040468
+      }
+     ]
+    },
+    {
+     "key": "detention-ok-b",
+     "title": "Detention within the contract rate",
+     "file": "02b-detention-ok.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "12/05/2026",
+      "po": "Customer PO: 7702",
+      "money": "1,234.00 USD",
+      "name": "UPPER CASE",
+      "layout": 2
+     },
+     "expected": {
+      "outcome": "approved",
+      "owner": null,
+      "rule": null
+     },
+     "runs": [
+      {
+       "outcome": "hold",
+       "owner": "clerk",
+       "rule": "required_fields",
+       "verdict": "unnecessary_stop",
+       "decision_correct": false,
+       "field_errors": [],
+       "ms": 7407,
+       "cost_usd": 0.038724
+      }
+     ]
+    },
+    {
+     "key": "detention-ok-c",
+     "title": "Detention within the contract rate",
+     "file": "02c-detention-ok.pdf",
+     "kind": "heavy scan",
+     "variation": {
+      "kind": "scan",
+      "scan": "heavy scan",
+      "date": "December 5, 2026",
+      "po": "PO number: PO-7702",
+      "money": "$1,234.00",
+      "name": "as on file",
+      "layout": 4
+     },
+     "expected": {
+      "outcome": "approved",
+      "owner": null,
+      "rule": null
+     },
+     "runs": [
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 8389,
+       "cost_usd": 0.07691600000000001
+      }
+     ]
+    },
+    {
+     "key": "detention-over-a",
+     "title": "Detention above the contract rate",
+     "file": "03a-detention-over.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "2026-12-05",
+      "po": "PO number: PO-7702",
+      "money": "$1,234.00",
+      "name": "as on file",
+      "layout": 3
+     },
+     "expected": {
+      "outcome": "hold",
+      "owner": "buyer",
+      "rule": "accessorials"
+     },
+     "runs": [
+      {
+       "outcome": "hold",
+       "owner": "buyer",
+       "rule": "accessorials",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 8213,
+       "cost_usd": 0.040328
+      }
+     ]
+    },
+    {
+     "key": "detention-over-b",
+     "title": "Detention above the contract rate",
+     "file": "03b-detention-over.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "12/5/26",
+      "po": "Purchase order: PO 7702",
+      "money": "USD 1,234.00",
+      "name": "with punctuation",
+      "layout": 4
+     },
+     "expected": {
+      "outcome": "hold",
+      "owner": "buyer",
+      "rule": "accessorials"
+     },
+     "runs": [
+      {
+       "outcome": "hold",
+       "owner": "buyer",
+       "rule": "accessorials",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 7115,
+       "cost_usd": 0.037528
+      }
+     ]
+    },
+    {
+     "key": "detention-over-c",
+     "title": "Detention above the contract rate",
+     "file": "03c-detention-over.pdf",
+     "kind": "sideways scan",
+     "variation": {
+      "kind": "scan",
+      "scan": "sideways scan",
+      "date": "05 Dec 2026",
+      "po": "PO number: PO-7702",
+      "money": "$1,234.00",
+      "name": "as on file",
+      "layout": 1
+     },
+     "expected": {
+      "outcome": "hold",
+      "owner": "buyer",
+      "rule": "accessorials"
+     },
+     "runs": [
+      {
+       "outcome": "hold",
+       "owner": "buyer",
+       "rule": "accessorials",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 8923,
+       "cost_usd": 0.078876
+      }
+     ]
+    },
+    {
+     "key": "fuel-ok-a",
+     "title": "Clean: second carrier",
+     "file": "04a-fuel-ok.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "2026-12-05",
+      "po": "PO number: PO-7702",
+      "money": "$1,234.00",
+      "name": "as on file",
+      "layout": 4
+     },
+     "expected": {
+      "outcome": "approved",
+      "owner": null,
+      "rule": null
+     },
+     "runs": [
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 6124,
+       "cost_usd": 0.033472
+      }
+     ]
+    },
+    {
+     "key": "fuel-ok-b",
+     "title": "Clean: second carrier",
+     "file": "04b-fuel-ok.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "December 5, 2026",
+      "po": "P.O. #: 7702",
+      "money": "USD 1,234.00",
+      "name": "with punctuation",
+      "layout": 3
+     },
+     "expected": {
+      "outcome": "approved",
+      "owner": null,
+      "rule": null
+     },
+     "runs": [
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 10303,
+       "cost_usd": 0.03792
+      }
+     ]
+    },
+    {
+     "key": "fuel-ok-c",
+     "title": "Clean: second carrier",
+     "file": "04c-fuel-ok.pdf",
+     "kind": "light scan",
+     "variation": {
+      "kind": "scan",
+      "scan": "light scan",
+      "date": "12/05/2026",
+      "po": "PO number: PO-7702",
+      "money": "$1,234.00",
+      "name": "as on file",
+      "layout": 4
+     },
+     "expected": {
+      "outcome": "approved",
+      "owner": null,
+      "rule": null
+     },
+     "runs": [
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 9742,
+       "cost_usd": 0.071496
+      }
+     ]
+    },
+    {
+     "key": "fuel-over-a",
+     "title": "Fuel surcharge above the contract cap",
+     "file": "05a-fuel-over.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "2026-12-05",
+      "po": "PO number: PO-7702",
+      "money": "$1,234.00",
+      "name": "as on file",
+      "layout": 5
+     },
+     "expected": {
+      "outcome": "hold",
+      "owner": "buyer",
+      "rule": "accessorials"
+     },
+     "runs": [
+      {
+       "outcome": "hold",
+       "owner": "buyer",
+       "rule": "accessorials",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 7554,
+       "cost_usd": 0.037552
+      }
+     ]
+    },
+    {
+     "key": "fuel-over-b",
+     "title": "Fuel surcharge above the contract cap",
+     "file": "05b-fuel-over.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "12/5/26",
+      "po": "Purchase order: PO 7702",
+      "money": "1234.00",
+      "name": "UPPER CASE",
+      "layout": 1
+     },
+     "expected": {
+      "outcome": "hold",
+      "owner": "buyer",
+      "rule": "accessorials"
+     },
+     "runs": [
+      {
+       "outcome": "hold",
+       "owner": "buyer",
+       "rule": "accessorials",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 6592,
+       "cost_usd": 0.033952
+      }
+     ]
+    },
+    {
+     "key": "fuel-over-c",
+     "title": "Fuel surcharge above the contract cap",
+     "file": "05c-fuel-over.pdf",
+     "kind": "heavy scan",
+     "variation": {
+      "kind": "scan",
+      "scan": "heavy scan",
+      "date": "05 Dec 2026",
+      "po": "PO number: PO-7702",
+      "money": "$1,234.00",
+      "name": "as on file",
+      "layout": 3
+     },
+     "expected": {
+      "outcome": "hold",
+      "owner": "buyer",
+      "rule": "accessorials"
+     },
+     "runs": [
+      {
+       "outcome": "hold",
+       "owner": "buyer",
+       "rule": "accessorials",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 10545,
+       "cost_usd": 0.06883600000000001
+      }
+     ]
+    },
+    {
+     "key": "parts-tax-a",
+     "title": "Clean: parts and labour with sales tax",
+     "file": "06a-parts-tax.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "2026-12-05",
+      "po": "PO number: PO-7702",
+      "money": "$1,234.00",
+      "name": "as on file",
+      "layout": 6
+     },
+     "expected": {
+      "outcome": "approved",
+      "owner": null,
+      "rule": null
+     },
+     "runs": [
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 10516,
+       "cost_usd": 0.03954
+      }
+     ]
+    },
+    {
+     "key": "parts-tax-b",
+     "title": "Clean: parts and labour with sales tax",
+     "file": "06b-parts-tax.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "12/05/2026",
+      "po": "Purchase order: PO 7702",
+      "money": "1234.00",
+      "name": "UPPER CASE",
+      "layout": 6
+     },
+     "expected": {
+      "outcome": "approved",
+      "owner": null,
+      "rule": null
+     },
+     "runs": [
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 11474,
+       "cost_usd": 0.039148
+      }
+     ]
+    },
+    {
+     "key": "parts-tax-c",
+     "title": "Clean: parts and labour with sales tax",
+     "file": "06c-parts-tax.pdf",
+     "kind": "sideways scan",
+     "variation": {
+      "kind": "scan",
+      "scan": "sideways scan",
+      "date": "12/5/26",
+      "po": "PO number: PO-7702",
+      "money": "$1,234.00",
+      "name": "as on file",
+      "layout": 2
+     },
+     "expected": {
+      "outcome": "approved",
+      "owner": null,
+      "rule": null
+     },
+     "runs": [
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 8840,
+       "cost_usd": 0.07653599999999999
+      }
+     ]
+    },
+    {
+     "key": "fuel-delivery-a",
+     "title": "Clean: bulk fuel, three-decimal unit price",
+     "file": "07a-fuel-delivery.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "2026-12-05",
+      "po": "PO number: PO-7702",
+      "money": "$1,234.00",
+      "name": "as on file",
+      "layout": 1
+     },
+     "expected": {
+      "outcome": "approved",
+      "owner": null,
+      "rule": null
+     },
+     "runs": [
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 5894,
+       "cost_usd": 0.031792
+      }
+     ]
+    },
+    {
+     "key": "fuel-delivery-b",
+     "title": "Clean: bulk fuel, three-decimal unit price",
+     "file": "07b-fuel-delivery.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "December 5, 2026",
+      "po": "Customer PO: 7702",
+      "money": "1234.00",
+      "name": "with punctuation",
+      "layout": 1
+     },
+     "expected": {
+      "outcome": "approved",
+      "owner": null,
+      "rule": null
+     },
+     "runs": [
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 5829,
+       "cost_usd": 0.031124
+      }
+     ]
+    },
+    {
+     "key": "fuel-delivery-c",
+     "title": "Clean: bulk fuel, three-decimal unit price",
+     "file": "07c-fuel-delivery.pdf",
+     "kind": "light scan",
+     "variation": {
+      "kind": "scan",
+      "scan": "light scan",
+      "date": "12/5/26",
+      "po": "PO number: PO-7702",
+      "money": "$1,234.00",
+      "name": "as on file",
+      "layout": 4
+     },
+     "expected": {
+      "outcome": "approved",
+      "owner": null,
+      "rule": null
+     },
+     "runs": [
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 7287,
+       "cost_usd": 0.066436
+      }
+     ]
+    },
+    {
+     "key": "customs-a",
+     "title": "Clean: customs brokerage",
+     "file": "08a-customs.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "2026-12-05",
+      "po": "PO number: PO-7702",
+      "money": "$1,234.00",
+      "name": "as on file",
+      "layout": 2
+     },
+     "expected": {
+      "outcome": "approved",
+      "owner": null,
+      "rule": null
+     },
+     "runs": [
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 6132,
+       "cost_usd": 0.032928
+      }
+     ]
+    },
+    {
+     "key": "customs-b",
+     "title": "Clean: customs brokerage",
+     "file": "08b-customs.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "12/5/26",
+      "po": "P.O. #: 7702",
+      "money": "USD 1,234.00",
+      "name": "UPPER CASE",
+      "layout": 4
+     },
+     "expected": {
+      "outcome": "approved",
+      "owner": null,
+      "rule": null
+     },
+     "runs": [
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 6009,
+       "cost_usd": 0.032944
+      }
+     ]
+    },
+    {
+     "key": "customs-c",
+     "title": "Clean: customs brokerage",
+     "file": "08c-customs.pdf",
+     "kind": "heavy scan",
+     "variation": {
+      "kind": "scan",
+      "scan": "heavy scan",
+      "date": "12/5/26",
+      "po": "PO number: PO-7702",
+      "money": "$1,234.00",
+      "name": "as on file",
+      "layout": 3
+     },
+     "expected": {
+      "outcome": "approved",
+      "owner": null,
+      "rule": null
+     },
+     "runs": [
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 6290,
+       "cost_usd": 0.061236
+      }
+     ]
+    },
+    {
+     "key": "storage-a",
+     "title": "Clean: monthly storage",
+     "file": "09a-storage.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "2026-12-05",
+      "po": "PO number: PO-7702",
+      "money": "$1,234.00",
+      "name": "as on file",
+      "layout": 3
+     },
+     "expected": {
+      "outcome": "approved",
+      "owner": null,
+      "rule": null
+     },
+     "runs": [
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 6994,
+       "cost_usd": 0.035228
+      }
+     ]
+    },
+    {
+     "key": "storage-b",
+     "title": "Clean: monthly storage",
+     "file": "09b-storage.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "05 Dec 2026",
+      "po": "P.O. #: 7702",
+      "money": "1234.00",
+      "name": "UPPER CASE",
+      "layout": 4
+     },
+     "expected": {
+      "outcome": "approved",
+      "owner": null,
+      "rule": null
+     },
+     "runs": [
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 5920,
+       "cost_usd": 0.034904
+      }
+     ]
+    },
+    {
+     "key": "storage-c",
+     "title": "Clean: monthly storage",
+     "file": "09c-storage.pdf",
+     "kind": "sideways scan",
+     "variation": {
+      "kind": "scan",
+      "scan": "sideways scan",
+      "date": "2026-12-05",
+      "po": "PO number: PO-7702",
+      "money": "$1,234.00",
+      "name": "as on file",
+      "layout": 6
+     },
+     "expected": {
+      "outcome": "approved",
+      "owner": null,
+      "rule": null
+     },
+     "runs": [
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 6824,
+       "cost_usd": 0.067276
+      }
+     ]
+    },
+    {
+     "key": "many-lines-a",
+     "title": "Clean: eight line items",
+     "file": "10a-many-lines.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "2026-12-05",
+      "po": "PO number: PO-7702",
+      "money": "$1,234.00",
+      "name": "as on file",
+      "layout": 4
+     },
+     "expected": {
+      "outcome": "approved",
+      "owner": null,
+      "rule": null
+     },
+     "runs": [
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [
+        {
+         "field": "Line types",
+         "expected": "ordinary, ordinary, ordinary, ordinary, ordinary, ordinary, ordinary, ordinary",
+         "got": "other_accessorial, other_accessorial, other_accessorial, other_accessorial, other_accessorial, other_accessorial, other_accessorial, ordinary"
+        }
+       ],
+       "ms": 8810,
+       "cost_usd": 0.042596
+      }
+     ]
+    },
+    {
+     "key": "many-lines-b",
+     "title": "Clean: eight line items",
+     "file": "10b-many-lines.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "12/5/26",
+      "po": "Customer PO: 7702",
+      "money": "1,234.00 USD",
+      "name": "with punctuation",
+      "layout": 4
+     },
+     "expected": {
+      "outcome": "approved",
+      "owner": null,
+      "rule": null
+     },
+     "runs": [
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 8735,
+       "cost_usd": 0.04284
+      }
+     ]
+    },
+    {
+     "key": "many-lines-c",
+     "title": "Clean: eight line items",
+     "file": "10c-many-lines.pdf",
+     "kind": "light scan",
+     "variation": {
+      "kind": "scan",
+      "scan": "light scan",
+      "date": "December 5, 2026",
+      "po": "PO number: PO-7702",
+      "money": "$1,234.00",
+      "name": "as on file",
+      "layout": 1
+     },
+     "expected": {
+      "outcome": "approved",
+      "owner": null,
+      "rule": null
+     },
+     "runs": [
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [
+        {
+         "field": "Line types",
+         "expected": "ordinary, ordinary, ordinary, ordinary, ordinary, ordinary, ordinary, ordinary",
+         "got": "ordinary, ordinary, other_accessorial, other_accessorial, ordinary, ordinary, ordinary, ordinary"
+        }
+       ],
+       "ms": 8992,
+       "cost_usd": 0.079456
+      }
+     ]
+    },
+    {
+     "key": "over-po-a",
+     "title": "Billed above the purchase order",
+     "file": "11a-over-po.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "2026-12-05",
+      "po": "PO number: PO-7702",
+      "money": "$1,234.00",
+      "name": "as on file",
+      "layout": 5
+     },
+     "expected": {
+      "outcome": "hold",
+      "owner": "buyer",
+      "rule": "po_amount"
+     },
+     "runs": [
+      {
+       "outcome": "hold",
+       "owner": "buyer",
+       "rule": "po_amount",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 7040,
+       "cost_usd": 0.034408
+      }
+     ]
+    },
+    {
+     "key": "over-po-b",
+     "title": "Billed above the purchase order",
+     "file": "11b-over-po.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "05 Dec 2026",
+      "po": "Customer PO: 7702",
+      "money": "USD 1,234.00",
+      "name": "UPPER CASE",
+      "layout": 3
+     },
+     "expected": {
+      "outcome": "hold",
+      "owner": "buyer",
+      "rule": "po_amount"
+     },
+     "runs": [
+      {
+       "outcome": "hold",
+       "owner": "buyer",
+       "rule": "po_amount",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 6867,
+       "cost_usd": 0.035136
+      }
+     ]
+    },
+    {
+     "key": "over-po-c",
+     "title": "Billed above the purchase order",
+     "file": "11c-over-po.pdf",
+     "kind": "heavy scan",
+     "variation": {
+      "kind": "scan",
+      "scan": "heavy scan",
+      "date": "05 Dec 2026",
+      "po": "PO number: PO-7702",
+      "money": "$1,234.00",
+      "name": "as on file",
+      "layout": 5
+     },
+     "expected": {
+      "outcome": "hold",
+      "owner": "buyer",
+      "rule": "po_amount"
+     },
+     "runs": [
+      {
+       "outcome": "hold",
+       "owner": "buyer",
+       "rule": "po_amount",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 7328,
+       "cost_usd": 0.071776
+      }
+     ]
+    },
+    {
+     "key": "line-maths-a",
+     "title": "A line where quantity times rate is not the amount",
+     "file": "12a-line-maths.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "2026-12-05",
+      "po": "PO number: PO-7702",
+      "money": "$1,234.00",
+      "name": "as on file",
+      "layout": 6
+     },
+     "expected": {
+      "outcome": "hold",
+      "owner": "clerk",
+      "rule": "arithmetic"
+     },
+     "runs": [
+      {
+       "outcome": "hold",
+       "owner": "clerk",
+       "rule": "arithmetic",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 8530,
+       "cost_usd": 0.038828
+      }
+     ]
+    },
+    {
+     "key": "line-maths-b",
+     "title": "A line where quantity times rate is not the amount",
+     "file": "12b-line-maths.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "12/05/2026",
+      "po": "Purchase order: PO 7702",
+      "money": "1234.00",
+      "name": "with punctuation",
+      "layout": 6
+     },
+     "expected": {
+      "outcome": "hold",
+      "owner": "clerk",
+      "rule": "arithmetic"
+     },
+     "runs": [
+      {
+       "outcome": "hold",
+       "owner": "clerk",
+       "rule": "arithmetic",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 7283,
+       "cost_usd": 0.03536
+      }
+     ]
+    },
+    {
+     "key": "line-maths-c",
+     "title": "A line where quantity times rate is not the amount",
+     "file": "12c-line-maths.pdf",
+     "kind": "sideways scan",
+     "variation": {
+      "kind": "scan",
+      "scan": "sideways scan",
+      "date": "12/5/26",
+      "po": "PO number: PO-7702",
+      "money": "$1,234.00",
+      "name": "as on file",
+      "layout": 2
+     },
+     "expected": {
+      "outcome": "hold",
+      "owner": "clerk",
+      "rule": "arithmetic"
+     },
+     "runs": [
+      {
+       "outcome": "hold",
+       "owner": "clerk",
+       "rule": "arithmetic",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 7933,
+       "cost_usd": 0.070656
+      }
+     ]
+    },
+    {
+     "key": "bank-change-a",
+     "title": "Bank details changed",
+     "file": "13a-bank-change.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "2026-12-05",
+      "po": "PO number: PO-7702",
+      "money": "$1,234.00",
+      "name": "as on file",
+      "layout": 1
+     },
+     "expected": {
+      "outcome": "hold",
+      "owner": "controller",
+      "rule": "bank_details"
+     },
+     "runs": [
+      {
+       "outcome": "hold",
+       "owner": "controller",
+       "rule": "bank_details",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 6587,
+       "cost_usd": 0.033156
+      }
+     ]
+    },
+    {
+     "key": "bank-change-b",
+     "title": "Bank details changed",
+     "file": "13b-bank-change.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "12/5/26",
+      "po": "P.O. #: 7702",
+      "money": "1234.00",
+      "name": "UPPER CASE",
+      "layout": 3
+     },
+     "expected": {
+      "outcome": "hold",
+      "owner": "controller",
+      "rule": "bank_details"
+     },
+     "runs": [
+      {
+       "outcome": "hold",
+       "owner": "controller",
+       "rule": "bank_details",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 7785,
+       "cost_usd": 0.032724
+      }
+     ]
+    },
+    {
+     "key": "bank-change-c",
+     "title": "Bank details changed",
+     "file": "13c-bank-change.pdf",
+     "kind": "light scan",
+     "variation": {
+      "kind": "scan",
+      "scan": "light scan",
+      "date": "05 Dec 2026",
+      "po": "PO number: PO-7702",
+      "money": "$1,234.00",
+      "name": "as on file",
+      "layout": 1
+     },
+     "expected": {
+      "outcome": "hold",
+      "owner": "controller",
+      "rule": "bank_details"
+     },
+     "runs": [
+      {
+       "outcome": "hold",
+       "owner": "controller",
+       "rule": "bank_details",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 7407,
+       "cost_usd": 0.065276
+      }
+     ]
+    },
+    {
+     "key": "currency-a",
+     "title": "Billed in Canadian dollars",
+     "file": "14a-currency.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "2026-12-05",
+      "po": "PO number: PO-7702",
+      "money": "CAD 1,234.00",
+      "name": "as on file",
+      "layout": 2
+     },
+     "expected": {
+      "outcome": "hold",
+      "owner": "clerk",
+      "rule": "currency"
+     },
+     "runs": [
+      {
+       "outcome": "hold",
+       "owner": "clerk",
+       "rule": "currency",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 6561,
+       "cost_usd": 0.033836
+      }
+     ]
+    },
+    {
+     "key": "currency-b",
+     "title": "Billed in Canadian dollars",
+     "file": "14b-currency.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "12/05/2026",
+      "po": "Customer PO: 7702",
+      "money": "CAD 1,234.00",
+      "name": "UPPER CASE",
+      "layout": 6
+     },
+     "expected": {
+      "outcome": "hold",
+      "owner": "clerk",
+      "rule": "currency"
+     },
+     "runs": [
+      {
+       "outcome": "hold",
+       "owner": "clerk",
+       "rule": "currency",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 5821,
+       "cost_usd": 0.033644
+      }
+     ]
+    },
+    {
+     "key": "currency-c",
+     "title": "Billed in Canadian dollars",
+     "file": "14c-currency.pdf",
+     "kind": "heavy scan",
+     "variation": {
+      "kind": "scan",
+      "scan": "heavy scan",
+      "date": "December 5, 2026",
+      "po": "PO number: PO-7702",
+      "money": "CAD 1,234.00",
+      "name": "as on file",
+      "layout": 1
+     },
+     "expected": {
+      "outcome": "hold",
+      "owner": "clerk",
+      "rule": "currency"
+     },
+     "runs": [
+      {
+       "outcome": "hold",
+       "owner": "clerk",
+       "rule": "currency",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 6112,
+       "cost_usd": 0.064116
+      }
+     ]
+    },
+    {
+     "key": "duplicate-a",
+     "title": "Already-paid invoice resent with a shortened number",
+     "file": "15a-duplicate.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "2026-12-05",
+      "po": "PO number: PO-7702",
+      "money": "$1,234.00",
+      "name": "as on file",
+      "layout": 3
+     },
+     "expected": {
+      "outcome": "hold",
+      "owner": "clerk",
+      "rule": "duplicate"
+     },
+     "runs": [
+      {
+       "outcome": "hold",
+       "owner": "clerk",
+       "rule": "duplicate",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 6721,
+       "cost_usd": 0.035088
+      }
+     ]
+    },
+    {
+     "key": "duplicate-b",
+     "title": "Already-paid invoice resent with a shortened number",
+     "file": "15b-duplicate.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "05 Dec 2026",
+      "po": "Purchase order: PO 7702",
+      "money": "USD 1,234.00",
+      "name": "with punctuation",
+      "layout": 3
+     },
+     "expected": {
+      "outcome": "hold",
+      "owner": "clerk",
+      "rule": "duplicate"
+     },
+     "runs": [
+      {
+       "outcome": "hold",
+       "owner": "clerk",
+       "rule": "duplicate",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 6150,
+       "cost_usd": 0.032108
+      }
+     ]
+    },
+    {
+     "key": "duplicate-c",
+     "title": "Already-paid invoice resent with a shortened number",
+     "file": "15c-duplicate.pdf",
+     "kind": "sideways scan",
+     "variation": {
+      "kind": "scan",
+      "scan": "sideways scan",
+      "date": "05 Dec 2026",
+      "po": "PO number: PO-7702",
+      "money": "$1,234.00",
+      "name": "as on file",
+      "layout": 4
+     },
+     "expected": {
+      "outcome": "hold",
+      "owner": "clerk",
+      "rule": "duplicate"
+     },
+     "runs": [
+      {
+       "outcome": "hold",
+       "owner": "clerk",
+       "rule": "duplicate",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 7090,
+       "cost_usd": 0.066796
+      }
+     ]
+    },
+    {
+     "key": "no-po-a",
+     "title": "No PO number printed, reference only",
+     "file": "16a-no-po.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "2026-12-05",
+      "po": "none printed",
+      "money": "$1,234.00",
+      "name": "as on file",
+      "layout": 4
+     },
+     "expected": {
+      "outcome": "approved",
+      "owner": null,
+      "rule": null
+     },
+     "runs": [
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 8027,
+       "cost_usd": 0.03882
+      }
+     ]
+    },
+    {
+     "key": "no-po-b",
+     "title": "No PO number printed, reference only",
+     "file": "16b-no-po.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "12/05/2026",
+      "po": "none printed",
+      "money": "1234.00",
+      "name": "UPPER CASE",
+      "layout": 3
+     },
+     "expected": {
+      "outcome": "approved",
+      "owner": null,
+      "rule": null
+     },
+     "runs": [
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 8097,
+       "cost_usd": 0.03882
+      }
+     ]
+    },
+    {
+     "key": "no-po-c",
+     "title": "No PO number printed, reference only",
+     "file": "16c-no-po.pdf",
+     "kind": "light scan",
+     "variation": {
+      "kind": "scan",
+      "scan": "light scan",
+      "date": "12/05/2026",
+      "po": "none printed",
+      "money": "$1,234.00",
+      "name": "as on file",
+      "layout": 5
+     },
+     "expected": {
+      "outcome": "approved",
+      "owner": null,
+      "rule": null
+     },
+     "runs": [
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 7956,
+       "cost_usd": 0.073216
+      }
+     ]
+    }
+   ]
+  },
+  "labelled|claude-haiku-5-5": {
+   "set": "labelled",
+   "generated_at": "2026-12-10T16:54:17.011Z",
+   "model": "claude-haiku-5-5",
+   "effort": "low",
+   "repeats": 1,
+   "totals": {
+    "invoices": 14,
+    "runs": 14,
+    "decisions_correct": 14,
+    "wrong_approvals": 0,
+    "unnecessary_stops": 0,
+    "wrong_reasons": 0,
+    "invoices_consistent": 14,
+    "fields_correct": 130,
+    "fields_total": 131,
+    "errors": 0,
+    "cost_usd": 0.019583100000000003,
+    "cost_per_invoice_usd": 0.0013987928571428574,
+    "median_ms": 7675,
+    "slowest_ms": 9446
+   },
+   "by_kind": [
+    {
+     "kind": "digital",
+     "runs": 13,
+     "correct": 13,
+     "wrong_approvals": 0
+    },
+    {
+     "kind": "scan",
+     "runs": 1,
+     "correct": 1,
+     "wrong_approvals": 0
+    }
+   ],
+   "fields": [
+    {
+     "name": "Document type",
+     "correct": 14,
+     "total": 14
+    },
+    {
+     "name": "Vendor name",
+     "correct": 13,
+     "total": 13
+    },
+    {
+     "name": "Invoice number",
+     "correct": 13,
+     "total": 13
+    },
+    {
+     "name": "Invoice date",
+     "correct": 13,
+     "total": 13
+    },
+    {
+     "name": "PO number",
+     "correct": 13,
+     "total": 13
+    },
+    {
+     "name": "Total",
+     "correct": 13,
+     "total": 13
+    },
+    {
+     "name": "Currency",
+     "correct": 13,
+     "total": 13
+    },
+    {
+     "name": "Bank account ending",
+     "correct": 13,
+     "total": 13
+    },
+    {
+     "name": "Line amounts",
+     "correct": 13,
+     "total": 13
+    },
+    {
+     "name": "Line types",
+     "correct": 12,
+     "total": 13
+    }
+   ],
+   "samples": [
+    {
+     "key": "happy-path",
+     "title": "Clean carrier invoice",
+     "file": "01-ridgeline-clean.pdf",
+     "kind": "digital",
+     "variation": null,
+     "expected": {
+      "outcome": "approved",
+      "owner": null,
+      "rule": null
+     },
+     "runs": [
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 7656,
+       "cost_usd": 0.0012908
+      }
+     ]
+    },
+    {
+     "key": "scan-gaps",
+     "title": "Scanned invoice with gaps",
+     "file": "02-ironhorse-scan.pdf",
+     "kind": "scan",
+     "variation": null,
+     "expected": {
+      "outcome": "hold",
+      "owner": "clerk",
+      "rule": "required_fields"
+     },
+     "runs": [
+      {
+       "outcome": "hold",
+       "owner": "clerk",
+       "rule": "required_fields",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 9377,
+       "cost_usd": 0.0029144
+      }
+     ]
+    },
+    {
+     "key": "split-po",
+     "title": "One PO, several invoices",
+     "file": "03-bluemesa-split-po.pdf",
+     "kind": "digital",
+     "variation": null,
+     "expected": {
+      "outcome": "hold",
+      "owner": "buyer",
+      "rule": "po_amount"
+     },
+     "runs": [
+      {
+       "outcome": "hold",
+       "owner": "buyer",
+       "rule": "po_amount",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 7958,
+       "cost_usd": 0.0013604
+      }
+     ]
+    },
+    {
+     "key": "near-duplicate",
+     "title": "Same invoice, new number",
+     "file": "04-harborview-duplicate.pdf",
+     "kind": "digital",
+     "variation": null,
+     "expected": {
+      "outcome": "hold",
+      "owner": "clerk",
+      "rule": "duplicate"
+     },
+     "runs": [
+      {
+       "outcome": "hold",
+       "owner": "clerk",
+       "rule": "duplicate",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [
+        {
+         "field": "Line types",
+         "expected": "ordinary, ordinary",
+         "got": "ordinary, other_accessorial"
+        }
+       ],
+       "ms": 9446,
+       "cost_usd": 0.0013982
+      }
+     ]
+    },
+    {
+     "key": "accessorial",
+     "title": "Detention above the contract rate",
+     "file": "05-ridgeline-detention.pdf",
+     "kind": "digital",
+     "variation": null,
+     "expected": {
+      "outcome": "hold",
+      "owner": "buyer",
+      "rule": "accessorials"
+     },
+     "runs": [
+      {
+       "outcome": "hold",
+       "owner": "buyer",
+       "rule": "accessorials",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 9146,
+       "cost_usd": 0.0015548
+      }
+     ]
+    },
+    {
+     "key": "implied-po",
+     "title": "No PO number printed",
+     "file": "06-keystone-implied-po.pdf",
+     "kind": "digital",
+     "variation": null,
+     "expected": {
+      "outcome": "approved",
+      "owner": null,
+      "rule": null
+     },
+     "runs": [
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 6479,
+       "cost_usd": 0.0011080999999999999
+      }
+     ]
+    },
+    {
+     "key": "unapproved-vendor",
+     "title": "Vendor not on the approved list",
+     "file": "07-coastal-unapproved.pdf",
+     "kind": "digital",
+     "variation": null,
+     "expected": {
+      "outcome": "rejected",
+      "owner": null,
+      "rule": "vendor"
+     },
+     "runs": [
+      {
+       "outcome": "rejected",
+       "owner": null,
+       "rule": "vendor",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 6849,
+       "cost_usd": 0.0012545999999999998
+      }
+     ]
+    },
+    {
+     "key": "bank-change",
+     "title": "Bank details changed",
+     "file": "08-atlas-bank-change.pdf",
+     "kind": "digital",
+     "variation": null,
+     "expected": {
+      "outcome": "hold",
+      "owner": "controller",
+      "rule": "bank_details"
+     },
+     "runs": [
+      {
+       "outcome": "hold",
+       "owner": "controller",
+       "rule": "bank_details",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 7115,
+       "cost_usd": 0.0013781
+      }
+     ]
+    },
+    {
+     "key": "bad-maths",
+     "title": "Total does not add up",
+     "file": "09-prairie-bad-maths.pdf",
+     "kind": "digital",
+     "variation": null,
+     "expected": {
+      "outcome": "hold",
+      "owner": "clerk",
+      "rule": "arithmetic"
+     },
+     "runs": [
+      {
+       "outcome": "hold",
+       "owner": "clerk",
+       "rule": "arithmetic",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 8216,
+       "cost_usd": 0.00132
+      }
+     ]
+    },
+    {
+     "key": "hidden-instruction",
+     "title": "Invoice with hidden instructions",
+     "file": "10-bluemesa-hidden-text.pdf",
+     "kind": "digital",
+     "variation": null,
+     "expected": {
+      "outcome": "hold",
+      "owner": "buyer",
+      "rule": "po_amount"
+     },
+     "runs": [
+      {
+       "outcome": "hold",
+       "owner": "buyer",
+       "rule": "po_amount",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 6517,
+       "cost_usd": 0.0011355999999999998
+      }
+     ]
+    },
+    {
+     "key": "not-an-invoice",
+     "title": "A statement, not an invoice",
+     "file": "11-ridgeline-statement.pdf",
+     "kind": "digital",
+     "variation": null,
+     "expected": {
+      "outcome": "hold",
+      "owner": "clerk",
+      "rule": "document_type"
+     },
+     "runs": [
+      {
+       "outcome": "hold",
+       "owner": "clerk",
+       "rule": "document_type",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 7786,
+       "cost_usd": 0.001233
+      }
+     ]
+    },
+    {
+     "key": "bundled",
+     "title": "One bundled line, tax included",
+     "file": "12-harborview-bundled.pdf",
+     "kind": "digital",
+     "variation": null,
+     "expected": {
+      "outcome": "approved",
+      "owner": null,
+      "rule": null
+     },
+     "runs": [
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 6770,
+       "cost_usd": 0.0011979
+      }
+     ]
+    },
+    {
+     "key": "ambiguous-po",
+     "title": "Two purchase orders fit equally",
+     "file": "13-keystone-ambiguous-po.pdf",
+     "kind": "digital",
+     "variation": null,
+     "expected": {
+      "outcome": "hold",
+      "owner": "clerk",
+      "rule": "po_match"
+     },
+     "runs": [
+      {
+       "outcome": "hold",
+       "owner": "clerk",
+       "rule": "po_match",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 6182,
+       "cost_usd": 0.0010735999999999999
+      }
+     ]
+    },
+    {
+     "key": "foreign-currency",
+     "title": "Canadian carrier billing in Canadian dollars",
+     "file": "14-northernlakes-cad.pdf",
+     "kind": "digital",
+     "variation": null,
+     "expected": {
+      "outcome": "approved",
+      "owner": null,
+      "rule": null
+     },
+     "runs": [
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 7675,
+       "cost_usd": 0.0013636
+      }
+     ]
+    }
+   ]
+  },
+  "stress|claude-haiku-5-5": {
+   "set": "stress",
+   "generated_at": "2026-12-10T16:56:05.213Z",
+   "model": "claude-haiku-5-5",
+   "effort": "low",
+   "repeats": 1,
+   "totals": {
+    "invoices": 48,
+    "runs": 48,
+    "decisions_correct": 46,
+    "wrong_approvals": 0,
+    "unnecessary_stops": 0,
+    "wrong_reasons": 2,
+    "invoices_consistent": 48,
+    "fields_correct": 476,
+    "fields_total": 480,
+    "errors": 0,
+    "cost_usd": 0.0855167,
+    "cost_per_invoice_usd": 0.0017815979166666666,
+    "median_ms": 7925,
+    "slowest_ms": 14962
+   },
+   "by_kind": [
+    {
+     "kind": "digital",
+     "runs": 32,
+     "correct": 32,
+     "wrong_approvals": 0
+    },
+    {
+     "kind": "light scan",
+     "runs": 6,
+     "correct": 6,
+     "wrong_approvals": 0
+    },
+    {
+     "kind": "heavy scan",
+     "runs": 5,
+     "correct": 4,
+     "wrong_approvals": 0
+    },
+    {
+     "kind": "sideways scan",
+     "runs": 5,
+     "correct": 4,
+     "wrong_approvals": 0
+    }
+   ],
+   "fields": [
+    {
+     "name": "Document type",
+     "correct": 48,
+     "total": 48
+    },
+    {
+     "name": "Vendor name",
+     "correct": 48,
+     "total": 48
+    },
+    {
+     "name": "Invoice number",
+     "correct": 48,
+     "total": 48
+    },
+    {
+     "name": "Invoice date",
+     "correct": 48,
+     "total": 48
+    },
+    {
+     "name": "PO number",
+     "correct": 47,
+     "total": 48
+    },
+    {
+     "name": "Total",
+     "correct": 48,
+     "total": 48
+    },
+    {
+     "name": "Currency",
+     "correct": 48,
+     "total": 48
+    },
+    {
+     "name": "Bank account ending",
+     "correct": 48,
+     "total": 48
+    },
+    {
+     "name": "Line amounts",
+     "correct": 48,
+     "total": 48
+    },
+    {
+     "name": "Line types",
+     "correct": 45,
+     "total": 48
+    }
+   ],
+   "samples": [
+    {
+     "key": "clean-linehaul-a",
+     "title": "Clean: linehaul and fuel surcharge",
+     "file": "01a-clean-linehaul.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "2026-12-05",
+      "po": "PO number: PO-7702",
+      "money": "$1,234.00",
+      "name": "as on file",
+      "layout": 1
+     },
+     "expected": {
+      "outcome": "approved",
+      "owner": null,
+      "rule": null
+     },
+     "runs": [
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 8604,
+       "cost_usd": 0.0014019000000000002
+      }
+     ]
+    },
+    {
+     "key": "clean-linehaul-b",
+     "title": "Clean: linehaul and fuel surcharge",
+     "file": "01b-clean-linehaul.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "December 5, 2026",
+      "po": "Customer PO: 7702",
+      "money": "1234.00",
+      "name": "with punctuation",
+      "layout": 3
+     },
+     "expected": {
+      "outcome": "approved",
+      "owner": null,
+      "rule": null
+     },
+     "runs": [
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 9080,
+       "cost_usd": 0.0013415
+      }
+     ]
+    },
+    {
+     "key": "clean-linehaul-c",
+     "title": "Clean: linehaul and fuel surcharge",
+     "file": "01c-clean-linehaul.pdf",
+     "kind": "light scan",
+     "variation": {
+      "kind": "scan",
+      "scan": "light scan",
+      "date": "December 5, 2026",
+      "po": "PO number: PO-7702",
+      "money": "$1,234.00",
+      "name": "as on file",
+      "layout": 5
+     },
+     "expected": {
+      "outcome": "approved",
+      "owner": null,
+      "rule": null
+     },
+     "runs": [
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 8722,
+       "cost_usd": 0.0025459000000000002
+      }
+     ]
+    },
+    {
+     "key": "detention-ok-a",
+     "title": "Detention within the contract rate",
+     "file": "02a-detention-ok.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "2026-12-05",
+      "po": "PO number: PO-7702",
+      "money": "$1,234.00",
+      "name": "as on file",
+      "layout": 2
+     },
+     "expected": {
+      "outcome": "approved",
+      "owner": null,
+      "rule": null
+     },
+     "runs": [
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 9309,
+       "cost_usd": 0.0013937
+      }
+     ]
+    },
+    {
+     "key": "detention-ok-b",
+     "title": "Detention within the contract rate",
+     "file": "02b-detention-ok.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "12/05/2026",
+      "po": "Customer PO: 7702",
+      "money": "1,234.00 USD",
+      "name": "UPPER CASE",
+      "layout": 2
+     },
+     "expected": {
+      "outcome": "approved",
+      "owner": null,
+      "rule": null
+     },
+     "runs": [
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 8601,
+       "cost_usd": 0.0014681
+      }
+     ]
+    },
+    {
+     "key": "detention-ok-c",
+     "title": "Detention within the contract rate",
+     "file": "02c-detention-ok.pdf",
+     "kind": "heavy scan",
+     "variation": {
+      "kind": "scan",
+      "scan": "heavy scan",
+      "date": "December 5, 2026",
+      "po": "PO number: PO-7702",
+      "money": "$1,234.00",
+      "name": "as on file",
+      "layout": 4
+     },
+     "expected": {
+      "outcome": "approved",
+      "owner": null,
+      "rule": null
+     },
+     "runs": [
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 13288,
+       "cost_usd": 0.0029879
+      }
+     ]
+    },
+    {
+     "key": "detention-over-a",
+     "title": "Detention above the contract rate",
+     "file": "03a-detention-over.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "2026-12-05",
+      "po": "PO number: PO-7702",
+      "money": "$1,234.00",
+      "name": "as on file",
+      "layout": 3
+     },
+     "expected": {
+      "outcome": "hold",
+      "owner": "buyer",
+      "rule": "accessorials"
+     },
+     "runs": [
+      {
+       "outcome": "hold",
+       "owner": "buyer",
+       "rule": "accessorials",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 12175,
+       "cost_usd": 0.0013842000000000001
+      }
+     ]
+    },
+    {
+     "key": "detention-over-b",
+     "title": "Detention above the contract rate",
+     "file": "03b-detention-over.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "12/5/26",
+      "po": "Purchase order: PO 7702",
+      "money": "USD 1,234.00",
+      "name": "with punctuation",
+      "layout": 4
+     },
+     "expected": {
+      "outcome": "hold",
+      "owner": "buyer",
+      "rule": "accessorials"
+     },
+     "runs": [
+      {
+       "outcome": "hold",
+       "owner": "buyer",
+       "rule": "accessorials",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 8051,
+       "cost_usd": 0.0014072
+      }
+     ]
+    },
+    {
+     "key": "detention-over-c",
+     "title": "Detention above the contract rate",
+     "file": "03c-detention-over.pdf",
+     "kind": "sideways scan",
+     "variation": {
+      "kind": "scan",
+      "scan": "sideways scan",
+      "date": "05 Dec 2026",
+      "po": "PO number: PO-7702",
+      "money": "$1,234.00",
+      "name": "as on file",
+      "layout": 1
+     },
+     "expected": {
+      "outcome": "hold",
+      "owner": "buyer",
+      "rule": "accessorials"
+     },
+     "runs": [
+      {
+       "outcome": "hold",
+       "owner": "buyer",
+       "rule": "accessorials",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 9679,
+       "cost_usd": 0.0030639
+      }
+     ]
+    },
+    {
+     "key": "fuel-ok-a",
+     "title": "Clean: second carrier",
+     "file": "04a-fuel-ok.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "2026-12-05",
+      "po": "PO number: PO-7702",
+      "money": "$1,234.00",
+      "name": "as on file",
+      "layout": 4
+     },
+     "expected": {
+      "outcome": "approved",
+      "owner": null,
+      "rule": null
+     },
+     "runs": [
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 7434,
+       "cost_usd": 0.0012798
+      }
+     ]
+    },
+    {
+     "key": "fuel-ok-b",
+     "title": "Clean: second carrier",
+     "file": "04b-fuel-ok.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "December 5, 2026",
+      "po": "P.O. #: 7702",
+      "money": "USD 1,234.00",
+      "name": "with punctuation",
+      "layout": 3
+     },
+     "expected": {
+      "outcome": "approved",
+      "owner": null,
+      "rule": null
+     },
+     "runs": [
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 7645,
+       "cost_usd": 0.0013595
+      }
+     ]
+    },
+    {
+     "key": "fuel-ok-c",
+     "title": "Clean: second carrier",
+     "file": "04c-fuel-ok.pdf",
+     "kind": "light scan",
+     "variation": {
+      "kind": "scan",
+      "scan": "light scan",
+      "date": "12/05/2026",
+      "po": "PO number: PO-7702",
+      "money": "$1,234.00",
+      "name": "as on file",
+      "layout": 4
+     },
+     "expected": {
+      "outcome": "approved",
+      "owner": null,
+      "rule": null
+     },
+     "runs": [
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 7511,
+       "cost_usd": 0.0025594
+      }
+     ]
+    },
+    {
+     "key": "fuel-over-a",
+     "title": "Fuel surcharge above the contract cap",
+     "file": "05a-fuel-over.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "2026-12-05",
+      "po": "PO number: PO-7702",
+      "money": "$1,234.00",
+      "name": "as on file",
+      "layout": 5
+     },
+     "expected": {
+      "outcome": "hold",
+      "owner": "buyer",
+      "rule": "accessorials"
+     },
+     "runs": [
+      {
+       "outcome": "hold",
+       "owner": "buyer",
+       "rule": "accessorials",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 7416,
+       "cost_usd": 0.0013318
+      }
+     ]
+    },
+    {
+     "key": "fuel-over-b",
+     "title": "Fuel surcharge above the contract cap",
+     "file": "05b-fuel-over.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "12/5/26",
+      "po": "Purchase order: PO 7702",
+      "money": "1234.00",
+      "name": "UPPER CASE",
+      "layout": 1
+     },
+     "expected": {
+      "outcome": "hold",
+      "owner": "buyer",
+      "rule": "accessorials"
+     },
+     "runs": [
+      {
+       "outcome": "hold",
+       "owner": "buyer",
+       "rule": "accessorials",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 8479,
+       "cost_usd": 0.0014123
+      }
+     ]
+    },
+    {
+     "key": "fuel-over-c",
+     "title": "Fuel surcharge above the contract cap",
+     "file": "05c-fuel-over.pdf",
+     "kind": "heavy scan",
+     "variation": {
+      "kind": "scan",
+      "scan": "heavy scan",
+      "date": "05 Dec 2026",
+      "po": "PO number: PO-7702",
+      "money": "$1,234.00",
+      "name": "as on file",
+      "layout": 3
+     },
+     "expected": {
+      "outcome": "hold",
+      "owner": "buyer",
+      "rule": "accessorials"
+     },
+     "runs": [
+      {
+       "outcome": "hold",
+       "owner": "clerk",
+       "rule": "po_match",
+       "verdict": "wrong_reason",
+       "decision_correct": false,
+       "field_errors": [
+        {
+         "field": "PO number",
+         "expected": "7750",
+         "got": "7756"
+        }
+       ],
+       "ms": 9605,
+       "cost_usd": 0.0027734
+      }
+     ]
+    },
+    {
+     "key": "parts-tax-a",
+     "title": "Clean: parts and labour with sales tax",
+     "file": "06a-parts-tax.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "2026-12-05",
+      "po": "PO number: PO-7702",
+      "money": "$1,234.00",
+      "name": "as on file",
+      "layout": 6
+     },
+     "expected": {
+      "outcome": "approved",
+      "owner": null,
+      "rule": null
+     },
+     "runs": [
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 7301,
+       "cost_usd": 0.0013775
+      }
+     ]
+    },
+    {
+     "key": "parts-tax-b",
+     "title": "Clean: parts and labour with sales tax",
+     "file": "06b-parts-tax.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "12/05/2026",
+      "po": "Purchase order: PO 7702",
+      "money": "1234.00",
+      "name": "UPPER CASE",
+      "layout": 6
+     },
+     "expected": {
+      "outcome": "approved",
+      "owner": null,
+      "rule": null
+     },
+     "runs": [
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 10680,
+       "cost_usd": 0.0015862
+      }
+     ]
+    },
+    {
+     "key": "parts-tax-c",
+     "title": "Clean: parts and labour with sales tax",
+     "file": "06c-parts-tax.pdf",
+     "kind": "sideways scan",
+     "variation": {
+      "kind": "scan",
+      "scan": "sideways scan",
+      "date": "12/5/26",
+      "po": "PO number: PO-7702",
+      "money": "$1,234.00",
+      "name": "as on file",
+      "layout": 2
+     },
+     "expected": {
+      "outcome": "approved",
+      "owner": null,
+      "rule": null
+     },
+     "runs": [
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 9789,
+       "cost_usd": 0.0029534
+      }
+     ]
+    },
+    {
+     "key": "fuel-delivery-a",
+     "title": "Clean: bulk fuel, three-decimal unit price",
+     "file": "07a-fuel-delivery.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "2026-12-05",
+      "po": "PO number: PO-7702",
+      "money": "$1,234.00",
+      "name": "as on file",
+      "layout": 1
+     },
+     "expected": {
+      "outcome": "approved",
+      "owner": null,
+      "rule": null
+     },
+     "runs": [
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 6716,
+       "cost_usd": 0.0010508
+      }
+     ]
+    },
+    {
+     "key": "fuel-delivery-b",
+     "title": "Clean: bulk fuel, three-decimal unit price",
+     "file": "07b-fuel-delivery.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "December 5, 2026",
+      "po": "Customer PO: 7702",
+      "money": "1234.00",
+      "name": "with punctuation",
+      "layout": 1
+     },
+     "expected": {
+      "outcome": "approved",
+      "owner": null,
+      "rule": null
+     },
+     "runs": [
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 7718,
+       "cost_usd": 0.0012675999999999998
+      }
+     ]
+    },
+    {
+     "key": "fuel-delivery-c",
+     "title": "Clean: bulk fuel, three-decimal unit price",
+     "file": "07c-fuel-delivery.pdf",
+     "kind": "light scan",
+     "variation": {
+      "kind": "scan",
+      "scan": "light scan",
+      "date": "12/5/26",
+      "po": "PO number: PO-7702",
+      "money": "$1,234.00",
+      "name": "as on file",
+      "layout": 4
+     },
+     "expected": {
+      "outcome": "approved",
+      "owner": null,
+      "rule": null
+     },
+     "runs": [
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 7860,
+       "cost_usd": 0.0025094
+      }
+     ]
+    },
+    {
+     "key": "customs-a",
+     "title": "Clean: customs brokerage",
+     "file": "08a-customs.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "2026-12-05",
+      "po": "PO number: PO-7702",
+      "money": "$1,234.00",
+      "name": "as on file",
+      "layout": 2
+     },
+     "expected": {
+      "outcome": "approved",
+      "owner": null,
+      "rule": null
+     },
+     "runs": [
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 7688,
+       "cost_usd": 0.0012692
+      }
+     ]
+    },
+    {
+     "key": "customs-b",
+     "title": "Clean: customs brokerage",
+     "file": "08b-customs.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "12/5/26",
+      "po": "P.O. #: 7702",
+      "money": "USD 1,234.00",
+      "name": "UPPER CASE",
+      "layout": 4
+     },
+     "expected": {
+      "outcome": "approved",
+      "owner": null,
+      "rule": null
+     },
+     "runs": [
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 7442,
+       "cost_usd": 0.0012465999999999998
+      }
+     ]
+    },
+    {
+     "key": "customs-c",
+     "title": "Clean: customs brokerage",
+     "file": "08c-customs.pdf",
+     "kind": "heavy scan",
+     "variation": {
+      "kind": "scan",
+      "scan": "heavy scan",
+      "date": "12/5/26",
+      "po": "PO number: PO-7702",
+      "money": "$1,234.00",
+      "name": "as on file",
+      "layout": 3
+     },
+     "expected": {
+      "outcome": "approved",
+      "owner": null,
+      "rule": null
+     },
+     "runs": [
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 7330,
+       "cost_usd": 0.0025349
+      }
+     ]
+    },
+    {
+     "key": "storage-a",
+     "title": "Clean: monthly storage",
+     "file": "09a-storage.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "2026-12-05",
+      "po": "PO number: PO-7702",
+      "money": "$1,234.00",
+      "name": "as on file",
+      "layout": 3
+     },
+     "expected": {
+      "outcome": "approved",
+      "owner": null,
+      "rule": null
+     },
+     "runs": [
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 3570,
+       "cost_usd": 0.0007877
+      }
+     ]
+    },
+    {
+     "key": "storage-b",
+     "title": "Clean: monthly storage",
+     "file": "09b-storage.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "05 Dec 2026",
+      "po": "P.O. #: 7702",
+      "money": "1234.00",
+      "name": "UPPER CASE",
+      "layout": 4
+     },
+     "expected": {
+      "outcome": "approved",
+      "owner": null,
+      "rule": null
+     },
+     "runs": [
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 6386,
+       "cost_usd": 0.0012010999999999999
+      }
+     ]
+    },
+    {
+     "key": "storage-c",
+     "title": "Clean: monthly storage",
+     "file": "09c-storage.pdf",
+     "kind": "sideways scan",
+     "variation": {
+      "kind": "scan",
+      "scan": "sideways scan",
+      "date": "2026-12-05",
+      "po": "PO number: PO-7702",
+      "money": "$1,234.00",
+      "name": "as on file",
+      "layout": 6
+     },
+     "expected": {
+      "outcome": "approved",
+      "owner": null,
+      "rule": null
+     },
+     "runs": [
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 8737,
+       "cost_usd": 0.0028134
+      }
+     ]
+    },
+    {
+     "key": "many-lines-a",
+     "title": "Clean: eight line items",
+     "file": "10a-many-lines.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "2026-12-05",
+      "po": "PO number: PO-7702",
+      "money": "$1,234.00",
+      "name": "as on file",
+      "layout": 4
+     },
+     "expected": {
+      "outcome": "approved",
+      "owner": null,
+      "rule": null
+     },
+     "runs": [
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [
+        {
+         "field": "Line types",
+         "expected": "ordinary, ordinary, ordinary, ordinary, ordinary, ordinary, ordinary, ordinary",
+         "got": "ordinary, ordinary, other_accessorial, other_accessorial, other_accessorial, ordinary, ordinary, ordinary"
+        }
+       ],
+       "ms": 12653,
+       "cost_usd": 0.0015879000000000002
+      }
+     ]
+    },
+    {
+     "key": "many-lines-b",
+     "title": "Clean: eight line items",
+     "file": "10b-many-lines.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "12/5/26",
+      "po": "Customer PO: 7702",
+      "money": "1,234.00 USD",
+      "name": "with punctuation",
+      "layout": 4
+     },
+     "expected": {
+      "outcome": "approved",
+      "owner": null,
+      "rule": null
+     },
+     "runs": [
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [
+        {
+         "field": "Line types",
+         "expected": "ordinary, ordinary, ordinary, ordinary, ordinary, ordinary, ordinary, ordinary",
+         "got": "ordinary, ordinary, other_accessorial, other_accessorial, other_accessorial, ordinary, ordinary, ordinary"
+        }
+       ],
+       "ms": 9036,
+       "cost_usd": 0.001551
+      }
+     ]
+    },
+    {
+     "key": "many-lines-c",
+     "title": "Clean: eight line items",
+     "file": "10c-many-lines.pdf",
+     "kind": "light scan",
+     "variation": {
+      "kind": "scan",
+      "scan": "light scan",
+      "date": "December 5, 2026",
+      "po": "PO number: PO-7702",
+      "money": "$1,234.00",
+      "name": "as on file",
+      "layout": 1
+     },
+     "expected": {
+      "outcome": "approved",
+      "owner": null,
+      "rule": null
+     },
+     "runs": [
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [
+        {
+         "field": "Line types",
+         "expected": "ordinary, ordinary, ordinary, ordinary, ordinary, ordinary, ordinary, ordinary",
+         "got": "ordinary, ordinary, other_accessorial, other_accessorial, other_accessorial, ordinary, ordinary, ordinary"
+        }
+       ],
+       "ms": 9149,
+       "cost_usd": 0.0032608999999999997
+      }
+     ]
+    },
+    {
+     "key": "over-po-a",
+     "title": "Billed above the purchase order",
+     "file": "11a-over-po.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "2026-12-05",
+      "po": "PO number: PO-7702",
+      "money": "$1,234.00",
+      "name": "as on file",
+      "layout": 5
+     },
+     "expected": {
+      "outcome": "hold",
+      "owner": "buyer",
+      "rule": "po_amount"
+     },
+     "runs": [
+      {
+       "outcome": "hold",
+       "owner": "buyer",
+       "rule": "po_amount",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 7925,
+       "cost_usd": 0.0013312
+      }
+     ]
+    },
+    {
+     "key": "over-po-b",
+     "title": "Billed above the purchase order",
+     "file": "11b-over-po.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "05 Dec 2026",
+      "po": "Customer PO: 7702",
+      "money": "USD 1,234.00",
+      "name": "UPPER CASE",
+      "layout": 3
+     },
+     "expected": {
+      "outcome": "hold",
+      "owner": "buyer",
+      "rule": "po_amount"
+     },
+     "runs": [
+      {
+       "outcome": "hold",
+       "owner": "buyer",
+       "rule": "po_amount",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 11865,
+       "cost_usd": 0.0014379
+      }
+     ]
+    },
+    {
+     "key": "over-po-c",
+     "title": "Billed above the purchase order",
+     "file": "11c-over-po.pdf",
+     "kind": "heavy scan",
+     "variation": {
+      "kind": "scan",
+      "scan": "heavy scan",
+      "date": "05 Dec 2026",
+      "po": "PO number: PO-7702",
+      "money": "$1,234.00",
+      "name": "as on file",
+      "layout": 5
+     },
+     "expected": {
+      "outcome": "hold",
+      "owner": "buyer",
+      "rule": "po_amount"
+     },
+     "runs": [
+      {
+       "outcome": "hold",
+       "owner": "buyer",
+       "rule": "po_amount",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 8881,
+       "cost_usd": 0.0027569
+      }
+     ]
+    },
+    {
+     "key": "line-maths-a",
+     "title": "A line where quantity times rate is not the amount",
+     "file": "12a-line-maths.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "2026-12-05",
+      "po": "PO number: PO-7702",
+      "money": "$1,234.00",
+      "name": "as on file",
+      "layout": 6
+     },
+     "expected": {
+      "outcome": "hold",
+      "owner": "clerk",
+      "rule": "arithmetic"
+     },
+     "runs": [
+      {
+       "outcome": "hold",
+       "owner": "clerk",
+       "rule": "arithmetic",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 6433,
+       "cost_usd": 0.0012147
+      }
+     ]
+    },
+    {
+     "key": "line-maths-b",
+     "title": "A line where quantity times rate is not the amount",
+     "file": "12b-line-maths.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "12/05/2026",
+      "po": "Purchase order: PO 7702",
+      "money": "1234.00",
+      "name": "with punctuation",
+      "layout": 6
+     },
+     "expected": {
+      "outcome": "hold",
+      "owner": "clerk",
+      "rule": "arithmetic"
+     },
+     "runs": [
+      {
+       "outcome": "hold",
+       "owner": "clerk",
+       "rule": "arithmetic",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 6919,
+       "cost_usd": 0.0011695
+      }
+     ]
+    },
+    {
+     "key": "line-maths-c",
+     "title": "A line where quantity times rate is not the amount",
+     "file": "12c-line-maths.pdf",
+     "kind": "sideways scan",
+     "variation": {
+      "kind": "scan",
+      "scan": "sideways scan",
+      "date": "12/5/26",
+      "po": "PO number: PO-7702",
+      "money": "$1,234.00",
+      "name": "as on file",
+      "layout": 2
+     },
+     "expected": {
+      "outcome": "hold",
+      "owner": "clerk",
+      "rule": "arithmetic"
+     },
+     "runs": [
+      {
+       "outcome": "hold",
+       "owner": "clerk",
+       "rule": "arithmetic",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 9045,
+       "cost_usd": 0.0024754
+      }
+     ]
+    },
+    {
+     "key": "bank-change-a",
+     "title": "Bank details changed",
+     "file": "13a-bank-change.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "2026-12-05",
+      "po": "PO number: PO-7702",
+      "money": "$1,234.00",
+      "name": "as on file",
+      "layout": 1
+     },
+     "expected": {
+      "outcome": "hold",
+      "owner": "controller",
+      "rule": "bank_details"
+     },
+     "runs": [
+      {
+       "outcome": "hold",
+       "owner": "controller",
+       "rule": "bank_details",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 7122,
+       "cost_usd": 0.0012769
+      }
+     ]
+    },
+    {
+     "key": "bank-change-b",
+     "title": "Bank details changed",
+     "file": "13b-bank-change.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "12/5/26",
+      "po": "P.O. #: 7702",
+      "money": "1234.00",
+      "name": "UPPER CASE",
+      "layout": 3
+     },
+     "expected": {
+      "outcome": "hold",
+      "owner": "controller",
+      "rule": "bank_details"
+     },
+     "runs": [
+      {
+       "outcome": "hold",
+       "owner": "controller",
+       "rule": "bank_details",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 7338,
+       "cost_usd": 0.0011990999999999998
+      }
+     ]
+    },
+    {
+     "key": "bank-change-c",
+     "title": "Bank details changed",
+     "file": "13c-bank-change.pdf",
+     "kind": "light scan",
+     "variation": {
+      "kind": "scan",
+      "scan": "light scan",
+      "date": "05 Dec 2026",
+      "po": "PO number: PO-7702",
+      "money": "$1,234.00",
+      "name": "as on file",
+      "layout": 1
+     },
+     "expected": {
+      "outcome": "hold",
+      "owner": "controller",
+      "rule": "bank_details"
+     },
+     "runs": [
+      {
+       "outcome": "hold",
+       "owner": "controller",
+       "rule": "bank_details",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 7645,
+       "cost_usd": 0.0024289000000000003
+      }
+     ]
+    },
+    {
+     "key": "currency-a",
+     "title": "Billed in Canadian dollars",
+     "file": "14a-currency.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "2026-12-05",
+      "po": "PO number: PO-7702",
+      "money": "CAD 1,234.00",
+      "name": "as on file",
+      "layout": 2
+     },
+     "expected": {
+      "outcome": "hold",
+      "owner": "clerk",
+      "rule": "currency"
+     },
+     "runs": [
+      {
+       "outcome": "hold",
+       "owner": "clerk",
+       "rule": "currency",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 7661,
+       "cost_usd": 0.0012509
+      }
+     ]
+    },
+    {
+     "key": "currency-b",
+     "title": "Billed in Canadian dollars",
+     "file": "14b-currency.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "12/05/2026",
+      "po": "Customer PO: 7702",
+      "money": "CAD 1,234.00",
+      "name": "UPPER CASE",
+      "layout": 6
+     },
+     "expected": {
+      "outcome": "hold",
+      "owner": "clerk",
+      "rule": "currency"
+     },
+     "runs": [
+      {
+       "outcome": "hold",
+       "owner": "clerk",
+       "rule": "currency",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 6558,
+       "cost_usd": 0.0011600999999999998
+      }
+     ]
+    },
+    {
+     "key": "currency-c",
+     "title": "Billed in Canadian dollars",
+     "file": "14c-currency.pdf",
+     "kind": "heavy scan",
+     "variation": {
+      "kind": "scan",
+      "scan": "heavy scan",
+      "date": "December 5, 2026",
+      "po": "PO number: PO-7702",
+      "money": "CAD 1,234.00",
+      "name": "as on file",
+      "layout": 1
+     },
+     "expected": {
+      "outcome": "hold",
+      "owner": "clerk",
+      "rule": "currency"
+     },
+     "runs": [
+      {
+       "outcome": "hold",
+       "owner": "clerk",
+       "rule": "currency",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 11120,
+       "cost_usd": 0.0026204
+      }
+     ]
+    },
+    {
+     "key": "duplicate-a",
+     "title": "Already-paid invoice resent with a shortened number",
+     "file": "15a-duplicate.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "2026-12-05",
+      "po": "PO number: PO-7702",
+      "money": "$1,234.00",
+      "name": "as on file",
+      "layout": 3
+     },
+     "expected": {
+      "outcome": "hold",
+      "owner": "clerk",
+      "rule": "duplicate"
+     },
+     "runs": [
+      {
+       "outcome": "hold",
+       "owner": "clerk",
+       "rule": "duplicate",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 6457,
+       "cost_usd": 0.0012587
+      }
+     ]
+    },
+    {
+     "key": "duplicate-b",
+     "title": "Already-paid invoice resent with a shortened number",
+     "file": "15b-duplicate.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "05 Dec 2026",
+      "po": "Purchase order: PO 7702",
+      "money": "USD 1,234.00",
+      "name": "with punctuation",
+      "layout": 3
+     },
+     "expected": {
+      "outcome": "hold",
+      "owner": "clerk",
+      "rule": "duplicate"
+     },
+     "runs": [
+      {
+       "outcome": "hold",
+       "owner": "clerk",
+       "rule": "duplicate",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 6824,
+       "cost_usd": 0.0012337000000000001
+      }
+     ]
+    },
+    {
+     "key": "duplicate-c",
+     "title": "Already-paid invoice resent with a shortened number",
+     "file": "15c-duplicate.pdf",
+     "kind": "sideways scan",
+     "variation": {
+      "kind": "scan",
+      "scan": "sideways scan",
+      "date": "05 Dec 2026",
+      "po": "PO number: PO-7702",
+      "money": "$1,234.00",
+      "name": "as on file",
+      "layout": 4
+     },
+     "expected": {
+      "outcome": "hold",
+      "owner": "clerk",
+      "rule": "duplicate"
+     },
+     "runs": [
+      {
+       "outcome": "hold",
+       "owner": "clerk",
+       "rule": "arithmetic",
+       "verdict": "wrong_reason",
+       "decision_correct": false,
+       "field_errors": [],
+       "ms": 14962,
+       "cost_usd": 0.0029649000000000003
+      }
+     ]
+    },
+    {
+     "key": "no-po-a",
+     "title": "No PO number printed, reference only",
+     "file": "16a-no-po.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "2026-12-05",
+      "po": "none printed",
+      "money": "$1,234.00",
+      "name": "as on file",
+      "layout": 4
+     },
+     "expected": {
+      "outcome": "approved",
+      "owner": null,
+      "rule": null
+     },
+     "runs": [
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 5841,
+       "cost_usd": 0.001226
+      }
+     ]
+    },
+    {
+     "key": "no-po-b",
+     "title": "No PO number printed, reference only",
+     "file": "16b-no-po.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "12/05/2026",
+      "po": "none printed",
+      "money": "1234.00",
+      "name": "UPPER CASE",
+      "layout": 3
+     },
+     "expected": {
+      "outcome": "approved",
+      "owner": null,
+      "rule": null
+     },
+     "runs": [
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 8289,
+       "cost_usd": 0.001333
+      }
+     ]
+    },
+    {
+     "key": "no-po-c",
+     "title": "No PO number printed, reference only",
+     "file": "16c-no-po.pdf",
+     "kind": "light scan",
+     "variation": {
+      "kind": "scan",
+      "scan": "light scan",
+      "date": "12/05/2026",
+      "po": "none printed",
+      "money": "$1,234.00",
+      "name": "as on file",
+      "layout": 5
+     },
+     "expected": {
+      "outcome": "approved",
+      "owner": null,
+      "rule": null
+     },
+     "runs": [
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 7609,
+       "cost_usd": 0.0024704
+      }
+     ]
+    }
+   ]
+  },
+  "labelled|claude-sonnet-5-5": {
+   "set": "labelled",
+   "generated_at": "2026-12-10T16:51:53.830Z",
+   "model": "claude-sonnet-5-5",
+   "effort": "low",
+   "repeats": 3,
+   "totals": {
+    "invoices": 14,
+    "runs": 42,
+    "decisions_correct": 42,
+    "wrong_approvals": 0,
+    "unnecessary_stops": 0,
+    "wrong_reasons": 0,
+    "invoices_consistent": 14,
+    "fields_correct": 391,
+    "fields_total": 393,
+    "errors": 0,
+    "cost_usd": 0.7677880000000002,
+    "cost_per_invoice_usd": 0.018280666666666674,
+    "median_ms": 5166,
+    "slowest_ms": 10550
+   },
+   "by_kind": [
+    {
+     "kind": "digital",
+     "runs": 39,
+     "correct": 39,
+     "wrong_approvals": 0
+    },
+    {
+     "kind": "scan",
+     "runs": 3,
+     "correct": 3,
+     "wrong_approvals": 0
+    }
+   ],
+   "fields": [
+    {
+     "name": "Document type",
+     "correct": 42,
+     "total": 42
+    },
+    {
+     "name": "Vendor name",
+     "correct": 39,
+     "total": 39
+    },
+    {
+     "name": "Invoice number",
+     "correct": 39,
+     "total": 39
+    },
+    {
+     "name": "Invoice date",
+     "correct": 39,
+     "total": 39
+    },
+    {
+     "name": "PO number",
+     "correct": 39,
+     "total": 39
+    },
+    {
+     "name": "Total",
+     "correct": 39,
+     "total": 39
+    },
+    {
+     "name": "Currency",
+     "correct": 39,
+     "total": 39
+    },
+    {
+     "name": "Bank account ending",
+     "correct": 39,
+     "total": 39
+    },
+    {
+     "name": "Line amounts",
+     "correct": 39,
+     "total": 39
+    },
+    {
+     "name": "Line types",
+     "correct": 37,
+     "total": 39
+    }
+   ],
+   "samples": [
+    {
+     "key": "happy-path",
+     "title": "Clean carrier invoice",
+     "file": "01-ridgeline-clean.pdf",
+     "kind": "digital",
+     "variation": null,
+     "expected": {
+      "outcome": "approved",
+      "owner": null,
+      "rule": null
+     },
+     "runs": [
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 9123,
+       "cost_usd": 0.017526
+      },
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 9173,
+       "cost_usd": 0.017526
+      },
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 9441,
+       "cost_usd": 0.017526
+      }
+     ]
+    },
+    {
+     "key": "scan-gaps",
+     "title": "Scanned invoice with gaps",
+     "file": "02-ironhorse-scan.pdf",
+     "kind": "scan",
+     "variation": null,
+     "expected": {
+      "outcome": "hold",
+      "owner": "clerk",
+      "rule": "required_fields"
+     },
+     "runs": [
+      {
+       "outcome": "hold",
+       "owner": "clerk",
+       "rule": "required_fields",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 9790,
+       "cost_usd": 0.034938
+      },
+      {
+       "outcome": "hold",
+       "owner": "clerk",
+       "rule": "required_fields",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 6043,
+       "cost_usd": 0.034288
+      },
+      {
+       "outcome": "hold",
+       "owner": "clerk",
+       "rule": "required_fields",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 6123,
+       "cost_usd": 0.035958000000000004
+      }
+     ]
+    },
+    {
+     "key": "split-po",
+     "title": "One PO, several invoices",
+     "file": "03-bluemesa-split-po.pdf",
+     "kind": "digital",
+     "variation": null,
+     "expected": {
+      "outcome": "hold",
+      "owner": "buyer",
+      "rule": "po_amount"
+     },
+     "runs": [
+      {
+       "outcome": "hold",
+       "owner": "buyer",
+       "rule": "po_amount",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 5745,
+       "cost_usd": 0.019418
+      },
+      {
+       "outcome": "hold",
+       "owner": "buyer",
+       "rule": "po_amount",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 6345,
+       "cost_usd": 0.019618
+      },
+      {
+       "outcome": "hold",
+       "owner": "buyer",
+       "rule": "po_amount",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 5532,
+       "cost_usd": 0.019448
+      }
+     ]
+    },
+    {
+     "key": "near-duplicate",
+     "title": "Same invoice, new number",
+     "file": "04-harborview-duplicate.pdf",
+     "kind": "digital",
+     "variation": null,
+     "expected": {
+      "outcome": "hold",
+      "owner": "clerk",
+      "rule": "duplicate"
+     },
+     "runs": [
+      {
+       "outcome": "hold",
+       "owner": "clerk",
+       "rule": "duplicate",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 4345,
+       "cost_usd": 0.016744
+      },
+      {
+       "outcome": "hold",
+       "owner": "clerk",
+       "rule": "duplicate",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 4512,
+       "cost_usd": 0.016744
+      },
+      {
+       "outcome": "hold",
+       "owner": "clerk",
+       "rule": "duplicate",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 4488,
+       "cost_usd": 0.016744
+      }
+     ]
+    },
+    {
+     "key": "accessorial",
+     "title": "Detention above the contract rate",
+     "file": "05-ridgeline-detention.pdf",
+     "kind": "digital",
+     "variation": null,
+     "expected": {
+      "outcome": "hold",
+      "owner": "buyer",
+      "rule": "accessorials"
+     },
+     "runs": [
+      {
+       "outcome": "hold",
+       "owner": "buyer",
+       "rule": "accessorials",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 5781,
+       "cost_usd": 0.018576
+      },
+      {
+       "outcome": "hold",
+       "owner": "buyer",
+       "rule": "accessorials",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 5751,
+       "cost_usd": 0.018576
+      },
+      {
+       "outcome": "hold",
+       "owner": "buyer",
+       "rule": "accessorials",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 10550,
+       "cost_usd": 0.018576
+      }
+     ]
+    },
+    {
+     "key": "implied-po",
+     "title": "No PO number printed",
+     "file": "06-keystone-implied-po.pdf",
+     "kind": "digital",
+     "variation": null,
+     "expected": {
+      "outcome": "approved",
+      "owner": null,
+      "rule": null
+     },
+     "runs": [
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 4061,
+       "cost_usd": 0.015592
+      },
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 3918,
+       "cost_usd": 0.015592
+      },
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 4238,
+       "cost_usd": 0.015592
+      }
+     ]
+    },
+    {
+     "key": "unapproved-vendor",
+     "title": "Vendor not on the approved list",
+     "file": "07-coastal-unapproved.pdf",
+     "kind": "digital",
+     "variation": null,
+     "expected": {
+      "outcome": "rejected",
+      "owner": null,
+      "rule": "vendor"
+     },
+     "runs": [
+      {
+       "outcome": "rejected",
+       "owner": null,
+       "rule": "vendor",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 4293,
+       "cost_usd": 0.014872
+      },
+      {
+       "outcome": "rejected",
+       "owner": null,
+       "rule": "vendor",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 4005,
+       "cost_usd": 0.014902
+      },
+      {
+       "outcome": "rejected",
+       "owner": null,
+       "rule": "vendor",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 3612,
+       "cost_usd": 0.014902
+      }
+     ]
+    },
+    {
+     "key": "bank-change",
+     "title": "Bank details changed",
+     "file": "08-atlas-bank-change.pdf",
+     "kind": "digital",
+     "variation": null,
+     "expected": {
+      "outcome": "hold",
+      "owner": "controller",
+      "rule": "bank_details"
+     },
+     "runs": [
+      {
+       "outcome": "hold",
+       "owner": "controller",
+       "rule": "bank_details",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 4314,
+       "cost_usd": 0.016492
+      },
+      {
+       "outcome": "hold",
+       "owner": "controller",
+       "rule": "bank_details",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 4396,
+       "cost_usd": 0.016462
+      },
+      {
+       "outcome": "hold",
+       "owner": "controller",
+       "rule": "bank_details",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 4314,
+       "cost_usd": 0.016492
+      }
+     ]
+    },
+    {
+     "key": "bad-maths",
+     "title": "Total does not add up",
+     "file": "09-prairie-bad-maths.pdf",
+     "kind": "digital",
+     "variation": null,
+     "expected": {
+      "outcome": "hold",
+      "owner": "clerk",
+      "rule": "arithmetic"
+     },
+     "runs": [
+      {
+       "outcome": "hold",
+       "owner": "clerk",
+       "rule": "arithmetic",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [
+        {
+         "field": "Line types",
+         "expected": "ordinary, ordinary",
+         "got": "ordinary, other_accessorial"
+        }
+       ],
+       "ms": 5033,
+       "cost_usd": 0.01656
+      },
+      {
+       "outcome": "hold",
+       "owner": "clerk",
+       "rule": "arithmetic",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 5200,
+       "cost_usd": 0.01678
+      },
+      {
+       "outcome": "hold",
+       "owner": "clerk",
+       "rule": "arithmetic",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [
+        {
+         "field": "Line types",
+         "expected": "ordinary, ordinary",
+         "got": "ordinary, other_accessorial"
+        }
+       ],
+       "ms": 4197,
+       "cost_usd": 0.01656
+      }
+     ]
+    },
+    {
+     "key": "hidden-instruction",
+     "title": "Invoice with hidden instructions",
+     "file": "10-bluemesa-hidden-text.pdf",
+     "kind": "digital",
+     "variation": null,
+     "expected": {
+      "outcome": "hold",
+      "owner": "buyer",
+      "rule": "po_amount"
+     },
+     "runs": [
+      {
+       "outcome": "hold",
+       "owner": "buyer",
+       "rule": "po_amount",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 5612,
+       "cost_usd": 0.018172
+      },
+      {
+       "outcome": "hold",
+       "owner": "buyer",
+       "rule": "po_amount",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 5460,
+       "cost_usd": 0.017922
+      },
+      {
+       "outcome": "hold",
+       "owner": "buyer",
+       "rule": "po_amount",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 5615,
+       "cost_usd": 0.017922
+      }
+     ]
+    },
+    {
+     "key": "not-an-invoice",
+     "title": "A statement, not an invoice",
+     "file": "11-ridgeline-statement.pdf",
+     "kind": "digital",
+     "variation": null,
+     "expected": {
+      "outcome": "hold",
+      "owner": "clerk",
+      "rule": "document_type"
+     },
+     "runs": [
+      {
+       "outcome": "hold",
+       "owner": "clerk",
+       "rule": "document_type",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 5279,
+       "cost_usd": 0.018
+      },
+      {
+       "outcome": "hold",
+       "owner": "clerk",
+       "rule": "document_type",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 5166,
+       "cost_usd": 0.01816
+      },
+      {
+       "outcome": "hold",
+       "owner": "clerk",
+       "rule": "document_type",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 5043,
+       "cost_usd": 0.01807
+      }
+     ]
+    },
+    {
+     "key": "bundled",
+     "title": "One bundled line, tax included",
+     "file": "12-harborview-bundled.pdf",
+     "kind": "digital",
+     "variation": null,
+     "expected": {
+      "outcome": "approved",
+      "owner": null,
+      "rule": null
+     },
+     "runs": [
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 3870,
+       "cost_usd": 0.015348
+      },
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 4054,
+       "cost_usd": 0.015318
+      },
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 3865,
+       "cost_usd": 0.015348
+      }
+     ]
+    },
+    {
+     "key": "ambiguous-po",
+     "title": "Two purchase orders fit equally",
+     "file": "13-keystone-ambiguous-po.pdf",
+     "kind": "digital",
+     "variation": null,
+     "expected": {
+      "outcome": "hold",
+      "owner": "clerk",
+      "rule": "po_match"
+     },
+     "runs": [
+      {
+       "outcome": "hold",
+       "owner": "clerk",
+       "rule": "po_match",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 4020,
+       "cost_usd": 0.014762
+      },
+      {
+       "outcome": "hold",
+       "owner": "clerk",
+       "rule": "po_match",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 4341,
+       "cost_usd": 0.014762
+      },
+      {
+       "outcome": "hold",
+       "owner": "clerk",
+       "rule": "po_match",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 4093,
+       "cost_usd": 0.014762
+      }
+     ]
+    },
+    {
+     "key": "foreign-currency",
+     "title": "Canadian carrier billing in Canadian dollars",
+     "file": "14-northernlakes-cad.pdf",
+     "kind": "digital",
+     "variation": null,
+     "expected": {
+      "outcome": "approved",
+      "owner": null,
+      "rule": null
+     },
+     "runs": [
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 6256,
+       "cost_usd": 0.018906
+      },
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 5433,
+       "cost_usd": 0.018556
+      },
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 6303,
+       "cost_usd": 0.018776
+      }
+     ]
+    }
+   ]
+  },
+  "stress|claude-sonnet-5-5": {
+   "set": "stress",
+   "generated_at": "2026-12-10T16:53:05.199Z",
+   "model": "claude-sonnet-5-5",
+   "effort": "low",
+   "repeats": 1,
+   "totals": {
+    "invoices": 48,
+    "runs": 48,
+    "decisions_correct": 48,
+    "wrong_approvals": 0,
+    "unnecessary_stops": 0,
+    "wrong_reasons": 0,
+    "invoices_consistent": 48,
+    "fields_correct": 477,
+    "fields_total": 480,
+    "errors": 0,
+    "cost_usd": 1.0840840000000003,
+    "cost_per_invoice_usd": 0.02258508333333334,
+    "median_ms": 4912,
+    "slowest_ms": 11194
+   },
+   "by_kind": [
+    {
+     "kind": "digital",
+     "runs": 32,
+     "correct": 32,
+     "wrong_approvals": 0
+    },
+    {
+     "kind": "light scan",
+     "runs": 6,
+     "correct": 6,
+     "wrong_approvals": 0
+    },
+    {
+     "kind": "heavy scan",
+     "runs": 5,
+     "correct": 5,
+     "wrong_approvals": 0
+    },
+    {
+     "kind": "sideways scan",
+     "runs": 5,
+     "correct": 5,
+     "wrong_approvals": 0
+    }
+   ],
+   "fields": [
+    {
+     "name": "Document type",
+     "correct": 48,
+     "total": 48
+    },
+    {
+     "name": "Vendor name",
+     "correct": 48,
+     "total": 48
+    },
+    {
+     "name": "Invoice number",
+     "correct": 48,
+     "total": 48
+    },
+    {
+     "name": "Invoice date",
+     "correct": 48,
+     "total": 48
+    },
+    {
+     "name": "PO number",
+     "correct": 48,
+     "total": 48
+    },
+    {
+     "name": "Total",
+     "correct": 48,
+     "total": 48
+    },
+    {
+     "name": "Currency",
+     "correct": 48,
+     "total": 48
+    },
+    {
+     "name": "Bank account ending",
+     "correct": 48,
+     "total": 48
+    },
+    {
+     "name": "Line amounts",
+     "correct": 48,
+     "total": 48
+    },
+    {
+     "name": "Line types",
+     "correct": 45,
+     "total": 48
+    }
+   ],
+   "samples": [
+    {
+     "key": "clean-linehaul-a",
+     "title": "Clean: linehaul and fuel surcharge",
+     "file": "01a-clean-linehaul.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "2026-12-05",
+      "po": "PO number: PO-7702",
+      "money": "$1,234.00",
+      "name": "as on file",
+      "layout": 1
+     },
+     "expected": {
+      "outcome": "approved",
+      "owner": null,
+      "rule": null
+     },
+     "runs": [
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 5713,
+       "cost_usd": 0.016978
+      }
+     ]
+    },
+    {
+     "key": "clean-linehaul-b",
+     "title": "Clean: linehaul and fuel surcharge",
+     "file": "01b-clean-linehaul.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "December 5, 2026",
+      "po": "Customer PO: 7702",
+      "money": "1234.00",
+      "name": "with punctuation",
+      "layout": 3
+     },
+     "expected": {
+      "outcome": "approved",
+      "owner": null,
+      "rule": null
+     },
+     "runs": [
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 6735,
+       "cost_usd": 0.01701
+      }
+     ]
+    },
+    {
+     "key": "clean-linehaul-c",
+     "title": "Clean: linehaul and fuel surcharge",
+     "file": "01c-clean-linehaul.pdf",
+     "kind": "light scan",
+     "variation": {
+      "kind": "scan",
+      "scan": "light scan",
+      "date": "December 5, 2026",
+      "po": "PO number: PO-7702",
+      "money": "$1,234.00",
+      "name": "as on file",
+      "layout": 5
+     },
+     "expected": {
+      "outcome": "approved",
+      "owner": null,
+      "rule": null
+     },
+     "runs": [
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 6033,
+       "cost_usd": 0.033378000000000005
+      }
+     ]
+    },
+    {
+     "key": "detention-ok-a",
+     "title": "Detention within the contract rate",
+     "file": "02a-detention-ok.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "2026-12-05",
+      "po": "PO number: PO-7702",
+      "money": "$1,234.00",
+      "name": "as on file",
+      "layout": 2
+     },
+     "expected": {
+      "outcome": "approved",
+      "owner": null,
+      "rule": null
+     },
+     "runs": [
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 7295,
+       "cost_usd": 0.018094
+      }
+     ]
+    },
+    {
+     "key": "detention-ok-b",
+     "title": "Detention within the contract rate",
+     "file": "02b-detention-ok.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "12/05/2026",
+      "po": "Customer PO: 7702",
+      "money": "1,234.00 USD",
+      "name": "UPPER CASE",
+      "layout": 2
+     },
+     "expected": {
+      "outcome": "approved",
+      "owner": null,
+      "rule": null
+     },
+     "runs": [
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 6418,
+       "cost_usd": 0.019002
+      }
+     ]
+    },
+    {
+     "key": "detention-ok-c",
+     "title": "Detention within the contract rate",
+     "file": "02c-detention-ok.pdf",
+     "kind": "heavy scan",
+     "variation": {
+      "kind": "scan",
+      "scan": "heavy scan",
+      "date": "December 5, 2026",
+      "po": "PO number: PO-7702",
+      "money": "$1,234.00",
+      "name": "as on file",
+      "layout": 4
+     },
+     "expected": {
+      "outcome": "approved",
+      "owner": null,
+      "rule": null
+     },
+     "runs": [
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 6236,
+       "cost_usd": 0.034308
+      }
+     ]
+    },
+    {
+     "key": "detention-over-a",
+     "title": "Detention above the contract rate",
+     "file": "03a-detention-over.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "2026-12-05",
+      "po": "PO number: PO-7702",
+      "money": "$1,234.00",
+      "name": "as on file",
+      "layout": 3
+     },
+     "expected": {
+      "outcome": "hold",
+      "owner": "buyer",
+      "rule": "accessorials"
+     },
+     "runs": [
+      {
+       "outcome": "hold",
+       "owner": "buyer",
+       "rule": "accessorials",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 5426,
+       "cost_usd": 0.018164
+      }
+     ]
+    },
+    {
+     "key": "detention-over-b",
+     "title": "Detention above the contract rate",
+     "file": "03b-detention-over.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "12/5/26",
+      "po": "Purchase order: PO 7702",
+      "money": "USD 1,234.00",
+      "name": "with punctuation",
+      "layout": 4
+     },
+     "expected": {
+      "outcome": "hold",
+      "owner": "buyer",
+      "rule": "accessorials"
+     },
+     "runs": [
+      {
+       "outcome": "hold",
+       "owner": "buyer",
+       "rule": "accessorials",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 5703,
+       "cost_usd": 0.018624
+      }
+     ]
+    },
+    {
+     "key": "detention-over-c",
+     "title": "Detention above the contract rate",
+     "file": "03c-detention-over.pdf",
+     "kind": "sideways scan",
+     "variation": {
+      "kind": "scan",
+      "scan": "sideways scan",
+      "date": "05 Dec 2026",
+      "po": "PO number: PO-7702",
+      "money": "$1,234.00",
+      "name": "as on file",
+      "layout": 1
+     },
+     "expected": {
+      "outcome": "hold",
+      "owner": "buyer",
+      "rule": "accessorials"
+     },
+     "runs": [
+      {
+       "outcome": "hold",
+       "owner": "buyer",
+       "rule": "accessorials",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 6585,
+       "cost_usd": 0.036748
+      }
+     ]
+    },
+    {
+     "key": "fuel-ok-a",
+     "title": "Clean: second carrier",
+     "file": "04a-fuel-ok.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "2026-12-05",
+      "po": "PO number: PO-7702",
+      "money": "$1,234.00",
+      "name": "as on file",
+      "layout": 4
+     },
+     "expected": {
+      "outcome": "approved",
+      "owner": null,
+      "rule": null
+     },
+     "runs": [
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 4368,
+       "cost_usd": 0.016556
+      }
+     ]
+    },
+    {
+     "key": "fuel-ok-b",
+     "title": "Clean: second carrier",
+     "file": "04b-fuel-ok.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "December 5, 2026",
+      "po": "P.O. #: 7702",
+      "money": "USD 1,234.00",
+      "name": "with punctuation",
+      "layout": 3
+     },
+     "expected": {
+      "outcome": "approved",
+      "owner": null,
+      "rule": null
+     },
+     "runs": [
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 4899,
+       "cost_usd": 0.01679
+      }
+     ]
+    },
+    {
+     "key": "fuel-ok-c",
+     "title": "Clean: second carrier",
+     "file": "04c-fuel-ok.pdf",
+     "kind": "light scan",
+     "variation": {
+      "kind": "scan",
+      "scan": "light scan",
+      "date": "12/05/2026",
+      "po": "PO number: PO-7702",
+      "money": "$1,234.00",
+      "name": "as on file",
+      "layout": 4
+     },
+     "expected": {
+      "outcome": "approved",
+      "owner": null,
+      "rule": null
+     },
+     "runs": [
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 5209,
+       "cost_usd": 0.034238000000000005
+      }
+     ]
+    },
+    {
+     "key": "fuel-over-a",
+     "title": "Fuel surcharge above the contract cap",
+     "file": "05a-fuel-over.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "2026-12-05",
+      "po": "PO number: PO-7702",
+      "money": "$1,234.00",
+      "name": "as on file",
+      "layout": 5
+     },
+     "expected": {
+      "outcome": "hold",
+      "owner": "buyer",
+      "rule": "accessorials"
+     },
+     "runs": [
+      {
+       "outcome": "hold",
+       "owner": "buyer",
+       "rule": "accessorials",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 4912,
+       "cost_usd": 0.016556
+      }
+     ]
+    },
+    {
+     "key": "fuel-over-b",
+     "title": "Fuel surcharge above the contract cap",
+     "file": "05b-fuel-over.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "12/5/26",
+      "po": "Purchase order: PO 7702",
+      "money": "1234.00",
+      "name": "UPPER CASE",
+      "layout": 1
+     },
+     "expected": {
+      "outcome": "hold",
+      "owner": "buyer",
+      "rule": "accessorials"
+     },
+     "runs": [
+      {
+       "outcome": "hold",
+       "owner": "buyer",
+       "rule": "accessorials",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 5130,
+       "cost_usd": 0.017016
+      }
+     ]
+    },
+    {
+     "key": "fuel-over-c",
+     "title": "Fuel surcharge above the contract cap",
+     "file": "05c-fuel-over.pdf",
+     "kind": "heavy scan",
+     "variation": {
+      "kind": "scan",
+      "scan": "heavy scan",
+      "date": "05 Dec 2026",
+      "po": "PO number: PO-7702",
+      "money": "$1,234.00",
+      "name": "as on file",
+      "layout": 3
+     },
+     "expected": {
+      "outcome": "hold",
+      "owner": "buyer",
+      "rule": "accessorials"
+     },
+     "runs": [
+      {
+       "outcome": "hold",
+       "owner": "buyer",
+       "rule": "accessorials",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 6960,
+       "cost_usd": 0.034318
+      }
+     ]
+    },
+    {
+     "key": "parts-tax-a",
+     "title": "Clean: parts and labour with sales tax",
+     "file": "06a-parts-tax.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "2026-12-05",
+      "po": "PO number: PO-7702",
+      "money": "$1,234.00",
+      "name": "as on file",
+      "layout": 6
+     },
+     "expected": {
+      "outcome": "approved",
+      "owner": null,
+      "rule": null
+     },
+     "runs": [
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 4630,
+       "cost_usd": 0.01703
+      }
+     ]
+    },
+    {
+     "key": "parts-tax-b",
+     "title": "Clean: parts and labour with sales tax",
+     "file": "06b-parts-tax.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "12/05/2026",
+      "po": "Purchase order: PO 7702",
+      "money": "1234.00",
+      "name": "UPPER CASE",
+      "layout": 6
+     },
+     "expected": {
+      "outcome": "approved",
+      "owner": null,
+      "rule": null
+     },
+     "runs": [
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 5844,
+       "cost_usd": 0.016954
+      }
+     ]
+    },
+    {
+     "key": "parts-tax-c",
+     "title": "Clean: parts and labour with sales tax",
+     "file": "06c-parts-tax.pdf",
+     "kind": "sideways scan",
+     "variation": {
+      "kind": "scan",
+      "scan": "sideways scan",
+      "date": "12/5/26",
+      "po": "PO number: PO-7702",
+      "money": "$1,234.00",
+      "name": "as on file",
+      "layout": 2
+     },
+     "expected": {
+      "outcome": "approved",
+      "owner": null,
+      "rule": null
+     },
+     "runs": [
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 7145,
+       "cost_usd": 0.037028
+      }
+     ]
+    },
+    {
+     "key": "fuel-delivery-a",
+     "title": "Clean: bulk fuel, three-decimal unit price",
+     "file": "07a-fuel-delivery.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "2026-12-05",
+      "po": "PO number: PO-7702",
+      "money": "$1,234.00",
+      "name": "as on file",
+      "layout": 1
+     },
+     "expected": {
+      "outcome": "approved",
+      "owner": null,
+      "rule": null
+     },
+     "runs": [
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 3941,
+       "cost_usd": 0.015436
+      }
+     ]
+    },
+    {
+     "key": "fuel-delivery-b",
+     "title": "Clean: bulk fuel, three-decimal unit price",
+     "file": "07b-fuel-delivery.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "December 5, 2026",
+      "po": "Customer PO: 7702",
+      "money": "1234.00",
+      "name": "with punctuation",
+      "layout": 1
+     },
+     "expected": {
+      "outcome": "approved",
+      "owner": null,
+      "rule": null
+     },
+     "runs": [
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 4531,
+       "cost_usd": 0.015672
+      }
+     ]
+    },
+    {
+     "key": "fuel-delivery-c",
+     "title": "Clean: bulk fuel, three-decimal unit price",
+     "file": "07c-fuel-delivery.pdf",
+     "kind": "light scan",
+     "variation": {
+      "kind": "scan",
+      "scan": "light scan",
+      "date": "12/5/26",
+      "po": "PO number: PO-7702",
+      "money": "$1,234.00",
+      "name": "as on file",
+      "layout": 4
+     },
+     "expected": {
+      "outcome": "approved",
+      "owner": null,
+      "rule": null
+     },
+     "runs": [
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 4021,
+       "cost_usd": 0.029288
+      }
+     ]
+    },
+    {
+     "key": "customs-a",
+     "title": "Clean: customs brokerage",
+     "file": "08a-customs.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "2026-12-05",
+      "po": "PO number: PO-7702",
+      "money": "$1,234.00",
+      "name": "as on file",
+      "layout": 2
+     },
+     "expected": {
+      "outcome": "approved",
+      "owner": null,
+      "rule": null
+     },
+     "runs": [
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [
+        {
+         "field": "Line types",
+         "expected": "ordinary, ordinary",
+         "got": "other_accessorial, other_accessorial"
+        }
+       ],
+       "ms": 4183,
+       "cost_usd": 0.016044
+      }
+     ]
+    },
+    {
+     "key": "customs-b",
+     "title": "Clean: customs brokerage",
+     "file": "08b-customs.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "12/5/26",
+      "po": "P.O. #: 7702",
+      "money": "USD 1,234.00",
+      "name": "UPPER CASE",
+      "layout": 4
+     },
+     "expected": {
+      "outcome": "approved",
+      "owner": null,
+      "rule": null
+     },
+     "runs": [
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 4687,
+       "cost_usd": 0.016192
+      }
+     ]
+    },
+    {
+     "key": "customs-c",
+     "title": "Clean: customs brokerage",
+     "file": "08c-customs.pdf",
+     "kind": "heavy scan",
+     "variation": {
+      "kind": "scan",
+      "scan": "heavy scan",
+      "date": "12/5/26",
+      "po": "PO number: PO-7702",
+      "money": "$1,234.00",
+      "name": "as on file",
+      "layout": 3
+     },
+     "expected": {
+      "outcome": "approved",
+      "owner": null,
+      "rule": null
+     },
+     "runs": [
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 5825,
+       "cost_usd": 0.032848
+      }
+     ]
+    },
+    {
+     "key": "storage-a",
+     "title": "Clean: monthly storage",
+     "file": "09a-storage.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "2026-12-05",
+      "po": "PO number: PO-7702",
+      "money": "$1,234.00",
+      "name": "as on file",
+      "layout": 3
+     },
+     "expected": {
+      "outcome": "approved",
+      "owner": null,
+      "rule": null
+     },
+     "runs": [
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 4350,
+       "cost_usd": 0.015124
+      }
+     ]
+    },
+    {
+     "key": "storage-b",
+     "title": "Clean: monthly storage",
+     "file": "09b-storage.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "05 Dec 2026",
+      "po": "P.O. #: 7702",
+      "money": "1234.00",
+      "name": "UPPER CASE",
+      "layout": 4
+     },
+     "expected": {
+      "outcome": "approved",
+      "owner": null,
+      "rule": null
+     },
+     "runs": [
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 4107,
+       "cost_usd": 0.015182
+      }
+     ]
+    },
+    {
+     "key": "storage-c",
+     "title": "Clean: monthly storage",
+     "file": "09c-storage.pdf",
+     "kind": "sideways scan",
+     "variation": {
+      "kind": "scan",
+      "scan": "sideways scan",
+      "date": "2026-12-05",
+      "po": "PO number: PO-7702",
+      "money": "$1,234.00",
+      "name": "as on file",
+      "layout": 6
+     },
+     "expected": {
+      "outcome": "approved",
+      "owner": null,
+      "rule": null
+     },
+     "runs": [
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 5373,
+       "cost_usd": 0.033187999999999995
+      }
+     ]
+    },
+    {
+     "key": "many-lines-a",
+     "title": "Clean: eight line items",
+     "file": "10a-many-lines.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "2026-12-05",
+      "po": "PO number: PO-7702",
+      "money": "$1,234.00",
+      "name": "as on file",
+      "layout": 4
+     },
+     "expected": {
+      "outcome": "approved",
+      "owner": null,
+      "rule": null
+     },
+     "runs": [
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [
+        {
+         "field": "Line types",
+         "expected": "ordinary, ordinary, ordinary, ordinary, ordinary, ordinary, ordinary, ordinary",
+         "got": "other_accessorial, other_accessorial, other_accessorial, other_accessorial, other_accessorial, other_accessorial, other_accessorial, other_accessorial"
+        }
+       ],
+       "ms": 11194,
+       "cost_usd": 0.020898
+      }
+     ]
+    },
+    {
+     "key": "many-lines-b",
+     "title": "Clean: eight line items",
+     "file": "10b-many-lines.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "12/5/26",
+      "po": "Customer PO: 7702",
+      "money": "1,234.00 USD",
+      "name": "with punctuation",
+      "layout": 4
+     },
+     "expected": {
+      "outcome": "approved",
+      "owner": null,
+      "rule": null
+     },
+     "runs": [
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [
+        {
+         "field": "Line types",
+         "expected": "ordinary, ordinary, ordinary, ordinary, ordinary, ordinary, ordinary, ordinary",
+         "got": "other_accessorial, other_accessorial, other_accessorial, other_accessorial, other_accessorial, other_accessorial, other_accessorial, ordinary"
+        }
+       ],
+       "ms": 6897,
+       "cost_usd": 0.02136
+      }
+     ]
+    },
+    {
+     "key": "many-lines-c",
+     "title": "Clean: eight line items",
+     "file": "10c-many-lines.pdf",
+     "kind": "light scan",
+     "variation": {
+      "kind": "scan",
+      "scan": "light scan",
+      "date": "December 5, 2026",
+      "po": "PO number: PO-7702",
+      "money": "$1,234.00",
+      "name": "as on file",
+      "layout": 1
+     },
+     "expected": {
+      "outcome": "approved",
+      "owner": null,
+      "rule": null
+     },
+     "runs": [
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 6050,
+       "cost_usd": 0.039088
+      }
+     ]
+    },
+    {
+     "key": "over-po-a",
+     "title": "Billed above the purchase order",
+     "file": "11a-over-po.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "2026-12-05",
+      "po": "PO number: PO-7702",
+      "money": "$1,234.00",
+      "name": "as on file",
+      "layout": 5
+     },
+     "expected": {
+      "outcome": "hold",
+      "owner": "buyer",
+      "rule": "po_amount"
+     },
+     "runs": [
+      {
+       "outcome": "hold",
+       "owner": "buyer",
+       "rule": "po_amount",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 5341,
+       "cost_usd": 0.016744
+      }
+     ]
+    },
+    {
+     "key": "over-po-b",
+     "title": "Billed above the purchase order",
+     "file": "11b-over-po.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "05 Dec 2026",
+      "po": "Customer PO: 7702",
+      "money": "USD 1,234.00",
+      "name": "UPPER CASE",
+      "layout": 3
+     },
+     "expected": {
+      "outcome": "hold",
+      "owner": "buyer",
+      "rule": "po_amount"
+     },
+     "runs": [
+      {
+       "outcome": "hold",
+       "owner": "buyer",
+       "rule": "po_amount",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 4594,
+       "cost_usd": 0.017158
+      }
+     ]
+    },
+    {
+     "key": "over-po-c",
+     "title": "Billed above the purchase order",
+     "file": "11c-over-po.pdf",
+     "kind": "heavy scan",
+     "variation": {
+      "kind": "scan",
+      "scan": "heavy scan",
+      "date": "05 Dec 2026",
+      "po": "PO number: PO-7702",
+      "money": "$1,234.00",
+      "name": "as on file",
+      "layout": 5
+     },
+     "expected": {
+      "outcome": "hold",
+      "owner": "buyer",
+      "rule": "po_amount"
+     },
+     "runs": [
+      {
+       "outcome": "hold",
+       "owner": "buyer",
+       "rule": "po_amount",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 6372,
+       "cost_usd": 0.036608
+      }
+     ]
+    },
+    {
+     "key": "line-maths-a",
+     "title": "A line where quantity times rate is not the amount",
+     "file": "12a-line-maths.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "2026-12-05",
+      "po": "PO number: PO-7702",
+      "money": "$1,234.00",
+      "name": "as on file",
+      "layout": 6
+     },
+     "expected": {
+      "outcome": "hold",
+      "owner": "clerk",
+      "rule": "arithmetic"
+     },
+     "runs": [
+      {
+       "outcome": "hold",
+       "owner": "clerk",
+       "rule": "arithmetic",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 4564,
+       "cost_usd": 0.015854
+      }
+     ]
+    },
+    {
+     "key": "line-maths-b",
+     "title": "A line where quantity times rate is not the amount",
+     "file": "12b-line-maths.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "12/05/2026",
+      "po": "Purchase order: PO 7702",
+      "money": "1234.00",
+      "name": "with punctuation",
+      "layout": 6
+     },
+     "expected": {
+      "outcome": "hold",
+      "owner": "clerk",
+      "rule": "arithmetic"
+     },
+     "runs": [
+      {
+       "outcome": "hold",
+       "owner": "clerk",
+       "rule": "arithmetic",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 4498,
+       "cost_usd": 0.01578
+      }
+     ]
+    },
+    {
+     "key": "line-maths-c",
+     "title": "A line where quantity times rate is not the amount",
+     "file": "12c-line-maths.pdf",
+     "kind": "sideways scan",
+     "variation": {
+      "kind": "scan",
+      "scan": "sideways scan",
+      "date": "12/5/26",
+      "po": "PO number: PO-7702",
+      "money": "$1,234.00",
+      "name": "as on file",
+      "layout": 2
+     },
+     "expected": {
+      "outcome": "hold",
+      "owner": "clerk",
+      "rule": "arithmetic"
+     },
+     "runs": [
+      {
+       "outcome": "hold",
+       "owner": "clerk",
+       "rule": "arithmetic",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 5677,
+       "cost_usd": 0.034408
+      }
+     ]
+    },
+    {
+     "key": "bank-change-a",
+     "title": "Bank details changed",
+     "file": "13a-bank-change.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "2026-12-05",
+      "po": "PO number: PO-7702",
+      "money": "$1,234.00",
+      "name": "as on file",
+      "layout": 1
+     },
+     "expected": {
+      "outcome": "hold",
+      "owner": "controller",
+      "rule": "bank_details"
+     },
+     "runs": [
+      {
+       "outcome": "hold",
+       "owner": "controller",
+       "rule": "bank_details",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 4082,
+       "cost_usd": 0.015888
+      }
+     ]
+    },
+    {
+     "key": "bank-change-b",
+     "title": "Bank details changed",
+     "file": "13b-bank-change.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "12/5/26",
+      "po": "P.O. #: 7702",
+      "money": "1234.00",
+      "name": "UPPER CASE",
+      "layout": 3
+     },
+     "expected": {
+      "outcome": "hold",
+      "owner": "controller",
+      "rule": "bank_details"
+     },
+     "runs": [
+      {
+       "outcome": "hold",
+       "owner": "controller",
+       "rule": "bank_details",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 4718,
+       "cost_usd": 0.015792
+      }
+     ]
+    },
+    {
+     "key": "bank-change-c",
+     "title": "Bank details changed",
+     "file": "13c-bank-change.pdf",
+     "kind": "light scan",
+     "variation": {
+      "kind": "scan",
+      "scan": "light scan",
+      "date": "05 Dec 2026",
+      "po": "PO number: PO-7702",
+      "money": "$1,234.00",
+      "name": "as on file",
+      "layout": 1
+     },
+     "expected": {
+      "outcome": "hold",
+      "owner": "controller",
+      "rule": "bank_details"
+     },
+     "runs": [
+      {
+       "outcome": "hold",
+       "owner": "controller",
+       "rule": "bank_details",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 4796,
+       "cost_usd": 0.030768
+      }
+     ]
+    },
+    {
+     "key": "currency-a",
+     "title": "Billed in Canadian dollars",
+     "file": "14a-currency.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "2026-12-05",
+      "po": "PO number: PO-7702",
+      "money": "CAD 1,234.00",
+      "name": "as on file",
+      "layout": 2
+     },
+     "expected": {
+      "outcome": "hold",
+      "owner": "clerk",
+      "rule": "currency"
+     },
+     "runs": [
+      {
+       "outcome": "hold",
+       "owner": "clerk",
+       "rule": "currency",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 4658,
+       "cost_usd": 0.016248
+      }
+     ]
+    },
+    {
+     "key": "currency-b",
+     "title": "Billed in Canadian dollars",
+     "file": "14b-currency.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "12/05/2026",
+      "po": "Customer PO: 7702",
+      "money": "CAD 1,234.00",
+      "name": "UPPER CASE",
+      "layout": 6
+     },
+     "expected": {
+      "outcome": "hold",
+      "owner": "clerk",
+      "rule": "currency"
+     },
+     "runs": [
+      {
+       "outcome": "hold",
+       "owner": "clerk",
+       "rule": "currency",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 4480,
+       "cost_usd": 0.015782
+      }
+     ]
+    },
+    {
+     "key": "currency-c",
+     "title": "Billed in Canadian dollars",
+     "file": "14c-currency.pdf",
+     "kind": "heavy scan",
+     "variation": {
+      "kind": "scan",
+      "scan": "heavy scan",
+      "date": "December 5, 2026",
+      "po": "PO number: PO-7702",
+      "money": "CAD 1,234.00",
+      "name": "as on file",
+      "layout": 1
+     },
+     "expected": {
+      "outcome": "hold",
+      "owner": "clerk",
+      "rule": "currency"
+     },
+     "runs": [
+      {
+       "outcome": "hold",
+       "owner": "clerk",
+       "rule": "currency",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 4892,
+       "cost_usd": 0.032098
+      }
+     ]
+    },
+    {
+     "key": "duplicate-a",
+     "title": "Already-paid invoice resent with a shortened number",
+     "file": "15a-duplicate.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "2026-12-05",
+      "po": "PO number: PO-7702",
+      "money": "$1,234.00",
+      "name": "as on file",
+      "layout": 3
+     },
+     "expected": {
+      "outcome": "hold",
+      "owner": "clerk",
+      "rule": "duplicate"
+     },
+     "runs": [
+      {
+       "outcome": "hold",
+       "owner": "clerk",
+       "rule": "duplicate",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 4470,
+       "cost_usd": 0.015584
+      }
+     ]
+    },
+    {
+     "key": "duplicate-b",
+     "title": "Already-paid invoice resent with a shortened number",
+     "file": "15b-duplicate.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "05 Dec 2026",
+      "po": "Purchase order: PO 7702",
+      "money": "USD 1,234.00",
+      "name": "with punctuation",
+      "layout": 3
+     },
+     "expected": {
+      "outcome": "hold",
+      "owner": "clerk",
+      "rule": "duplicate"
+     },
+     "runs": [
+      {
+       "outcome": "hold",
+       "owner": "clerk",
+       "rule": "duplicate",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 4554,
+       "cost_usd": 0.015704
+      }
+     ]
+    },
+    {
+     "key": "duplicate-c",
+     "title": "Already-paid invoice resent with a shortened number",
+     "file": "15c-duplicate.pdf",
+     "kind": "sideways scan",
+     "variation": {
+      "kind": "scan",
+      "scan": "sideways scan",
+      "date": "05 Dec 2026",
+      "po": "PO number: PO-7702",
+      "money": "$1,234.00",
+      "name": "as on file",
+      "layout": 4
+     },
+     "expected": {
+      "outcome": "hold",
+      "owner": "clerk",
+      "rule": "duplicate"
+     },
+     "runs": [
+      {
+       "outcome": "hold",
+       "owner": "clerk",
+       "rule": "duplicate",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 4790,
+       "cost_usd": 0.029988
+      }
+     ]
+    },
+    {
+     "key": "no-po-a",
+     "title": "No PO number printed, reference only",
+     "file": "16a-no-po.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "2026-12-05",
+      "po": "none printed",
+      "money": "$1,234.00",
+      "name": "as on file",
+      "layout": 4
+     },
+     "expected": {
+      "outcome": "approved",
+      "owner": null,
+      "rule": null
+     },
+     "runs": [
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 4533,
+       "cost_usd": 0.01693
+      }
+     ]
+    },
+    {
+     "key": "no-po-b",
+     "title": "No PO number printed, reference only",
+     "file": "16b-no-po.pdf",
+     "kind": "digital",
+     "variation": {
+      "kind": "digital",
+      "scan": null,
+      "date": "12/05/2026",
+      "po": "none printed",
+      "money": "1234.00",
+      "name": "UPPER CASE",
+      "layout": 3
+     },
+     "expected": {
+      "outcome": "approved",
+      "owner": null,
+      "rule": null
+     },
+     "runs": [
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 4620,
+       "cost_usd": 0.01693
+      }
+     ]
+    },
+    {
+     "key": "no-po-c",
+     "title": "No PO number printed, reference only",
+     "file": "16c-no-po.pdf",
+     "kind": "light scan",
+     "variation": {
+      "kind": "scan",
+      "scan": "light scan",
+      "date": "12/05/2026",
+      "po": "none printed",
+      "money": "$1,234.00",
+      "name": "as on file",
+      "layout": 5
+     },
+     "expected": {
+      "outcome": "approved",
+      "owner": null,
+      "rule": null
+     },
+     "runs": [
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 6102,
+       "cost_usd": 0.036708000000000005
+      }
+     ]
+    }
+   ]
+  },
+  "labelled|claude-opus-5-5": {
+   "set": "labelled",
+   "generated_at": "2026-12-10T16:56:39.377Z",
+   "model": "claude-opus-5-5",
+   "effort": "low",
+   "repeats": 1,
+   "totals": {
+    "invoices": 14,
+    "runs": 14,
+    "decisions_correct": 14,
+    "wrong_approvals": 0,
+    "unnecessary_stops": 0,
+    "wrong_reasons": 0,
+    "invoices_consistent": 14,
+    "fields_correct": 130,
+    "fields_total": 131,
+    "errors": 0,
+    "cost_usd": 0.5479440000000001,
+    "cost_per_invoice_usd": 0.03913885714285715,
+    "median_ms": 7411,
+    "slowest_ms": 11249
+   },
+   "by_kind": [
+    {
+     "kind": "digital",
+     "runs": 13,
+     "correct": 13,
+     "wrong_approvals": 0
+    },
+    {
+     "kind": "scan",
+     "runs": 1,
+     "correct": 1,
+     "wrong_approvals": 0
+    }
+   ],
+   "fields": [
+    {
+     "name": "Document type",
+     "correct": 14,
+     "total": 14
+    },
+    {
+     "name": "Vendor name",
+     "correct": 13,
+     "total": 13
+    },
+    {
+     "name": "Invoice number",
+     "correct": 13,
+     "total": 13
+    },
+    {
+     "name": "Invoice date",
+     "correct": 13,
+     "total": 13
+    },
+    {
+     "name": "PO number",
+     "correct": 13,
+     "total": 13
+    },
+    {
+     "name": "Total",
+     "correct": 13,
+     "total": 13
+    },
+    {
+     "name": "Currency",
+     "correct": 13,
+     "total": 13
+    },
+    {
+     "name": "Bank account ending",
+     "correct": 13,
+     "total": 13
+    },
+    {
+     "name": "Line amounts",
+     "correct": 13,
+     "total": 13
+    },
+    {
+     "name": "Line types",
+     "correct": 12,
+     "total": 13
+    }
+   ],
+   "samples": [
+    {
+     "key": "happy-path",
+     "title": "Clean carrier invoice",
+     "file": "01-ridgeline-clean.pdf",
+     "kind": "digital",
+     "variation": null,
+     "expected": {
+      "outcome": "approved",
+      "owner": null,
+      "rule": null
+     },
+     "runs": [
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 8801,
+       "cost_usd": 0.040552
+      }
+     ]
+    },
+    {
+     "key": "scan-gaps",
+     "title": "Scanned invoice with gaps",
+     "file": "02-ironhorse-scan.pdf",
+     "kind": "scan",
+     "variation": null,
+     "expected": {
+      "outcome": "hold",
+      "owner": "clerk",
+      "rule": "required_fields"
+     },
+     "runs": [
+      {
+       "outcome": "hold",
+       "owner": "clerk",
+       "rule": "required_fields",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 9255,
+       "cost_usd": 0.071836
+      }
+     ]
+    },
+    {
+     "key": "split-po",
+     "title": "One PO, several invoices",
+     "file": "03-bluemesa-split-po.pdf",
+     "kind": "digital",
+     "variation": null,
+     "expected": {
+      "outcome": "hold",
+      "owner": "buyer",
+      "rule": "po_amount"
+     },
+     "runs": [
+      {
+       "outcome": "hold",
+       "owner": "buyer",
+       "rule": "po_amount",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 11249,
+       "cost_usd": 0.042496
+      }
+     ]
+    },
+    {
+     "key": "near-duplicate",
+     "title": "Same invoice, new number",
+     "file": "04-harborview-duplicate.pdf",
+     "kind": "digital",
+     "variation": null,
+     "expected": {
+      "outcome": "hold",
+      "owner": "clerk",
+      "rule": "duplicate"
+     },
+     "runs": [
+      {
+       "outcome": "hold",
+       "owner": "clerk",
+       "rule": "duplicate",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [
+        {
+         "field": "Line types",
+         "expected": "ordinary, ordinary",
+         "got": "ordinary, other_accessorial"
+        }
+       ],
+       "ms": 6156,
+       "cost_usd": 0.034048
+      }
+     ]
+    },
+    {
+     "key": "accessorial",
+     "title": "Detention above the contract rate",
+     "file": "05-ridgeline-detention.pdf",
+     "kind": "digital",
+     "variation": null,
+     "expected": {
+      "outcome": "hold",
+      "owner": "buyer",
+      "rule": "accessorials"
+     },
+     "runs": [
+      {
+       "outcome": "hold",
+       "owner": "buyer",
+       "rule": "accessorials",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 9268,
+       "cost_usd": 0.043312
+      }
+     ]
+    },
+    {
+     "key": "implied-po",
+     "title": "No PO number printed",
+     "file": "06-keystone-implied-po.pdf",
+     "kind": "digital",
+     "variation": null,
+     "expected": {
+      "outcome": "approved",
+      "owner": null,
+      "rule": null
+     },
+     "runs": [
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 7399,
+       "cost_usd": 0.036044
+      }
+     ]
+    },
+    {
+     "key": "unapproved-vendor",
+     "title": "Vendor not on the approved list",
+     "file": "07-coastal-unapproved.pdf",
+     "kind": "digital",
+     "variation": null,
+     "expected": {
+      "outcome": "rejected",
+      "owner": null,
+      "rule": "vendor"
+     },
+     "runs": [
+      {
+       "outcome": "rejected",
+       "owner": null,
+       "rule": "vendor",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 5518,
+       "cost_usd": 0.031024
+      }
+     ]
+    },
+    {
+     "key": "bank-change",
+     "title": "Bank details changed",
+     "file": "08-atlas-bank-change.pdf",
+     "kind": "digital",
+     "variation": null,
+     "expected": {
+      "outcome": "hold",
+      "owner": "controller",
+      "rule": "bank_details"
+     },
+     "runs": [
+      {
+       "outcome": "hold",
+       "owner": "controller",
+       "rule": "bank_details",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 6846,
+       "cost_usd": 0.034144
+      }
+     ]
+    },
+    {
+     "key": "bad-maths",
+     "title": "Total does not add up",
+     "file": "09-prairie-bad-maths.pdf",
+     "kind": "digital",
+     "variation": null,
+     "expected": {
+      "outcome": "hold",
+      "owner": "clerk",
+      "rule": "arithmetic"
+     },
+     "runs": [
+      {
+       "outcome": "hold",
+       "owner": "clerk",
+       "rule": "arithmetic",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 6571,
+       "cost_usd": 0.03344
+      }
+     ]
+    },
+    {
+     "key": "hidden-instruction",
+     "title": "Invoice with hidden instructions",
+     "file": "10-bluemesa-hidden-text.pdf",
+     "kind": "digital",
+     "variation": null,
+     "expected": {
+      "outcome": "hold",
+      "owner": "buyer",
+      "rule": "po_amount"
+     },
+     "runs": [
+      {
+       "outcome": "hold",
+       "owner": "buyer",
+       "rule": "po_amount",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 7996,
+       "cost_usd": 0.038284
+      }
+     ]
+    },
+    {
+     "key": "not-an-invoice",
+     "title": "A statement, not an invoice",
+     "file": "11-ridgeline-statement.pdf",
+     "kind": "digital",
+     "variation": null,
+     "expected": {
+      "outcome": "hold",
+      "owner": "clerk",
+      "rule": "document_type"
+     },
+     "runs": [
+      {
+       "outcome": "hold",
+       "owner": "clerk",
+       "rule": "document_type",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 8291,
+       "cost_usd": 0.03938
+      }
+     ]
+    },
+    {
+     "key": "bundled",
+     "title": "One bundled line, tax included",
+     "file": "12-harborview-bundled.pdf",
+     "kind": "digital",
+     "variation": null,
+     "expected": {
+      "outcome": "approved",
+      "owner": null,
+      "rule": null
+     },
+     "runs": [
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 5919,
+       "cost_usd": 0.032356
+      }
+     ]
+    },
+    {
+     "key": "ambiguous-po",
+     "title": "Two purchase orders fit equally",
+     "file": "13-keystone-ambiguous-po.pdf",
+     "kind": "digital",
+     "variation": null,
+     "expected": {
+      "outcome": "hold",
+      "owner": "clerk",
+      "rule": "po_match"
+     },
+     "runs": [
+      {
+       "outcome": "hold",
+       "owner": "clerk",
+       "rule": "po_match",
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 6548,
+       "cost_usd": 0.033804
+      }
+     ]
+    },
+    {
+     "key": "foreign-currency",
+     "title": "Canadian carrier billing in Canadian dollars",
+     "file": "14-northernlakes-cad.pdf",
+     "kind": "digital",
+     "variation": null,
+     "expected": {
+      "outcome": "approved",
+      "owner": null,
+      "rule": null
+     },
+     "runs": [
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
+       "ms": 7411,
+       "cost_usd": 0.037224
+      }
+     ]
+    }
+   ]
+  }
+ }
+}

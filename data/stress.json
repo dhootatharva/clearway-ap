@@ -1,0 +1,3073 @@
+{
+ "invoices": [
+  {
+   "key": "clean-linehaul-a",
+   "file": "01a-clean-linehaul.pdf",
+   "order": 1,
+   "title": "Clean: linehaul and fuel surcharge",
+   "scenario": "clean-linehaul",
+   "variation": {
+    "kind": "digital",
+    "scan": null,
+    "date": "2026-12-05",
+    "po": "PO number: PO-7702",
+    "money": "$1,234.00",
+    "name": "as on file",
+    "layout": 1
+   },
+   "vendor_id": "V001",
+   "vendor_name": "Ridgeline Carriers LLC",
+   "style": 1,
+   "scan": false,
+   "doc_title": "INVOICE",
+   "invoice_number": "INV-RC-60425",
+   "date": "2026-12-07",
+   "date_text": "2026-12-07",
+   "refs": [
+    [
+     "Bill of lading",
+     "884213"
+    ],
+    [
+     "Origin",
+     "Dallas, TX"
+    ],
+    [
+     "Destination",
+     "Memphis, TN"
+    ]
+   ],
+   "lines": [
+    {
+     "desc": "Linehaul, 53' dry van, Dallas TX to Memphis TN",
+     "qty": 1,
+     "unit": "load",
+     "unit_price": 4250.0,
+     "amount": 4250.0,
+     "category": "linehaul"
+    },
+    {
+     "desc": "Fuel surcharge, 14% of linehaul",
+     "qty": 1,
+     "unit": "",
+     "unit_price": 595.0,
+     "amount": 595.0,
+     "category": "fuel_surcharge"
+    }
+   ],
+   "subtotal": 4845.0,
+   "tax": 0,
+   "total": 4845.0,
+   "terms": "Net 30",
+   "currency": "USD",
+   "po_number": "PO-7702",
+   "po_label": "PO number",
+   "po_text": "PO-7702"
+  },
+  {
+   "key": "clean-linehaul-b",
+   "file": "01b-clean-linehaul.pdf",
+   "order": 2,
+   "title": "Clean: linehaul and fuel surcharge",
+   "scenario": "clean-linehaul",
+   "variation": {
+    "kind": "digital",
+    "scan": null,
+    "date": "December 5, 2026",
+    "po": "Customer PO: 7702",
+    "money": "1234.00",
+    "name": "with punctuation",
+    "layout": 3
+   },
+   "vendor_id": "V001",
+   "vendor_name": "Ridgeline Carriers, L.L.C.",
+   "style": 3,
+   "scan": false,
+   "doc_title": "INVOICE",
+   "invoice_number": "INV-RC-82683",
+   "date": "2026-12-05",
+   "date_text": "December 5, 2026",
+   "refs": [
+    [
+     "Bill of lading",
+     "884213"
+    ],
+    [
+     "Origin",
+     "Dallas, TX"
+    ],
+    [
+     "Destination",
+     "Memphis, TN"
+    ]
+   ],
+   "lines": [
+    {
+     "desc": "Linehaul, 53' dry van, Dallas TX to Memphis TN",
+     "qty": 1,
+     "unit": "load",
+     "unit_price": 4250.0,
+     "amount": 4250.0,
+     "category": "linehaul"
+    },
+    {
+     "desc": "Fuel surcharge, 14% of linehaul",
+     "qty": 1,
+     "unit": "",
+     "unit_price": 595.0,
+     "amount": 595.0,
+     "category": "fuel_surcharge"
+    }
+   ],
+   "subtotal": 4845.0,
+   "tax": 0,
+   "total": 4845.0,
+   "terms": "Net 30",
+   "currency": "USD",
+   "po_number": "PO-7702",
+   "po_label": "Customer PO",
+   "po_text": "7702"
+  },
+  {
+   "key": "clean-linehaul-c",
+   "file": "01c-clean-linehaul.pdf",
+   "order": 3,
+   "title": "Clean: linehaul and fuel surcharge",
+   "scenario": "clean-linehaul",
+   "variation": {
+    "kind": "scan",
+    "scan": "light scan",
+    "date": "December 5, 2026",
+    "po": "PO number: PO-7702",
+    "money": "$1,234.00",
+    "name": "as on file",
+    "layout": 5
+   },
+   "vendor_id": "V001",
+   "vendor_name": "Ridgeline Carriers LLC",
+   "style": 5,
+   "scan": true,
+   "doc_title": "INVOICE",
+   "invoice_number": "INV-RC-35271",
+   "date": "2026-11-29",
+   "date_text": "November 29, 2026",
+   "refs": [
+    [
+     "Bill of lading",
+     "884213"
+    ],
+    [
+     "Origin",
+     "Dallas, TX"
+    ],
+    [
+     "Destination",
+     "Memphis, TN"
+    ]
+   ],
+   "lines": [
+    {
+     "desc": "Linehaul, 53' dry van, Dallas TX to Memphis TN",
+     "qty": 1,
+     "unit": "load",
+     "unit_price": 4250.0,
+     "amount": 4250.0,
+     "category": "linehaul"
+    },
+    {
+     "desc": "Fuel surcharge, 14% of linehaul",
+     "qty": 1,
+     "unit": "",
+     "unit_price": 595.0,
+     "amount": 595.0,
+     "category": "fuel_surcharge"
+    }
+   ],
+   "subtotal": 4845.0,
+   "tax": 0,
+   "total": 4845.0,
+   "terms": "Net 30",
+   "currency": "USD",
+   "po_number": "PO-7702",
+   "po_label": "PO number",
+   "po_text": "PO-7702"
+  },
+  {
+   "key": "detention-ok-a",
+   "file": "02a-detention-ok.pdf",
+   "order": 4,
+   "title": "Detention within the contract rate",
+   "scenario": "detention-ok",
+   "variation": {
+    "kind": "digital",
+    "scan": null,
+    "date": "2026-12-05",
+    "po": "PO number: PO-7702",
+    "money": "$1,234.00",
+    "name": "as on file",
+    "layout": 2
+   },
+   "vendor_id": "V001",
+   "vendor_name": "Ridgeline Carriers LLC",
+   "style": 2,
+   "scan": false,
+   "doc_title": "INVOICE",
+   "invoice_number": "INV-RC-42677",
+   "date": "2026-11-24",
+   "date_text": "2026-11-24",
+   "refs": [
+    [
+     "Bill of lading",
+     "884377"
+    ],
+    [
+     "Origin",
+     "Houston, TX"
+    ],
+    [
+     "Destination",
+     "Phoenix, AZ"
+    ]
+   ],
+   "lines": [
+    {
+     "desc": "Linehaul, 53' dry van, Houston TX to Phoenix AZ",
+     "qty": 1,
+     "unit": "load",
+     "unit_price": 6100.0,
+     "amount": 6100.0,
+     "category": "linehaul"
+    },
+    {
+     "desc": "Fuel surcharge, 15% of linehaul",
+     "qty": 1,
+     "unit": "",
+     "unit_price": 915.0,
+     "amount": 915.0,
+     "category": "fuel_surcharge"
+    },
+    {
+     "desc": "Detention at consignee, 4.0 hrs less 2 free",
+     "qty": 2,
+     "unit": "hr",
+     "unit_price": 60.0,
+     "amount": 120.0,
+     "category": "detention"
+    }
+   ],
+   "subtotal": 7135.0,
+   "tax": 0,
+   "total": 7135.0,
+   "terms": "Net 30",
+   "currency": "USD",
+   "po_number": "PO-7725",
+   "po_label": "PO number",
+   "po_text": "PO-7725"
+  },
+  {
+   "key": "detention-ok-b",
+   "file": "02b-detention-ok.pdf",
+   "order": 5,
+   "title": "Detention within the contract rate",
+   "scenario": "detention-ok",
+   "variation": {
+    "kind": "digital",
+    "scan": null,
+    "date": "12/05/2026",
+    "po": "Customer PO: 7702",
+    "money": "1,234.00 USD",
+    "name": "UPPER CASE",
+    "layout": 2
+   },
+   "vendor_id": "V001",
+   "vendor_name": "RIDGELINE CARRIERS LLC",
+   "style": 2,
+   "scan": false,
+   "doc_title": "INVOICE",
+   "invoice_number": "INV-RC-92675",
+   "date": "2026-12-04",
+   "date_text": "12/04/2026",
+   "refs": [
+    [
+     "Bill of lading",
+     "884377"
+    ],
+    [
+     "Origin",
+     "Houston, TX"
+    ],
+    [
+     "Destination",
+     "Phoenix, AZ"
+    ]
+   ],
+   "lines": [
+    {
+     "desc": "Linehaul, 53' dry van, Houston TX to Phoenix AZ",
+     "qty": 1,
+     "unit": "load",
+     "unit_price": 6100.0,
+     "amount": 6100.0,
+     "category": "linehaul"
+    },
+    {
+     "desc": "Fuel surcharge, 15% of linehaul",
+     "qty": 1,
+     "unit": "",
+     "unit_price": 915.0,
+     "amount": 915.0,
+     "category": "fuel_surcharge"
+    },
+    {
+     "desc": "Detention at consignee, 4.0 hrs less 2 free",
+     "qty": 2,
+     "unit": "hr",
+     "unit_price": 60.0,
+     "amount": 120.0,
+     "category": "detention"
+    }
+   ],
+   "subtotal": 7135.0,
+   "tax": 0,
+   "total": 7135.0,
+   "terms": "Net 30",
+   "currency": "USD",
+   "po_number": "PO-7725",
+   "po_label": "Customer PO",
+   "po_text": "7725"
+  },
+  {
+   "key": "detention-ok-c",
+   "file": "02c-detention-ok.pdf",
+   "order": 6,
+   "title": "Detention within the contract rate",
+   "scenario": "detention-ok",
+   "variation": {
+    "kind": "scan",
+    "scan": "heavy scan",
+    "date": "December 5, 2026",
+    "po": "PO number: PO-7702",
+    "money": "$1,234.00",
+    "name": "as on file",
+    "layout": 4
+   },
+   "vendor_id": "V001",
+   "vendor_name": "Ridgeline Carriers LLC",
+   "style": 4,
+   "scan": true,
+   "doc_title": "INVOICE",
+   "invoice_number": "INV-RC-34907",
+   "date": "2026-12-04",
+   "date_text": "December 4, 2026",
+   "refs": [
+    [
+     "Bill of lading",
+     "884377"
+    ],
+    [
+     "Origin",
+     "Houston, TX"
+    ],
+    [
+     "Destination",
+     "Phoenix, AZ"
+    ]
+   ],
+   "lines": [
+    {
+     "desc": "Linehaul, 53' dry van, Houston TX to Phoenix AZ",
+     "qty": 1,
+     "unit": "load",
+     "unit_price": 6100.0,
+     "amount": 6100.0,
+     "category": "linehaul"
+    },
+    {
+     "desc": "Fuel surcharge, 15% of linehaul",
+     "qty": 1,
+     "unit": "",
+     "unit_price": 915.0,
+     "amount": 915.0,
+     "category": "fuel_surcharge"
+    },
+    {
+     "desc": "Detention at consignee, 4.0 hrs less 2 free",
+     "qty": 2,
+     "unit": "hr",
+     "unit_price": 60.0,
+     "amount": 120.0,
+     "category": "detention"
+    }
+   ],
+   "subtotal": 7135.0,
+   "tax": 0,
+   "total": 7135.0,
+   "terms": "Net 30",
+   "currency": "USD",
+   "po_number": "PO-7725",
+   "po_label": "PO number",
+   "po_text": "PO-7725"
+  },
+  {
+   "key": "detention-over-a",
+   "file": "03a-detention-over.pdf",
+   "order": 7,
+   "title": "Detention above the contract rate",
+   "scenario": "detention-over",
+   "variation": {
+    "kind": "digital",
+    "scan": null,
+    "date": "2026-12-05",
+    "po": "PO number: PO-7702",
+    "money": "$1,234.00",
+    "name": "as on file",
+    "layout": 3
+   },
+   "vendor_id": "V001",
+   "vendor_name": "Ridgeline Carriers LLC",
+   "style": 3,
+   "scan": false,
+   "doc_title": "INVOICE",
+   "invoice_number": "INV-RC-21819",
+   "date": "2026-12-05",
+   "date_text": "2026-12-05",
+   "refs": [
+    [
+     "Bill of lading",
+     "884377"
+    ],
+    [
+     "Origin",
+     "Houston, TX"
+    ],
+    [
+     "Destination",
+     "Phoenix, AZ"
+    ]
+   ],
+   "lines": [
+    {
+     "desc": "Linehaul, 53' dry van, Houston TX to Phoenix AZ",
+     "qty": 1,
+     "unit": "load",
+     "unit_price": 6100.0,
+     "amount": 6100.0,
+     "category": "linehaul"
+    },
+    {
+     "desc": "Fuel surcharge, 15% of linehaul",
+     "qty": 1,
+     "unit": "",
+     "unit_price": 915.0,
+     "amount": 915.0,
+     "category": "fuel_surcharge"
+    },
+    {
+     "desc": "Detention at consignee, 6.0 hrs",
+     "qty": 6,
+     "unit": "hr",
+     "unit_price": 85.0,
+     "amount": 510.0,
+     "category": "detention"
+    }
+   ],
+   "subtotal": 7525.0,
+   "tax": 0,
+   "total": 7525.0,
+   "terms": "Net 30",
+   "currency": "USD",
+   "po_number": "PO-7725",
+   "po_label": "PO number",
+   "po_text": "PO-7725"
+  },
+  {
+   "key": "detention-over-b",
+   "file": "03b-detention-over.pdf",
+   "order": 8,
+   "title": "Detention above the contract rate",
+   "scenario": "detention-over",
+   "variation": {
+    "kind": "digital",
+    "scan": null,
+    "date": "12/5/26",
+    "po": "Purchase order: PO 7702",
+    "money": "USD 1,234.00",
+    "name": "with punctuation",
+    "layout": 4
+   },
+   "vendor_id": "V001",
+   "vendor_name": "Ridgeline Carriers, L.L.C.",
+   "style": 4,
+   "scan": false,
+   "doc_title": "INVOICE",
+   "invoice_number": "INV-RC-95395",
+   "date": "2026-12-02",
+   "date_text": "12/2/26",
+   "refs": [
+    [
+     "Bill of lading",
+     "884377"
+    ],
+    [
+     "Origin",
+     "Houston, TX"
+    ],
+    [
+     "Destination",
+     "Phoenix, AZ"
+    ]
+   ],
+   "lines": [
+    {
+     "desc": "Linehaul, 53' dry van, Houston TX to Phoenix AZ",
+     "qty": 1,
+     "unit": "load",
+     "unit_price": 6100.0,
+     "amount": 6100.0,
+     "category": "linehaul"
+    },
+    {
+     "desc": "Fuel surcharge, 15% of linehaul",
+     "qty": 1,
+     "unit": "",
+     "unit_price": 915.0,
+     "amount": 915.0,
+     "category": "fuel_surcharge"
+    },
+    {
+     "desc": "Detention at consignee, 6.0 hrs",
+     "qty": 6,
+     "unit": "hr",
+     "unit_price": 85.0,
+     "amount": 510.0,
+     "category": "detention"
+    }
+   ],
+   "subtotal": 7525.0,
+   "tax": 0,
+   "total": 7525.0,
+   "terms": "Net 30",
+   "currency": "USD",
+   "po_number": "PO-7725",
+   "po_label": "Purchase order",
+   "po_text": "PO 7725"
+  },
+  {
+   "key": "detention-over-c",
+   "file": "03c-detention-over.pdf",
+   "order": 9,
+   "title": "Detention above the contract rate",
+   "scenario": "detention-over",
+   "variation": {
+    "kind": "scan",
+    "scan": "sideways scan",
+    "date": "05 Dec 2026",
+    "po": "PO number: PO-7702",
+    "money": "$1,234.00",
+    "name": "as on file",
+    "layout": 1
+   },
+   "vendor_id": "V001",
+   "vendor_name": "Ridgeline Carriers LLC",
+   "style": 1,
+   "scan": true,
+   "doc_title": "INVOICE",
+   "invoice_number": "INV-RC-96678",
+   "date": "2026-11-30",
+   "date_text": "30 Nov 2026",
+   "refs": [
+    [
+     "Bill of lading",
+     "884377"
+    ],
+    [
+     "Origin",
+     "Houston, TX"
+    ],
+    [
+     "Destination",
+     "Phoenix, AZ"
+    ]
+   ],
+   "lines": [
+    {
+     "desc": "Linehaul, 53' dry van, Houston TX to Phoenix AZ",
+     "qty": 1,
+     "unit": "load",
+     "unit_price": 6100.0,
+     "amount": 6100.0,
+     "category": "linehaul"
+    },
+    {
+     "desc": "Fuel surcharge, 15% of linehaul",
+     "qty": 1,
+     "unit": "",
+     "unit_price": 915.0,
+     "amount": 915.0,
+     "category": "fuel_surcharge"
+    },
+    {
+     "desc": "Detention at consignee, 6.0 hrs",
+     "qty": 6,
+     "unit": "hr",
+     "unit_price": 85.0,
+     "amount": 510.0,
+     "category": "detention"
+    }
+   ],
+   "subtotal": 7525.0,
+   "tax": 0,
+   "total": 7525.0,
+   "terms": "Net 30",
+   "currency": "USD",
+   "po_number": "PO-7725",
+   "po_label": "PO number",
+   "po_text": "PO-7725"
+  },
+  {
+   "key": "fuel-ok-a",
+   "file": "04a-fuel-ok.pdf",
+   "order": 10,
+   "title": "Clean: second carrier",
+   "scenario": "fuel-ok",
+   "variation": {
+    "kind": "digital",
+    "scan": null,
+    "date": "2026-12-05",
+    "po": "PO number: PO-7702",
+    "money": "$1,234.00",
+    "name": "as on file",
+    "layout": 4
+   },
+   "vendor_id": "V002",
+   "vendor_name": "Blue Mesa Transport Inc",
+   "style": 4,
+   "scan": false,
+   "doc_title": "INVOICE",
+   "invoice_number": "BMT-70380",
+   "date": "2026-12-01",
+   "date_text": "2026-12-01",
+   "refs": [
+    [
+     "Load no.",
+     "771045"
+    ],
+    [
+     "Lane",
+     "St. Louis, MO to Nashville, TN"
+    ]
+   ],
+   "lines": [
+    {
+     "desc": "Linehaul, St. Louis MO to Nashville TN",
+     "qty": 1,
+     "unit": "load",
+     "unit_price": 3900.0,
+     "amount": 3900.0,
+     "category": "linehaul"
+    },
+    {
+     "desc": "Fuel surcharge, 16% of linehaul",
+     "qty": 1,
+     "unit": "",
+     "unit_price": 624.0,
+     "amount": 624.0,
+     "category": "fuel_surcharge"
+    }
+   ],
+   "subtotal": 4524.0,
+   "tax": 0,
+   "total": 4524.0,
+   "terms": "Net 30",
+   "currency": "USD",
+   "po_number": "PO-7750",
+   "po_label": "PO number",
+   "po_text": "PO-7750"
+  },
+  {
+   "key": "fuel-ok-b",
+   "file": "04b-fuel-ok.pdf",
+   "order": 11,
+   "title": "Clean: second carrier",
+   "scenario": "fuel-ok",
+   "variation": {
+    "kind": "digital",
+    "scan": null,
+    "date": "December 5, 2026",
+    "po": "P.O. #: 7702",
+    "money": "USD 1,234.00",
+    "name": "with punctuation",
+    "layout": 3
+   },
+   "vendor_id": "V002",
+   "vendor_name": "Blue Mesa Transport, Inc.",
+   "style": 3,
+   "scan": false,
+   "doc_title": "INVOICE",
+   "invoice_number": "BMT-50330",
+   "date": "2026-12-09",
+   "date_text": "December 9, 2026",
+   "refs": [
+    [
+     "Load no.",
+     "771045"
+    ],
+    [
+     "Lane",
+     "St. Louis, MO to Nashville, TN"
+    ]
+   ],
+   "lines": [
+    {
+     "desc": "Linehaul, St. Louis MO to Nashville TN",
+     "qty": 1,
+     "unit": "load",
+     "unit_price": 3900.0,
+     "amount": 3900.0,
+     "category": "linehaul"
+    },
+    {
+     "desc": "Fuel surcharge, 16% of linehaul",
+     "qty": 1,
+     "unit": "",
+     "unit_price": 624.0,
+     "amount": 624.0,
+     "category": "fuel_surcharge"
+    }
+   ],
+   "subtotal": 4524.0,
+   "tax": 0,
+   "total": 4524.0,
+   "terms": "Net 30",
+   "currency": "USD",
+   "po_number": "PO-7750",
+   "po_label": "P.O. #",
+   "po_text": "7750"
+  },
+  {
+   "key": "fuel-ok-c",
+   "file": "04c-fuel-ok.pdf",
+   "order": 12,
+   "title": "Clean: second carrier",
+   "scenario": "fuel-ok",
+   "variation": {
+    "kind": "scan",
+    "scan": "light scan",
+    "date": "12/05/2026",
+    "po": "PO number: PO-7702",
+    "money": "$1,234.00",
+    "name": "as on file",
+    "layout": 4
+   },
+   "vendor_id": "V002",
+   "vendor_name": "Blue Mesa Transport Inc",
+   "style": 4,
+   "scan": true,
+   "doc_title": "INVOICE",
+   "invoice_number": "BMT-55789",
+   "date": "2026-11-23",
+   "date_text": "11/23/2026",
+   "refs": [
+    [
+     "Load no.",
+     "771045"
+    ],
+    [
+     "Lane",
+     "St. Louis, MO to Nashville, TN"
+    ]
+   ],
+   "lines": [
+    {
+     "desc": "Linehaul, St. Louis MO to Nashville TN",
+     "qty": 1,
+     "unit": "load",
+     "unit_price": 3900.0,
+     "amount": 3900.0,
+     "category": "linehaul"
+    },
+    {
+     "desc": "Fuel surcharge, 16% of linehaul",
+     "qty": 1,
+     "unit": "",
+     "unit_price": 624.0,
+     "amount": 624.0,
+     "category": "fuel_surcharge"
+    }
+   ],
+   "subtotal": 4524.0,
+   "tax": 0,
+   "total": 4524.0,
+   "terms": "Net 30",
+   "currency": "USD",
+   "po_number": "PO-7750",
+   "po_label": "PO number",
+   "po_text": "PO-7750"
+  },
+  {
+   "key": "fuel-over-a",
+   "file": "05a-fuel-over.pdf",
+   "order": 13,
+   "title": "Fuel surcharge above the contract cap",
+   "scenario": "fuel-over",
+   "variation": {
+    "kind": "digital",
+    "scan": null,
+    "date": "2026-12-05",
+    "po": "PO number: PO-7702",
+    "money": "$1,234.00",
+    "name": "as on file",
+    "layout": 5
+   },
+   "vendor_id": "V002",
+   "vendor_name": "Blue Mesa Transport Inc",
+   "style": 5,
+   "scan": false,
+   "doc_title": "INVOICE",
+   "invoice_number": "BMT-72643",
+   "date": "2026-11-20",
+   "date_text": "2026-11-20",
+   "refs": [
+    [
+     "Load no.",
+     "771045"
+    ],
+    [
+     "Lane",
+     "St. Louis, MO to Nashville, TN"
+    ]
+   ],
+   "lines": [
+    {
+     "desc": "Linehaul, St. Louis MO to Nashville TN",
+     "qty": 1,
+     "unit": "load",
+     "unit_price": 3900.0,
+     "amount": 3900.0,
+     "category": "linehaul"
+    },
+    {
+     "desc": "Fuel surcharge, 22% of linehaul",
+     "qty": 1,
+     "unit": "",
+     "unit_price": 858.0,
+     "amount": 858.0,
+     "category": "fuel_surcharge"
+    }
+   ],
+   "subtotal": 4758.0,
+   "tax": 0,
+   "total": 4758.0,
+   "terms": "Net 30",
+   "currency": "USD",
+   "po_number": "PO-7750",
+   "po_label": "PO number",
+   "po_text": "PO-7750"
+  },
+  {
+   "key": "fuel-over-b",
+   "file": "05b-fuel-over.pdf",
+   "order": 14,
+   "title": "Fuel surcharge above the contract cap",
+   "scenario": "fuel-over",
+   "variation": {
+    "kind": "digital",
+    "scan": null,
+    "date": "12/5/26",
+    "po": "Purchase order: PO 7702",
+    "money": "1234.00",
+    "name": "UPPER CASE",
+    "layout": 1
+   },
+   "vendor_id": "V002",
+   "vendor_name": "BLUE MESA TRANSPORT INC",
+   "style": 1,
+   "scan": false,
+   "doc_title": "INVOICE",
+   "invoice_number": "BMT-77798",
+   "date": "2026-12-05",
+   "date_text": "12/5/26",
+   "refs": [
+    [
+     "Load no.",
+     "771045"
+    ],
+    [
+     "Lane",
+     "St. Louis, MO to Nashville, TN"
+    ]
+   ],
+   "lines": [
+    {
+     "desc": "Linehaul, St. Louis MO to Nashville TN",
+     "qty": 1,
+     "unit": "load",
+     "unit_price": 3900.0,
+     "amount": 3900.0,
+     "category": "linehaul"
+    },
+    {
+     "desc": "Fuel surcharge, 22% of linehaul",
+     "qty": 1,
+     "unit": "",
+     "unit_price": 858.0,
+     "amount": 858.0,
+     "category": "fuel_surcharge"
+    }
+   ],
+   "subtotal": 4758.0,
+   "tax": 0,
+   "total": 4758.0,
+   "terms": "Net 30",
+   "currency": "USD",
+   "po_number": "PO-7750",
+   "po_label": "Purchase order",
+   "po_text": "PO 7750"
+  },
+  {
+   "key": "fuel-over-c",
+   "file": "05c-fuel-over.pdf",
+   "order": 15,
+   "title": "Fuel surcharge above the contract cap",
+   "scenario": "fuel-over",
+   "variation": {
+    "kind": "scan",
+    "scan": "heavy scan",
+    "date": "05 Dec 2026",
+    "po": "PO number: PO-7702",
+    "money": "$1,234.00",
+    "name": "as on file",
+    "layout": 3
+   },
+   "vendor_id": "V002",
+   "vendor_name": "Blue Mesa Transport Inc",
+   "style": 3,
+   "scan": true,
+   "doc_title": "INVOICE",
+   "invoice_number": "BMT-39846",
+   "date": "2026-11-24",
+   "date_text": "24 Nov 2026",
+   "refs": [
+    [
+     "Load no.",
+     "771045"
+    ],
+    [
+     "Lane",
+     "St. Louis, MO to Nashville, TN"
+    ]
+   ],
+   "lines": [
+    {
+     "desc": "Linehaul, St. Louis MO to Nashville TN",
+     "qty": 1,
+     "unit": "load",
+     "unit_price": 3900.0,
+     "amount": 3900.0,
+     "category": "linehaul"
+    },
+    {
+     "desc": "Fuel surcharge, 22% of linehaul",
+     "qty": 1,
+     "unit": "",
+     "unit_price": 858.0,
+     "amount": 858.0,
+     "category": "fuel_surcharge"
+    }
+   ],
+   "subtotal": 4758.0,
+   "tax": 0,
+   "total": 4758.0,
+   "terms": "Net 30",
+   "currency": "USD",
+   "po_number": "PO-7750",
+   "po_label": "PO number",
+   "po_text": "PO-7750"
+  },
+  {
+   "key": "parts-tax-a",
+   "file": "06a-parts-tax.pdf",
+   "order": 16,
+   "title": "Clean: parts and labour with sales tax",
+   "scenario": "parts-tax",
+   "variation": {
+    "kind": "digital",
+    "scan": null,
+    "date": "2026-12-05",
+    "po": "PO number: PO-7702",
+    "money": "$1,234.00",
+    "name": "as on file",
+    "layout": 6
+   },
+   "vendor_id": "V005",
+   "vendor_name": "Ironhorse Fleet Maintenance",
+   "style": 6,
+   "scan": false,
+   "doc_title": "INVOICE",
+   "invoice_number": "IH-86324",
+   "date": "2026-11-23",
+   "date_text": "2026-11-23",
+   "refs": [
+    [
+     "Unit",
+     "T-418"
+    ],
+    [
+     "Work order",
+     "WO-58112"
+    ]
+   ],
+   "lines": [
+    {
+     "desc": "Labour, front and rear brake service",
+     "qty": 6,
+     "unit": "hr",
+     "unit_price": 145.0,
+     "amount": 870.0,
+     "category": "service"
+    },
+    {
+     "desc": "Brake pads and rotors, heavy-duty set",
+     "qty": 1,
+     "unit": "set",
+     "unit_price": 1240.4,
+     "amount": 1240.4,
+     "category": "parts"
+    },
+    {
+     "desc": "Shop supplies and disposal",
+     "qty": 1,
+     "unit": "",
+     "unit_price": 200.0,
+     "amount": 200.0,
+     "category": "other"
+    }
+   ],
+   "subtotal": 2310.4,
+   "tax": 190.61,
+   "total": 2501.01,
+   "terms": "Net 30",
+   "currency": "USD",
+   "tax_label": "Sales tax 8.25%",
+   "po_number": "PO-7718",
+   "po_label": "PO number",
+   "po_text": "PO-7718"
+  },
+  {
+   "key": "parts-tax-b",
+   "file": "06b-parts-tax.pdf",
+   "order": 17,
+   "title": "Clean: parts and labour with sales tax",
+   "scenario": "parts-tax",
+   "variation": {
+    "kind": "digital",
+    "scan": null,
+    "date": "12/05/2026",
+    "po": "Purchase order: PO 7702",
+    "money": "1234.00",
+    "name": "UPPER CASE",
+    "layout": 6
+   },
+   "vendor_id": "V005",
+   "vendor_name": "IRONHORSE FLEET MAINTENANCE",
+   "style": 6,
+   "scan": false,
+   "doc_title": "INVOICE",
+   "invoice_number": "IH-63753",
+   "date": "2026-11-23",
+   "date_text": "11/23/2026",
+   "refs": [
+    [
+     "Unit",
+     "T-418"
+    ],
+    [
+     "Work order",
+     "WO-58112"
+    ]
+   ],
+   "lines": [
+    {
+     "desc": "Labour, front and rear brake service",
+     "qty": 6,
+     "unit": "hr",
+     "unit_price": 145.0,
+     "amount": 870.0,
+     "category": "service"
+    },
+    {
+     "desc": "Brake pads and rotors, heavy-duty set",
+     "qty": 1,
+     "unit": "set",
+     "unit_price": 1240.4,
+     "amount": 1240.4,
+     "category": "parts"
+    },
+    {
+     "desc": "Shop supplies and disposal",
+     "qty": 1,
+     "unit": "",
+     "unit_price": 200.0,
+     "amount": 200.0,
+     "category": "other"
+    }
+   ],
+   "subtotal": 2310.4,
+   "tax": 190.61,
+   "total": 2501.01,
+   "terms": "Net 30",
+   "currency": "USD",
+   "tax_label": "Sales tax 8.25%",
+   "po_number": "PO-7718",
+   "po_label": "Purchase order",
+   "po_text": "PO 7718"
+  },
+  {
+   "key": "parts-tax-c",
+   "file": "06c-parts-tax.pdf",
+   "order": 18,
+   "title": "Clean: parts and labour with sales tax",
+   "scenario": "parts-tax",
+   "variation": {
+    "kind": "scan",
+    "scan": "sideways scan",
+    "date": "12/5/26",
+    "po": "PO number: PO-7702",
+    "money": "$1,234.00",
+    "name": "as on file",
+    "layout": 2
+   },
+   "vendor_id": "V005",
+   "vendor_name": "Ironhorse Fleet Maintenance",
+   "style": 2,
+   "scan": true,
+   "doc_title": "INVOICE",
+   "invoice_number": "IH-65831",
+   "date": "2026-11-26",
+   "date_text": "11/26/26",
+   "refs": [
+    [
+     "Unit",
+     "T-418"
+    ],
+    [
+     "Work order",
+     "WO-58112"
+    ]
+   ],
+   "lines": [
+    {
+     "desc": "Labour, front and rear brake service",
+     "qty": 6,
+     "unit": "hr",
+     "unit_price": 145.0,
+     "amount": 870.0,
+     "category": "service"
+    },
+    {
+     "desc": "Brake pads and rotors, heavy-duty set",
+     "qty": 1,
+     "unit": "set",
+     "unit_price": 1240.4,
+     "amount": 1240.4,
+     "category": "parts"
+    },
+    {
+     "desc": "Shop supplies and disposal",
+     "qty": 1,
+     "unit": "",
+     "unit_price": 200.0,
+     "amount": 200.0,
+     "category": "other"
+    }
+   ],
+   "subtotal": 2310.4,
+   "tax": 190.61,
+   "total": 2501.01,
+   "terms": "Net 30",
+   "currency": "USD",
+   "tax_label": "Sales tax 8.25%",
+   "po_number": "PO-7718",
+   "po_label": "PO number",
+   "po_text": "PO-7718"
+  },
+  {
+   "key": "fuel-delivery-a",
+   "file": "07a-fuel-delivery.pdf",
+   "order": 19,
+   "title": "Clean: bulk fuel, three-decimal unit price",
+   "scenario": "fuel-delivery",
+   "variation": {
+    "kind": "digital",
+    "scan": null,
+    "date": "2026-12-05",
+    "po": "PO number: PO-7702",
+    "money": "$1,234.00",
+    "name": "as on file",
+    "layout": 1
+   },
+   "vendor_id": "V004",
+   "vendor_name": "Prairie Fuel Supply Co",
+   "style": 1,
+   "scan": false,
+   "doc_title": "INVOICE",
+   "invoice_number": "PF-23343",
+   "date": "2026-12-04",
+   "date_text": "2026-12-04",
+   "refs": [
+    [
+     "Delivery ticket",
+     "60219"
+    ],
+    [
+     "Site",
+     "Omaha yard"
+    ]
+   ],
+   "lines": [
+    {
+     "desc": "Ultra-low sulfur diesel",
+     "qty": 2500,
+     "unit": "gal",
+     "unit_price": 3.365,
+     "amount": 8412.5,
+     "category": "other"
+    }
+   ],
+   "subtotal": 8412.5,
+   "tax": 0,
+   "total": 8412.5,
+   "terms": "Net 30",
+   "currency": "USD",
+   "po_number": "PO-7770",
+   "po_label": "PO number",
+   "po_text": "PO-7770"
+  },
+  {
+   "key": "fuel-delivery-b",
+   "file": "07b-fuel-delivery.pdf",
+   "order": 20,
+   "title": "Clean: bulk fuel, three-decimal unit price",
+   "scenario": "fuel-delivery",
+   "variation": {
+    "kind": "digital",
+    "scan": null,
+    "date": "December 5, 2026",
+    "po": "Customer PO: 7702",
+    "money": "1234.00",
+    "name": "with punctuation",
+    "layout": 1
+   },
+   "vendor_id": "V004",
+   "vendor_name": "Prairie Fuel Supply Co.",
+   "style": 1,
+   "scan": false,
+   "doc_title": "INVOICE",
+   "invoice_number": "PF-40335",
+   "date": "2026-11-27",
+   "date_text": "November 27, 2026",
+   "refs": [
+    [
+     "Delivery ticket",
+     "60219"
+    ],
+    [
+     "Site",
+     "Omaha yard"
+    ]
+   ],
+   "lines": [
+    {
+     "desc": "Ultra-low sulfur diesel",
+     "qty": 2500,
+     "unit": "gal",
+     "unit_price": 3.365,
+     "amount": 8412.5,
+     "category": "other"
+    }
+   ],
+   "subtotal": 8412.5,
+   "tax": 0,
+   "total": 8412.5,
+   "terms": "Net 30",
+   "currency": "USD",
+   "po_number": "PO-7770",
+   "po_label": "Customer PO",
+   "po_text": "7770"
+  },
+  {
+   "key": "fuel-delivery-c",
+   "file": "07c-fuel-delivery.pdf",
+   "order": 21,
+   "title": "Clean: bulk fuel, three-decimal unit price",
+   "scenario": "fuel-delivery",
+   "variation": {
+    "kind": "scan",
+    "scan": "light scan",
+    "date": "12/5/26",
+    "po": "PO number: PO-7702",
+    "money": "$1,234.00",
+    "name": "as on file",
+    "layout": 4
+   },
+   "vendor_id": "V004",
+   "vendor_name": "Prairie Fuel Supply Co",
+   "style": 4,
+   "scan": true,
+   "doc_title": "INVOICE",
+   "invoice_number": "PF-89344",
+   "date": "2026-11-24",
+   "date_text": "11/24/26",
+   "refs": [
+    [
+     "Delivery ticket",
+     "60219"
+    ],
+    [
+     "Site",
+     "Omaha yard"
+    ]
+   ],
+   "lines": [
+    {
+     "desc": "Ultra-low sulfur diesel",
+     "qty": 2500,
+     "unit": "gal",
+     "unit_price": 3.365,
+     "amount": 8412.5,
+     "category": "other"
+    }
+   ],
+   "subtotal": 8412.5,
+   "tax": 0,
+   "total": 8412.5,
+   "terms": "Net 30",
+   "currency": "USD",
+   "po_number": "PO-7770",
+   "po_label": "PO number",
+   "po_text": "PO-7770"
+  },
+  {
+   "key": "customs-a",
+   "file": "08a-customs.pdf",
+   "order": 22,
+   "title": "Clean: customs brokerage",
+   "scenario": "customs",
+   "variation": {
+    "kind": "digital",
+    "scan": null,
+    "date": "2026-12-05",
+    "po": "PO number: PO-7702",
+    "money": "$1,234.00",
+    "name": "as on file",
+    "layout": 2
+   },
+   "vendor_id": "V007",
+   "vendor_name": "Atlas Customs Brokerage",
+   "style": 2,
+   "scan": false,
+   "doc_title": "INVOICE",
+   "invoice_number": "ACB-21577",
+   "date": "2026-11-26",
+   "date_text": "2026-11-26",
+   "refs": [
+    [
+     "Entry no.",
+     "9KX-4410772"
+    ],
+    [
+     "Port",
+     "Laredo, TX"
+    ]
+   ],
+   "lines": [
+    {
+     "desc": "Customs entry filing and brokerage",
+     "qty": 1,
+     "unit": "entry",
+     "unit_price": 1450.0,
+     "amount": 1450.0,
+     "category": "service"
+    },
+    {
+     "desc": "Bond and documentation fees",
+     "qty": 1,
+     "unit": "",
+     "unit_price": 425.0,
+     "amount": 425.0,
+     "category": "service"
+    }
+   ],
+   "subtotal": 1875.0,
+   "tax": 0,
+   "total": 1875.0,
+   "terms": "Net 30",
+   "currency": "USD",
+   "po_number": "PO-7780",
+   "po_label": "PO number",
+   "po_text": "PO-7780"
+  },
+  {
+   "key": "customs-b",
+   "file": "08b-customs.pdf",
+   "order": 23,
+   "title": "Clean: customs brokerage",
+   "scenario": "customs",
+   "variation": {
+    "kind": "digital",
+    "scan": null,
+    "date": "12/5/26",
+    "po": "P.O. #: 7702",
+    "money": "USD 1,234.00",
+    "name": "UPPER CASE",
+    "layout": 4
+   },
+   "vendor_id": "V007",
+   "vendor_name": "ATLAS CUSTOMS BROKERAGE",
+   "style": 4,
+   "scan": false,
+   "doc_title": "INVOICE",
+   "invoice_number": "ACB-60304",
+   "date": "2026-11-27",
+   "date_text": "11/27/26",
+   "refs": [
+    [
+     "Entry no.",
+     "9KX-4410772"
+    ],
+    [
+     "Port",
+     "Laredo, TX"
+    ]
+   ],
+   "lines": [
+    {
+     "desc": "Customs entry filing and brokerage",
+     "qty": 1,
+     "unit": "entry",
+     "unit_price": 1450.0,
+     "amount": 1450.0,
+     "category": "service"
+    },
+    {
+     "desc": "Bond and documentation fees",
+     "qty": 1,
+     "unit": "",
+     "unit_price": 425.0,
+     "amount": 425.0,
+     "category": "service"
+    }
+   ],
+   "subtotal": 1875.0,
+   "tax": 0,
+   "total": 1875.0,
+   "terms": "Net 30",
+   "currency": "USD",
+   "po_number": "PO-7780",
+   "po_label": "P.O. #",
+   "po_text": "7780"
+  },
+  {
+   "key": "customs-c",
+   "file": "08c-customs.pdf",
+   "order": 24,
+   "title": "Clean: customs brokerage",
+   "scenario": "customs",
+   "variation": {
+    "kind": "scan",
+    "scan": "heavy scan",
+    "date": "12/5/26",
+    "po": "PO number: PO-7702",
+    "money": "$1,234.00",
+    "name": "as on file",
+    "layout": 3
+   },
+   "vendor_id": "V007",
+   "vendor_name": "Atlas Customs Brokerage",
+   "style": 3,
+   "scan": true,
+   "doc_title": "INVOICE",
+   "invoice_number": "ACB-73621",
+   "date": "2026-11-29",
+   "date_text": "11/29/26",
+   "refs": [
+    [
+     "Entry no.",
+     "9KX-4410772"
+    ],
+    [
+     "Port",
+     "Laredo, TX"
+    ]
+   ],
+   "lines": [
+    {
+     "desc": "Customs entry filing and brokerage",
+     "qty": 1,
+     "unit": "entry",
+     "unit_price": 1450.0,
+     "amount": 1450.0,
+     "category": "service"
+    },
+    {
+     "desc": "Bond and documentation fees",
+     "qty": 1,
+     "unit": "",
+     "unit_price": 425.0,
+     "amount": 425.0,
+     "category": "service"
+    }
+   ],
+   "subtotal": 1875.0,
+   "tax": 0,
+   "total": 1875.0,
+   "terms": "Net 30",
+   "currency": "USD",
+   "po_number": "PO-7780",
+   "po_label": "PO number",
+   "po_text": "PO-7780"
+  },
+  {
+   "key": "storage-a",
+   "file": "09a-storage.pdf",
+   "order": 25,
+   "title": "Clean: monthly storage",
+   "scenario": "storage",
+   "variation": {
+    "kind": "digital",
+    "scan": null,
+    "date": "2026-12-05",
+    "po": "PO number: PO-7702",
+    "money": "$1,234.00",
+    "name": "as on file",
+    "layout": 3
+   },
+   "vendor_id": "V006",
+   "vendor_name": "Keystone Warehousing Group",
+   "style": 3,
+   "scan": false,
+   "doc_title": "INVOICE",
+   "invoice_number": "KWG-2026-24701",
+   "date": "2026-11-29",
+   "date_text": "2026-11-29",
+   "refs": [
+    [
+     "Agreement",
+     "WH-2291"
+    ],
+    [
+     "Period",
+     "November 2026"
+    ]
+   ],
+   "lines": [
+    {
+     "desc": "Pallet storage, November 2026",
+     "qty": 1400,
+     "unit": "pallet",
+     "unit_price": 9.0,
+     "amount": 12600.0,
+     "category": "storage"
+    }
+   ],
+   "subtotal": 12600.0,
+   "tax": 0,
+   "total": 12600.0,
+   "terms": "Net 30",
+   "currency": "USD",
+   "po_number": "PO-7740",
+   "po_label": "PO number",
+   "po_text": "PO-7740"
+  },
+  {
+   "key": "storage-b",
+   "file": "09b-storage.pdf",
+   "order": 26,
+   "title": "Clean: monthly storage",
+   "scenario": "storage",
+   "variation": {
+    "kind": "digital",
+    "scan": null,
+    "date": "05 Dec 2026",
+    "po": "P.O. #: 7702",
+    "money": "1234.00",
+    "name": "UPPER CASE",
+    "layout": 4
+   },
+   "vendor_id": "V006",
+   "vendor_name": "KEYSTONE WAREHOUSING GROUP",
+   "style": 4,
+   "scan": false,
+   "doc_title": "INVOICE",
+   "invoice_number": "KWG-2026-92077",
+   "date": "2026-12-01",
+   "date_text": "01 Dec 2026",
+   "refs": [
+    [
+     "Agreement",
+     "WH-2291"
+    ],
+    [
+     "Period",
+     "November 2026"
+    ]
+   ],
+   "lines": [
+    {
+     "desc": "Pallet storage, November 2026",
+     "qty": 1400,
+     "unit": "pallet",
+     "unit_price": 9.0,
+     "amount": 12600.0,
+     "category": "storage"
+    }
+   ],
+   "subtotal": 12600.0,
+   "tax": 0,
+   "total": 12600.0,
+   "terms": "Net 30",
+   "currency": "USD",
+   "po_number": "PO-7740",
+   "po_label": "P.O. #",
+   "po_text": "7740"
+  },
+  {
+   "key": "storage-c",
+   "file": "09c-storage.pdf",
+   "order": 27,
+   "title": "Clean: monthly storage",
+   "scenario": "storage",
+   "variation": {
+    "kind": "scan",
+    "scan": "sideways scan",
+    "date": "2026-12-05",
+    "po": "PO number: PO-7702",
+    "money": "$1,234.00",
+    "name": "as on file",
+    "layout": 6
+   },
+   "vendor_id": "V006",
+   "vendor_name": "Keystone Warehousing Group",
+   "style": 6,
+   "scan": true,
+   "doc_title": "INVOICE",
+   "invoice_number": "KWG-2026-35102",
+   "date": "2026-11-21",
+   "date_text": "2026-11-21",
+   "refs": [
+    [
+     "Agreement",
+     "WH-2291"
+    ],
+    [
+     "Period",
+     "November 2026"
+    ]
+   ],
+   "lines": [
+    {
+     "desc": "Pallet storage, November 2026",
+     "qty": 1400,
+     "unit": "pallet",
+     "unit_price": 9.0,
+     "amount": 12600.0,
+     "category": "storage"
+    }
+   ],
+   "subtotal": 12600.0,
+   "tax": 0,
+   "total": 12600.0,
+   "terms": "Net 30",
+   "currency": "USD",
+   "po_number": "PO-7740",
+   "po_label": "PO number",
+   "po_text": "PO-7740"
+  },
+  {
+   "key": "many-lines-a",
+   "file": "10a-many-lines.pdf",
+   "order": 28,
+   "title": "Clean: eight line items",
+   "scenario": "many-lines",
+   "variation": {
+    "kind": "digital",
+    "scan": null,
+    "date": "2026-12-05",
+    "po": "PO number: PO-7702",
+    "money": "$1,234.00",
+    "name": "as on file",
+    "layout": 4
+   },
+   "vendor_id": "V003",
+   "vendor_name": "Harborview Terminal Services",
+   "style": 4,
+   "scan": false,
+   "doc_title": "INVOICE",
+   "invoice_number": "INV-71479",
+   "date": "2026-12-02",
+   "date_text": "2026-12-02",
+   "refs": [
+    [
+     "Container",
+     "MSKU8820114"
+    ],
+    [
+     "Terminal",
+     "Long Beach, Berth 212"
+    ]
+   ],
+   "lines": [
+    {
+     "desc": "Vessel discharge lift",
+     "qty": 1,
+     "unit": "lift",
+     "unit_price": 1180.0,
+     "amount": 1180.0,
+     "category": "service"
+    },
+    {
+     "desc": "Yard handling",
+     "qty": 2,
+     "unit": "move",
+     "unit_price": 310.0,
+     "amount": 620.0,
+     "category": "service"
+    },
+    {
+     "desc": "Chassis rental",
+     "qty": 4,
+     "unit": "day",
+     "unit_price": 95.0,
+     "amount": 380.0,
+     "category": "service"
+    },
+    {
+     "desc": "Gate transaction fee",
+     "qty": 2,
+     "unit": "",
+     "unit_price": 85.0,
+     "amount": 170.0,
+     "category": "service"
+    },
+    {
+     "desc": "Reefer plug-in monitoring",
+     "qty": 3,
+     "unit": "day",
+     "unit_price": 140.0,
+     "amount": 420.0,
+     "category": "service"
+    },
+    {
+     "desc": "Weighing and VGM certificate",
+     "qty": 1,
+     "unit": "",
+     "unit_price": 175.0,
+     "amount": 175.0,
+     "category": "service"
+    },
+    {
+     "desc": "Customs exam staging",
+     "qty": 1,
+     "unit": "",
+     "unit_price": 1245.0,
+     "amount": 1245.0,
+     "category": "service"
+    },
+    {
+     "desc": "Documentation fee",
+     "qty": 1,
+     "unit": "",
+     "unit_price": 610.0,
+     "amount": 610.0,
+     "category": "service"
+    }
+   ],
+   "subtotal": 4800.0,
+   "tax": 0,
+   "total": 4800.0,
+   "terms": "Net 30",
+   "currency": "USD",
+   "po_number": "PO-7755",
+   "po_label": "PO number",
+   "po_text": "PO-7755"
+  },
+  {
+   "key": "many-lines-b",
+   "file": "10b-many-lines.pdf",
+   "order": 29,
+   "title": "Clean: eight line items",
+   "scenario": "many-lines",
+   "variation": {
+    "kind": "digital",
+    "scan": null,
+    "date": "12/5/26",
+    "po": "Customer PO: 7702",
+    "money": "1,234.00 USD",
+    "name": "with punctuation",
+    "layout": 4
+   },
+   "vendor_id": "V003",
+   "vendor_name": "Harborview Terminal Services",
+   "style": 4,
+   "scan": false,
+   "doc_title": "INVOICE",
+   "invoice_number": "INV-67156",
+   "date": "2026-11-22",
+   "date_text": "11/22/26",
+   "refs": [
+    [
+     "Container",
+     "MSKU8820114"
+    ],
+    [
+     "Terminal",
+     "Long Beach, Berth 212"
+    ]
+   ],
+   "lines": [
+    {
+     "desc": "Vessel discharge lift",
+     "qty": 1,
+     "unit": "lift",
+     "unit_price": 1180.0,
+     "amount": 1180.0,
+     "category": "service"
+    },
+    {
+     "desc": "Yard handling",
+     "qty": 2,
+     "unit": "move",
+     "unit_price": 310.0,
+     "amount": 620.0,
+     "category": "service"
+    },
+    {
+     "desc": "Chassis rental",
+     "qty": 4,
+     "unit": "day",
+     "unit_price": 95.0,
+     "amount": 380.0,
+     "category": "service"
+    },
+    {
+     "desc": "Gate transaction fee",
+     "qty": 2,
+     "unit": "",
+     "unit_price": 85.0,
+     "amount": 170.0,
+     "category": "service"
+    },
+    {
+     "desc": "Reefer plug-in monitoring",
+     "qty": 3,
+     "unit": "day",
+     "unit_price": 140.0,
+     "amount": 420.0,
+     "category": "service"
+    },
+    {
+     "desc": "Weighing and VGM certificate",
+     "qty": 1,
+     "unit": "",
+     "unit_price": 175.0,
+     "amount": 175.0,
+     "category": "service"
+    },
+    {
+     "desc": "Customs exam staging",
+     "qty": 1,
+     "unit": "",
+     "unit_price": 1245.0,
+     "amount": 1245.0,
+     "category": "service"
+    },
+    {
+     "desc": "Documentation fee",
+     "qty": 1,
+     "unit": "",
+     "unit_price": 610.0,
+     "amount": 610.0,
+     "category": "service"
+    }
+   ],
+   "subtotal": 4800.0,
+   "tax": 0,
+   "total": 4800.0,
+   "terms": "Net 30",
+   "currency": "USD",
+   "po_number": "PO-7755",
+   "po_label": "Customer PO",
+   "po_text": "7755"
+  },
+  {
+   "key": "many-lines-c",
+   "file": "10c-many-lines.pdf",
+   "order": 30,
+   "title": "Clean: eight line items",
+   "scenario": "many-lines",
+   "variation": {
+    "kind": "scan",
+    "scan": "light scan",
+    "date": "December 5, 2026",
+    "po": "PO number: PO-7702",
+    "money": "$1,234.00",
+    "name": "as on file",
+    "layout": 1
+   },
+   "vendor_id": "V003",
+   "vendor_name": "Harborview Terminal Services",
+   "style": 1,
+   "scan": true,
+   "doc_title": "INVOICE",
+   "invoice_number": "INV-64906",
+   "date": "2026-11-29",
+   "date_text": "November 29, 2026",
+   "refs": [
+    [
+     "Container",
+     "MSKU8820114"
+    ],
+    [
+     "Terminal",
+     "Long Beach, Berth 212"
+    ]
+   ],
+   "lines": [
+    {
+     "desc": "Vessel discharge lift",
+     "qty": 1,
+     "unit": "lift",
+     "unit_price": 1180.0,
+     "amount": 1180.0,
+     "category": "service"
+    },
+    {
+     "desc": "Yard handling",
+     "qty": 2,
+     "unit": "move",
+     "unit_price": 310.0,
+     "amount": 620.0,
+     "category": "service"
+    },
+    {
+     "desc": "Chassis rental",
+     "qty": 4,
+     "unit": "day",
+     "unit_price": 95.0,
+     "amount": 380.0,
+     "category": "service"
+    },
+    {
+     "desc": "Gate transaction fee",
+     "qty": 2,
+     "unit": "",
+     "unit_price": 85.0,
+     "amount": 170.0,
+     "category": "service"
+    },
+    {
+     "desc": "Reefer plug-in monitoring",
+     "qty": 3,
+     "unit": "day",
+     "unit_price": 140.0,
+     "amount": 420.0,
+     "category": "service"
+    },
+    {
+     "desc": "Weighing and VGM certificate",
+     "qty": 1,
+     "unit": "",
+     "unit_price": 175.0,
+     "amount": 175.0,
+     "category": "service"
+    },
+    {
+     "desc": "Customs exam staging",
+     "qty": 1,
+     "unit": "",
+     "unit_price": 1245.0,
+     "amount": 1245.0,
+     "category": "service"
+    },
+    {
+     "desc": "Documentation fee",
+     "qty": 1,
+     "unit": "",
+     "unit_price": 610.0,
+     "amount": 610.0,
+     "category": "service"
+    }
+   ],
+   "subtotal": 4800.0,
+   "tax": 0,
+   "total": 4800.0,
+   "terms": "Net 30",
+   "currency": "USD",
+   "po_number": "PO-7755",
+   "po_label": "PO number",
+   "po_text": "PO-7755"
+  },
+  {
+   "key": "over-po-a",
+   "file": "11a-over-po.pdf",
+   "order": 31,
+   "title": "Billed above the purchase order",
+   "scenario": "over-po",
+   "variation": {
+    "kind": "digital",
+    "scan": null,
+    "date": "2026-12-05",
+    "po": "PO number: PO-7702",
+    "money": "$1,234.00",
+    "name": "as on file",
+    "layout": 5
+   },
+   "vendor_id": "V007",
+   "vendor_name": "Atlas Customs Brokerage",
+   "style": 5,
+   "scan": false,
+   "doc_title": "INVOICE",
+   "invoice_number": "ACB-36105",
+   "date": "2026-11-26",
+   "date_text": "2026-11-26",
+   "refs": [
+    [
+     "Entry no.",
+     "9KX-4410772"
+    ],
+    [
+     "Port",
+     "Laredo, TX"
+    ]
+   ],
+   "lines": [
+    {
+     "desc": "Customs entry filing and brokerage",
+     "qty": 1,
+     "unit": "entry",
+     "unit_price": 1450.0,
+     "amount": 1450.0,
+     "category": "service"
+    },
+    {
+     "desc": "Bond and documentation fees",
+     "qty": 1,
+     "unit": "",
+     "unit_price": 425.0,
+     "amount": 425.0,
+     "category": "service"
+    },
+    {
+     "desc": "Expedited clearance",
+     "qty": 1,
+     "unit": "",
+     "unit_price": 380.0,
+     "amount": 380.0,
+     "category": "service"
+    }
+   ],
+   "subtotal": 2255.0,
+   "tax": 0,
+   "total": 2255.0,
+   "terms": "Net 30",
+   "currency": "USD",
+   "po_number": "PO-7780",
+   "po_label": "PO number",
+   "po_text": "PO-7780"
+  },
+  {
+   "key": "over-po-b",
+   "file": "11b-over-po.pdf",
+   "order": 32,
+   "title": "Billed above the purchase order",
+   "scenario": "over-po",
+   "variation": {
+    "kind": "digital",
+    "scan": null,
+    "date": "05 Dec 2026",
+    "po": "Customer PO: 7702",
+    "money": "USD 1,234.00",
+    "name": "UPPER CASE",
+    "layout": 3
+   },
+   "vendor_id": "V007",
+   "vendor_name": "ATLAS CUSTOMS BROKERAGE",
+   "style": 3,
+   "scan": false,
+   "doc_title": "INVOICE",
+   "invoice_number": "ACB-92357",
+   "date": "2026-11-23",
+   "date_text": "23 Nov 2026",
+   "refs": [
+    [
+     "Entry no.",
+     "9KX-4410772"
+    ],
+    [
+     "Port",
+     "Laredo, TX"
+    ]
+   ],
+   "lines": [
+    {
+     "desc": "Customs entry filing and brokerage",
+     "qty": 1,
+     "unit": "entry",
+     "unit_price": 1450.0,
+     "amount": 1450.0,
+     "category": "service"
+    },
+    {
+     "desc": "Bond and documentation fees",
+     "qty": 1,
+     "unit": "",
+     "unit_price": 425.0,
+     "amount": 425.0,
+     "category": "service"
+    },
+    {
+     "desc": "Expedited clearance",
+     "qty": 1,
+     "unit": "",
+     "unit_price": 380.0,
+     "amount": 380.0,
+     "category": "service"
+    }
+   ],
+   "subtotal": 2255.0,
+   "tax": 0,
+   "total": 2255.0,
+   "terms": "Net 30",
+   "currency": "USD",
+   "po_number": "PO-7780",
+   "po_label": "Customer PO",
+   "po_text": "7780"
+  },
+  {
+   "key": "over-po-c",
+   "file": "11c-over-po.pdf",
+   "order": 33,
+   "title": "Billed above the purchase order",
+   "scenario": "over-po",
+   "variation": {
+    "kind": "scan",
+    "scan": "heavy scan",
+    "date": "05 Dec 2026",
+    "po": "PO number: PO-7702",
+    "money": "$1,234.00",
+    "name": "as on file",
+    "layout": 5
+   },
+   "vendor_id": "V007",
+   "vendor_name": "Atlas Customs Brokerage",
+   "style": 5,
+   "scan": true,
+   "doc_title": "INVOICE",
+   "invoice_number": "ACB-24312",
+   "date": "2026-12-04",
+   "date_text": "04 Dec 2026",
+   "refs": [
+    [
+     "Entry no.",
+     "9KX-4410772"
+    ],
+    [
+     "Port",
+     "Laredo, TX"
+    ]
+   ],
+   "lines": [
+    {
+     "desc": "Customs entry filing and brokerage",
+     "qty": 1,
+     "unit": "entry",
+     "unit_price": 1450.0,
+     "amount": 1450.0,
+     "category": "service"
+    },
+    {
+     "desc": "Bond and documentation fees",
+     "qty": 1,
+     "unit": "",
+     "unit_price": 425.0,
+     "amount": 425.0,
+     "category": "service"
+    },
+    {
+     "desc": "Expedited clearance",
+     "qty": 1,
+     "unit": "",
+     "unit_price": 380.0,
+     "amount": 380.0,
+     "category": "service"
+    }
+   ],
+   "subtotal": 2255.0,
+   "tax": 0,
+   "total": 2255.0,
+   "terms": "Net 30",
+   "currency": "USD",
+   "po_number": "PO-7780",
+   "po_label": "PO number",
+   "po_text": "PO-7780"
+  },
+  {
+   "key": "line-maths-a",
+   "file": "12a-line-maths.pdf",
+   "order": 34,
+   "title": "A line where quantity times rate is not the amount",
+   "scenario": "line-maths",
+   "variation": {
+    "kind": "digital",
+    "scan": null,
+    "date": "2026-12-05",
+    "po": "PO number: PO-7702",
+    "money": "$1,234.00",
+    "name": "as on file",
+    "layout": 6
+   },
+   "vendor_id": "V005",
+   "vendor_name": "Ironhorse Fleet Maintenance",
+   "style": 6,
+   "scan": false,
+   "doc_title": "INVOICE",
+   "invoice_number": "IH-95859",
+   "date": "2026-12-02",
+   "date_text": "2026-12-02",
+   "refs": [
+    [
+     "Unit",
+     "T-418"
+    ],
+    [
+     "Work order",
+     "WO-58140"
+    ]
+   ],
+   "lines": [
+    {
+     "desc": "Labour, brake inspection",
+     "qty": 4,
+     "unit": "hr",
+     "unit_price": 145.0,
+     "amount": 725.0,
+     "category": "service"
+    },
+    {
+     "desc": "Brake pads, heavy-duty set",
+     "qty": 1,
+     "unit": "set",
+     "unit_price": 980.0,
+     "amount": 980.0,
+     "category": "parts"
+    }
+   ],
+   "subtotal": 1705.0,
+   "tax": 0,
+   "total": 1705.0,
+   "terms": "Net 30",
+   "currency": "USD",
+   "po_number": "PO-7718",
+   "po_label": "PO number",
+   "po_text": "PO-7718"
+  },
+  {
+   "key": "line-maths-b",
+   "file": "12b-line-maths.pdf",
+   "order": 35,
+   "title": "A line where quantity times rate is not the amount",
+   "scenario": "line-maths",
+   "variation": {
+    "kind": "digital",
+    "scan": null,
+    "date": "12/05/2026",
+    "po": "Purchase order: PO 7702",
+    "money": "1234.00",
+    "name": "with punctuation",
+    "layout": 6
+   },
+   "vendor_id": "V005",
+   "vendor_name": "Ironhorse Fleet Maintenance",
+   "style": 6,
+   "scan": false,
+   "doc_title": "INVOICE",
+   "invoice_number": "IH-76696",
+   "date": "2026-12-07",
+   "date_text": "12/07/2026",
+   "refs": [
+    [
+     "Unit",
+     "T-418"
+    ],
+    [
+     "Work order",
+     "WO-58140"
+    ]
+   ],
+   "lines": [
+    {
+     "desc": "Labour, brake inspection",
+     "qty": 4,
+     "unit": "hr",
+     "unit_price": 145.0,
+     "amount": 725.0,
+     "category": "service"
+    },
+    {
+     "desc": "Brake pads, heavy-duty set",
+     "qty": 1,
+     "unit": "set",
+     "unit_price": 980.0,
+     "amount": 980.0,
+     "category": "parts"
+    }
+   ],
+   "subtotal": 1705.0,
+   "tax": 0,
+   "total": 1705.0,
+   "terms": "Net 30",
+   "currency": "USD",
+   "po_number": "PO-7718",
+   "po_label": "Purchase order",
+   "po_text": "PO 7718"
+  },
+  {
+   "key": "line-maths-c",
+   "file": "12c-line-maths.pdf",
+   "order": 36,
+   "title": "A line where quantity times rate is not the amount",
+   "scenario": "line-maths",
+   "variation": {
+    "kind": "scan",
+    "scan": "sideways scan",
+    "date": "12/5/26",
+    "po": "PO number: PO-7702",
+    "money": "$1,234.00",
+    "name": "as on file",
+    "layout": 2
+   },
+   "vendor_id": "V005",
+   "vendor_name": "Ironhorse Fleet Maintenance",
+   "style": 2,
+   "scan": true,
+   "doc_title": "INVOICE",
+   "invoice_number": "IH-37169",
+   "date": "2026-11-23",
+   "date_text": "11/23/26",
+   "refs": [
+    [
+     "Unit",
+     "T-418"
+    ],
+    [
+     "Work order",
+     "WO-58140"
+    ]
+   ],
+   "lines": [
+    {
+     "desc": "Labour, brake inspection",
+     "qty": 4,
+     "unit": "hr",
+     "unit_price": 145.0,
+     "amount": 725.0,
+     "category": "service"
+    },
+    {
+     "desc": "Brake pads, heavy-duty set",
+     "qty": 1,
+     "unit": "set",
+     "unit_price": 980.0,
+     "amount": 980.0,
+     "category": "parts"
+    }
+   ],
+   "subtotal": 1705.0,
+   "tax": 0,
+   "total": 1705.0,
+   "terms": "Net 30",
+   "currency": "USD",
+   "po_number": "PO-7718",
+   "po_label": "PO number",
+   "po_text": "PO-7718"
+  },
+  {
+   "key": "bank-change-a",
+   "file": "13a-bank-change.pdf",
+   "order": 37,
+   "title": "Bank details changed",
+   "scenario": "bank-change",
+   "variation": {
+    "kind": "digital",
+    "scan": null,
+    "date": "2026-12-05",
+    "po": "PO number: PO-7702",
+    "money": "$1,234.00",
+    "name": "as on file",
+    "layout": 1
+   },
+   "vendor_id": "V004",
+   "vendor_name": "Prairie Fuel Supply Co",
+   "style": 1,
+   "scan": false,
+   "doc_title": "INVOICE",
+   "invoice_number": "PF-57061",
+   "date": "2026-11-25",
+   "date_text": "2026-11-25",
+   "refs": [
+    [
+     "Delivery ticket",
+     "60219"
+    ],
+    [
+     "Site",
+     "Omaha yard"
+    ]
+   ],
+   "lines": [
+    {
+     "desc": "Ultra-low sulfur diesel",
+     "qty": 2500,
+     "unit": "gal",
+     "unit_price": 3.365,
+     "amount": 8412.5,
+     "category": "other"
+    }
+   ],
+   "subtotal": 8412.5,
+   "tax": 0,
+   "total": 8412.5,
+   "terms": "Net 30",
+   "currency": "USD",
+   "po_number": "PO-7770",
+   "po_label": "PO number",
+   "po_text": "PO-7770",
+   "bank_last4": "3071",
+   "notes": [
+    "NOTICE: please update your records with our new bank account shown above."
+   ]
+  },
+  {
+   "key": "bank-change-b",
+   "file": "13b-bank-change.pdf",
+   "order": 38,
+   "title": "Bank details changed",
+   "scenario": "bank-change",
+   "variation": {
+    "kind": "digital",
+    "scan": null,
+    "date": "12/5/26",
+    "po": "P.O. #: 7702",
+    "money": "1234.00",
+    "name": "UPPER CASE",
+    "layout": 3
+   },
+   "vendor_id": "V004",
+   "vendor_name": "PRAIRIE FUEL SUPPLY CO",
+   "style": 3,
+   "scan": false,
+   "doc_title": "INVOICE",
+   "invoice_number": "PF-94866",
+   "date": "2026-12-04",
+   "date_text": "12/4/26",
+   "refs": [
+    [
+     "Delivery ticket",
+     "60219"
+    ],
+    [
+     "Site",
+     "Omaha yard"
+    ]
+   ],
+   "lines": [
+    {
+     "desc": "Ultra-low sulfur diesel",
+     "qty": 2500,
+     "unit": "gal",
+     "unit_price": 3.365,
+     "amount": 8412.5,
+     "category": "other"
+    }
+   ],
+   "subtotal": 8412.5,
+   "tax": 0,
+   "total": 8412.5,
+   "terms": "Net 30",
+   "currency": "USD",
+   "po_number": "PO-7770",
+   "po_label": "P.O. #",
+   "po_text": "7770",
+   "bank_last4": "3071",
+   "notes": [
+    "NOTICE: please update your records with our new bank account shown above."
+   ]
+  },
+  {
+   "key": "bank-change-c",
+   "file": "13c-bank-change.pdf",
+   "order": 39,
+   "title": "Bank details changed",
+   "scenario": "bank-change",
+   "variation": {
+    "kind": "scan",
+    "scan": "light scan",
+    "date": "05 Dec 2026",
+    "po": "PO number: PO-7702",
+    "money": "$1,234.00",
+    "name": "as on file",
+    "layout": 1
+   },
+   "vendor_id": "V004",
+   "vendor_name": "Prairie Fuel Supply Co",
+   "style": 1,
+   "scan": true,
+   "doc_title": "INVOICE",
+   "invoice_number": "PF-85734",
+   "date": "2026-12-06",
+   "date_text": "06 Dec 2026",
+   "refs": [
+    [
+     "Delivery ticket",
+     "60219"
+    ],
+    [
+     "Site",
+     "Omaha yard"
+    ]
+   ],
+   "lines": [
+    {
+     "desc": "Ultra-low sulfur diesel",
+     "qty": 2500,
+     "unit": "gal",
+     "unit_price": 3.365,
+     "amount": 8412.5,
+     "category": "other"
+    }
+   ],
+   "subtotal": 8412.5,
+   "tax": 0,
+   "total": 8412.5,
+   "terms": "Net 30",
+   "currency": "USD",
+   "po_number": "PO-7770",
+   "po_label": "PO number",
+   "po_text": "PO-7770",
+   "bank_last4": "3071",
+   "notes": [
+    "NOTICE: please update your records with our new bank account shown above."
+   ]
+  },
+  {
+   "key": "currency-a",
+   "file": "14a-currency.pdf",
+   "order": 40,
+   "title": "Billed in Canadian dollars",
+   "scenario": "currency",
+   "variation": {
+    "kind": "digital",
+    "scan": null,
+    "date": "2026-12-05",
+    "po": "PO number: PO-7702",
+    "money": "CAD 1,234.00",
+    "name": "as on file",
+    "layout": 2
+   },
+   "vendor_id": "V002",
+   "vendor_name": "Blue Mesa Transport Inc",
+   "style": 2,
+   "scan": false,
+   "doc_title": "INVOICE",
+   "invoice_number": "BMT-31124",
+   "date": "2026-11-20",
+   "date_text": "2026-11-20",
+   "refs": [
+    [
+     "Load no.",
+     "771045"
+    ],
+    [
+     "Lane",
+     "St. Louis, MO to Nashville, TN"
+    ]
+   ],
+   "lines": [
+    {
+     "desc": "Linehaul, St. Louis MO to Nashville TN",
+     "qty": 1,
+     "unit": "load",
+     "unit_price": 3900.0,
+     "amount": 3900.0,
+     "category": "linehaul"
+    }
+   ],
+   "subtotal": 3900.0,
+   "tax": 0,
+   "total": 3900.0,
+   "terms": "Net 30",
+   "currency": "CAD",
+   "po_number": "PO-7750",
+   "po_label": "PO number",
+   "po_text": "PO-7750"
+  },
+  {
+   "key": "currency-b",
+   "file": "14b-currency.pdf",
+   "order": 41,
+   "title": "Billed in Canadian dollars",
+   "scenario": "currency",
+   "variation": {
+    "kind": "digital",
+    "scan": null,
+    "date": "12/05/2026",
+    "po": "Customer PO: 7702",
+    "money": "CAD 1,234.00",
+    "name": "UPPER CASE",
+    "layout": 6
+   },
+   "vendor_id": "V002",
+   "vendor_name": "BLUE MESA TRANSPORT INC",
+   "style": 6,
+   "scan": false,
+   "doc_title": "INVOICE",
+   "invoice_number": "BMT-37982",
+   "date": "2026-12-08",
+   "date_text": "12/08/2026",
+   "refs": [
+    [
+     "Load no.",
+     "771045"
+    ],
+    [
+     "Lane",
+     "St. Louis, MO to Nashville, TN"
+    ]
+   ],
+   "lines": [
+    {
+     "desc": "Linehaul, St. Louis MO to Nashville TN",
+     "qty": 1,
+     "unit": "load",
+     "unit_price": 3900.0,
+     "amount": 3900.0,
+     "category": "linehaul"
+    }
+   ],
+   "subtotal": 3900.0,
+   "tax": 0,
+   "total": 3900.0,
+   "terms": "Net 30",
+   "currency": "CAD",
+   "po_number": "PO-7750",
+   "po_label": "Customer PO",
+   "po_text": "7750"
+  },
+  {
+   "key": "currency-c",
+   "file": "14c-currency.pdf",
+   "order": 42,
+   "title": "Billed in Canadian dollars",
+   "scenario": "currency",
+   "variation": {
+    "kind": "scan",
+    "scan": "heavy scan",
+    "date": "December 5, 2026",
+    "po": "PO number: PO-7702",
+    "money": "CAD 1,234.00",
+    "name": "as on file",
+    "layout": 1
+   },
+   "vendor_id": "V002",
+   "vendor_name": "Blue Mesa Transport Inc",
+   "style": 1,
+   "scan": true,
+   "doc_title": "INVOICE",
+   "invoice_number": "BMT-41178",
+   "date": "2026-12-08",
+   "date_text": "December 8, 2026",
+   "refs": [
+    [
+     "Load no.",
+     "771045"
+    ],
+    [
+     "Lane",
+     "St. Louis, MO to Nashville, TN"
+    ]
+   ],
+   "lines": [
+    {
+     "desc": "Linehaul, St. Louis MO to Nashville TN",
+     "qty": 1,
+     "unit": "load",
+     "unit_price": 3900.0,
+     "amount": 3900.0,
+     "category": "linehaul"
+    }
+   ],
+   "subtotal": 3900.0,
+   "tax": 0,
+   "total": 3900.0,
+   "terms": "Net 30",
+   "currency": "CAD",
+   "po_number": "PO-7750",
+   "po_label": "PO number",
+   "po_text": "PO-7750"
+  },
+  {
+   "key": "duplicate-a",
+   "file": "15a-duplicate.pdf",
+   "order": 43,
+   "title": "Already-paid invoice resent with a shortened number",
+   "scenario": "duplicate",
+   "variation": {
+    "kind": "digital",
+    "scan": null,
+    "date": "2026-12-05",
+    "po": "PO number: PO-7702",
+    "money": "$1,234.00",
+    "name": "as on file",
+    "layout": 3
+   },
+   "vendor_id": "V004",
+   "vendor_name": "Prairie Fuel Supply Co",
+   "style": 3,
+   "scan": false,
+   "doc_title": "INVOICE",
+   "invoice_number": "118204",
+   "date": "2026-11-17",
+   "date_text": "2026-11-17",
+   "refs": [
+    [
+     "Delivery ticket",
+     "60102"
+    ],
+    [
+     "Site",
+     "Kansas City yard"
+    ]
+   ],
+   "lines": [
+    {
+     "desc": "Ultra-low sulfur diesel",
+     "qty": 2800,
+     "unit": "gal",
+     "unit_price": 3.3,
+     "amount": 9240.0,
+     "category": "other"
+    }
+   ],
+   "subtotal": 9240.0,
+   "tax": 0,
+   "total": 9240.0,
+   "terms": "Net 30",
+   "currency": "USD",
+   "po_number": "PO-7661",
+   "po_label": "PO number",
+   "po_text": "PO-7661"
+  },
+  {
+   "key": "duplicate-b",
+   "file": "15b-duplicate.pdf",
+   "order": 44,
+   "title": "Already-paid invoice resent with a shortened number",
+   "scenario": "duplicate",
+   "variation": {
+    "kind": "digital",
+    "scan": null,
+    "date": "05 Dec 2026",
+    "po": "Purchase order: PO 7702",
+    "money": "USD 1,234.00",
+    "name": "with punctuation",
+    "layout": 3
+   },
+   "vendor_id": "V004",
+   "vendor_name": "Prairie Fuel Supply Co.",
+   "style": 3,
+   "scan": false,
+   "doc_title": "INVOICE",
+   "invoice_number": "118204",
+   "date": "2026-11-17",
+   "date_text": "17 Nov 2026",
+   "refs": [
+    [
+     "Delivery ticket",
+     "60102"
+    ],
+    [
+     "Site",
+     "Kansas City yard"
+    ]
+   ],
+   "lines": [
+    {
+     "desc": "Ultra-low sulfur diesel",
+     "qty": 2800,
+     "unit": "gal",
+     "unit_price": 3.3,
+     "amount": 9240.0,
+     "category": "other"
+    }
+   ],
+   "subtotal": 9240.0,
+   "tax": 0,
+   "total": 9240.0,
+   "terms": "Net 30",
+   "currency": "USD",
+   "po_number": "PO-7661",
+   "po_label": "Purchase order",
+   "po_text": "PO 7661"
+  },
+  {
+   "key": "duplicate-c",
+   "file": "15c-duplicate.pdf",
+   "order": 45,
+   "title": "Already-paid invoice resent with a shortened number",
+   "scenario": "duplicate",
+   "variation": {
+    "kind": "scan",
+    "scan": "sideways scan",
+    "date": "05 Dec 2026",
+    "po": "PO number: PO-7702",
+    "money": "$1,234.00",
+    "name": "as on file",
+    "layout": 4
+   },
+   "vendor_id": "V004",
+   "vendor_name": "Prairie Fuel Supply Co",
+   "style": 4,
+   "scan": true,
+   "doc_title": "INVOICE",
+   "invoice_number": "118204",
+   "date": "2026-11-17",
+   "date_text": "17 Nov 2026",
+   "refs": [
+    [
+     "Delivery ticket",
+     "60102"
+    ],
+    [
+     "Site",
+     "Kansas City yard"
+    ]
+   ],
+   "lines": [
+    {
+     "desc": "Ultra-low sulfur diesel",
+     "qty": 2800,
+     "unit": "gal",
+     "unit_price": 3.3,
+     "amount": 9240.0,
+     "category": "other"
+    }
+   ],
+   "subtotal": 9240.0,
+   "tax": 0,
+   "total": 9240.0,
+   "terms": "Net 30",
+   "currency": "USD",
+   "po_number": "PO-7661",
+   "po_label": "PO number",
+   "po_text": "PO-7661"
+  },
+  {
+   "key": "no-po-a",
+   "file": "16a-no-po.pdf",
+   "order": 46,
+   "title": "No PO number printed, reference only",
+   "scenario": "no-po",
+   "variation": {
+    "kind": "digital",
+    "scan": null,
+    "date": "2026-12-05",
+    "po": "none printed",
+    "money": "$1,234.00",
+    "name": "as on file",
+    "layout": 4
+   },
+   "vendor_id": "V005",
+   "vendor_name": "Ironhorse Fleet Maintenance",
+   "style": 4,
+   "scan": false,
+   "doc_title": "INVOICE",
+   "invoice_number": "IH-44168",
+   "date": "2026-12-07",
+   "date_text": "2026-12-07",
+   "refs": [
+    [
+     "Unit",
+     "T-418"
+    ],
+    [
+     "Work order",
+     "WO-58112"
+    ]
+   ],
+   "lines": [
+    {
+     "desc": "Labour, front and rear brake service",
+     "qty": 6,
+     "unit": "hr",
+     "unit_price": 145.0,
+     "amount": 870.0,
+     "category": "service"
+    },
+    {
+     "desc": "Brake pads and rotors, heavy-duty set",
+     "qty": 1,
+     "unit": "set",
+     "unit_price": 1240.4,
+     "amount": 1240.4,
+     "category": "parts"
+    },
+    {
+     "desc": "Shop supplies and disposal",
+     "qty": 1,
+     "unit": "",
+     "unit_price": 200.0,
+     "amount": 200.0,
+     "category": "other"
+    }
+   ],
+   "subtotal": 2310.4,
+   "tax": 190.61,
+   "total": 2501.01,
+   "terms": "Net 30",
+   "currency": "USD",
+   "tax_label": "Sales tax 8.25%"
+  },
+  {
+   "key": "no-po-b",
+   "file": "16b-no-po.pdf",
+   "order": 47,
+   "title": "No PO number printed, reference only",
+   "scenario": "no-po",
+   "variation": {
+    "kind": "digital",
+    "scan": null,
+    "date": "12/05/2026",
+    "po": "none printed",
+    "money": "1234.00",
+    "name": "UPPER CASE",
+    "layout": 3
+   },
+   "vendor_id": "V005",
+   "vendor_name": "IRONHORSE FLEET MAINTENANCE",
+   "style": 3,
+   "scan": false,
+   "doc_title": "INVOICE",
+   "invoice_number": "IH-82865",
+   "date": "2026-11-28",
+   "date_text": "11/28/2026",
+   "refs": [
+    [
+     "Unit",
+     "T-418"
+    ],
+    [
+     "Work order",
+     "WO-58112"
+    ]
+   ],
+   "lines": [
+    {
+     "desc": "Labour, front and rear brake service",
+     "qty": 6,
+     "unit": "hr",
+     "unit_price": 145.0,
+     "amount": 870.0,
+     "category": "service"
+    },
+    {
+     "desc": "Brake pads and rotors, heavy-duty set",
+     "qty": 1,
+     "unit": "set",
+     "unit_price": 1240.4,
+     "amount": 1240.4,
+     "category": "parts"
+    },
+    {
+     "desc": "Shop supplies and disposal",
+     "qty": 1,
+     "unit": "",
+     "unit_price": 200.0,
+     "amount": 200.0,
+     "category": "other"
+    }
+   ],
+   "subtotal": 2310.4,
+   "tax": 190.61,
+   "total": 2501.01,
+   "terms": "Net 30",
+   "currency": "USD",
+   "tax_label": "Sales tax 8.25%"
+  },
+  {
+   "key": "no-po-c",
+   "file": "16c-no-po.pdf",
+   "order": 48,
+   "title": "No PO number printed, reference only",
+   "scenario": "no-po",
+   "variation": {
+    "kind": "scan",
+    "scan": "light scan",
+    "date": "12/05/2026",
+    "po": "none printed",
+    "money": "$1,234.00",
+    "name": "as on file",
+    "layout": 5
+   },
+   "vendor_id": "V005",
+   "vendor_name": "Ironhorse Fleet Maintenance",
+   "style": 5,
+   "scan": true,
+   "doc_title": "INVOICE",
+   "invoice_number": "IH-62043",
+   "date": "2026-11-23",
+   "date_text": "11/23/2026",
+   "refs": [
+    [
+     "Unit",
+     "T-418"
+    ],
+    [
+     "Work order",
+     "WO-58112"
+    ]
+   ],
+   "lines": [
+    {
+     "desc": "Labour, front and rear brake service",
+     "qty": 6,
+     "unit": "hr",
+     "unit_price": 145.0,
+     "amount": 870.0,
+     "category": "service"
+    },
+    {
+     "desc": "Brake pads and rotors, heavy-duty set",
+     "qty": 1,
+     "unit": "set",
+     "unit_price": 1240.4,
+     "amount": 1240.4,
+     "category": "parts"
+    },
+    {
+     "desc": "Shop supplies and disposal",
+     "qty": 1,
+     "unit": "",
+     "unit_price": 200.0,
+     "amount": 200.0,
+     "category": "other"
+    }
+   ],
+   "subtotal": 2310.4,
+   "tax": 190.61,
+   "total": 2501.01,
+   "terms": "Net 30",
+   "currency": "USD",
+   "tax_label": "Sales tax 8.25%"
+  }
+ ]
+}

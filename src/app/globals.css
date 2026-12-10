@@ -1,26 +1,33 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-ink: #16202b;
+  --color-muted: #5b6876;
+  --color-line: #dfe4ea;
+  --color-wash: #f5f7f9;
+  --color-brand: #1d4f91;
+  --color-brand-dark: #163d70;
+  --color-ok: #17794a;
+  --color-ok-wash: #e7f5ee;
+  --color-warn: #8a5a00;
+  --color-warn-wash: #fdf3dc;
+  --color-bad: #b3261e;
+  --color-bad-wash: #fdebe9;
+  --color-info-wash: #e8f0fb;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-wash);
+  color: var(--color-ink);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
 }
+
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+.spinner { animation: spin-slow 0.9s linear infinite; }
+@keyframes shimmer { 0% { opacity: 0.45; } 50% { opacity: 1; } 100% { opacity: 0.45; } }
+.skeleton { background: var(--color-line, #e5e7eb); animation: shimmer 1.2s ease-in-out infinite; }
+@keyframes rise { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.rise { animation: rise 0.25s ease-out; }
+@media (prefers-reduced-motion: reduce) { .spinner, .rise, .skeleton { animation: none; } }
