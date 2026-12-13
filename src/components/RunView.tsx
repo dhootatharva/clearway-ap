@@ -572,10 +572,10 @@ export function RunView({ initial, role }: { initial: RunViewData; role: string 
             <p className="mt-3 text-sm text-muted">The decision will appear here.</p>
           </section>
         )}
-        {finished && !decision && runFailed && (
+        {finished && !decision && (runFailed || view.run.status === "failed") && (
           <section className="rise rounded-lg border-l-4 border-warn bg-warn-wash p-4" aria-live="polite">
             <p className="text-lg font-semibold">Sent to the AP clerk</p>
-            <p className="mt-1 text-sm">{runFailed.summary}</p>
+            <p className="mt-1 text-sm">{runFailed?.summary ?? inv.reason ?? "Processing did not finish."}</p>
             <p className="mt-3 text-sm"><span className="font-semibold">What happens next: </span>A person enters this invoice by hand. Nothing was approved or paid.</p>
             {inv.resolution && <p className="mt-3 rounded bg-white/70 px-3 py-2 text-sm font-medium">{inv.resolution}</p>}
           </section>

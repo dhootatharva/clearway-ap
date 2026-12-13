@@ -152,7 +152,7 @@ export async function readInvoice(pdf: Buffer): Promise<ReadResult> {
   const started = Date.now();
   try {
     // The SDK retries rate limits, overloads and network errors by itself.
-    client ??= new Anthropic({ maxRetries: 2, timeout: 90_000 });
+    client ??= new Anthropic({ maxRetries: 1, timeout: 60_000 });
     const response = await client.messages.parse({
       model: MODEL,
       max_tokens: 16000,
@@ -192,7 +192,7 @@ export async function readInvoice(pdf: Buffer): Promise<ReadResult> {
     if (e instanceof Anthropic.APIError) {
       throw new ReaderError(`The reading service returned an error (${e.status ?? "network"}).`, "unavailable");
     }
-    throw new ReaderError(e instanceof Error ? e.message : "Unknown error while reading.", "unavailable");
+    throw new ReaderError("The document could not be read because of an unexpected error.", "unavailable");
   }
 }
 
@@ -211,7 +211,9 @@ export function verifyAgainstText(ex: Extraction, pdfText: string): { checked: n
   const check = (name: string, field: Field<string> | Field<number>, forms: string[]) => {
     if (field.value === null) return;
     checked++;
-    const candidates = [...forms, field.source_text ?? ""].map(squashText).filter((c) => c.length >= 2);
+    // Only the value itself counts. The model's own quote of where it read
+    // the value is not evidence that the value is right.
+    const candidates = forms.map(squashText).filter((c) => c.length >= 2);
     const found = candidates.some((c) => haystack.includes(c));
     field.verified = found;
     if (!found) {
@@ -223,7 +225,19 @@ export function verifyAgainstText(ex: Extraction, pdfText: string): { checked: n
   check("vendor name", ex.vendor_name, [ex.vendor_name.value ?? ""]);
   check("invoice number", ex.invoice_number, [ex.invoice_number.value ?? ""]);
   check("PO number", ex.po_number, [ex.po_number.value ?? ""]);
-  check("total", ex.total_cents, ex.total_cents.value === null ? [] : [money(ex.total_cents.value)]);
+  // The total must appear as a whole number, not inside a longer one:
+  // 1,250.00 is not found in 11,250.00.
+  if (ex.total_cents.value !== null) {
+    const [whole, cents] = money(Math.abs(ex.total_cents.value)).split(".");
+    const grouped = whole.replace(/\B(?=(\d{3})+(?!\d))/g, ",?");
+    const printed = new RegExp(`(?<![\\d.,])${grouped}${cents === "00" ? "(\\.00)?" : `\\.${cents}`}(?![\\d]|[.,]\\d)`);
+    checked++;
+    ex.total_cents.verified = printed.test(pdfText);
+    if (!ex.total_cents.verified) {
+      ex.total_cents.confidence = "low";
+      notFound.push("total");
+    }
+  }
   return { checked, notFound };
 }
 

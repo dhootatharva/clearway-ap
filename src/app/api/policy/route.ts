@@ -12,7 +12,7 @@ const LIMITS: Record<keyof Policy, [number, number]> = {
 };
 
 export async function PUT(request: Request) {
-  const body = (await request.json()) as { actor?: string; note?: string; policy?: Partial<Policy> };
+  const body = (await request.json().catch(() => ({}))) as { actor?: string; note?: string; policy?: Partial<Policy> };
   if (body.actor !== "controller") {
     return NextResponse.json({ error: "Only the controller can change the policy. Switch role at the top right to try it." }, { status: 403 });
   }

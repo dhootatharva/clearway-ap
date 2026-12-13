@@ -61,7 +61,7 @@ The pages and the API are one Next.js app, so there is one thing to deploy.
 3. In the Vercel project's environment variables set `DATABASE_URL` to the connection string and `ANTHROPIC_API_KEY` to a Claude API key. Set a monthly spend limit on that key in the Claude Console, because the link is public.
 4. Deploy. Tables and starting data are created on the first request.
 
-The local embedded database cannot be used on Vercel, so `DATABASE_URL` is required there. Limits built in for a public link: 8 MB and 10 pages per file, 80 runs an hour, and `CLEARWAY_DAILY_LIMIT` runs a day (default 300).
+The local embedded database cannot be used on Vercel, so `DATABASE_URL` is required there. Limits built in for a public link: 4 MB and 10 pages per file, 80 runs an hour, and `CLEARWAY_DAILY_LIMIT` runs a day (default 300).
 
 ## Assumptions
 

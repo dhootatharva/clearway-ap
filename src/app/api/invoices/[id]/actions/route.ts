@@ -6,7 +6,7 @@ const ROLES = ["clerk", "buyer", "controller"];
 
 export async function POST(request: Request, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const body = (await request.json()) as { actor?: string; action?: string; note?: string };
+  const body = (await request.json().catch(() => ({}))) as { actor?: string; action?: string; note?: string };
   const note = (body.note ?? "").trim();
   if (!body.actor || !ROLES.includes(body.actor)) return NextResponse.json({ error: "Choose a role first." }, { status: 400 });
   if (!["approve", "reject", "request_info"].includes(body.action ?? "")) return NextResponse.json({ error: "Unknown action." }, { status: 400 });
@@ -20,7 +20,7 @@ export async function POST(request: Request, { params }: { params: Promise<{ id:
   // can step in on someone else's, or overturn a finished decision.
   const allowed = body.actor === "controller" || (inv.status === "hold" && inv.owner === body.actor);
   if (!allowed) {
-    const who = inv.status === "hold" ? `the ${inv.owner === "clerk" ? "AP clerk" : inv.owner} or the controller` : "the controller";
+    const who = inv.status === "hold" && inv.owner !== "controller" ? `the ${inv.owner === "clerk" ? "AP clerk" : inv.owner} or the controller` : "the controller";
     return NextResponse.json({ error: `Only ${who} can do this. Switch role at the top right to try it.` }, { status: 403 });
   }
   await applyAction(id, { actor: body.actor, action: body.action as "approve" | "reject" | "request_info", note: note.slice(0, 500) });

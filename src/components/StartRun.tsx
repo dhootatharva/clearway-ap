@@ -24,7 +24,7 @@ export function StartRun({ samples }: { samples: SampleCard[] }) {
     setError(null);
     try {
       const res = await fetch("/api/runs", { method: "POST", ...init });
-      const body = await res.json();
+      const body = await res.json().catch(() => ({}));
       if (!res.ok) throw new Error(body.error ?? "Could not start.");
       router.push(`/runs/${body.runId}`);
     } catch (e) {
@@ -34,9 +34,14 @@ export function StartRun({ samples }: { samples: SampleCard[] }) {
   }
 
   function upload(file: File | undefined | null) {
-    if (!file) return;
+    if (!file || busy !== null) return;
     if (file.type !== "application/pdf" && !file.name.toLowerCase().endsWith(".pdf")) {
       setError("Please choose a PDF file.");
+      return;
+    }
+    // Checked here as well as on the server, so the message is a clear one.
+    if (file.size > 4 * 1024 * 1024) {
+      setError("That file is larger than 4 MB. Please choose a smaller PDF.");
       return;
     }
     const form = new FormData();
@@ -79,7 +84,7 @@ export function StartRun({ samples }: { samples: SampleCard[] }) {
         className={`rounded-xl border-2 border-dashed p-8 text-center transition ${over ? "border-brand bg-info-wash" : "border-line bg-white"}`}
       >
         <p className="text-lg font-semibold">Drop an invoice PDF here</p>
-        <p className="mt-1 text-sm text-muted">Digital or scanned, up to 8 MB and 10 pages. You will see every step as it is read, checked and decided.</p>
+        <p className="mt-1 text-sm text-muted">Digital or scanned, up to 4 MB and 10 pages. You will see every step as it is read, checked and decided.</p>
         <button
           type="button"
           disabled={busy !== null}

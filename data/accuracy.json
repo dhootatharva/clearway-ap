@@ -3749,7 +3749,7 @@
   },
   "labelled|claude-sonnet-5-5": {
    "set": "labelled",
-   "generated_at": "2026-12-10T16:51:53.830Z",
+   "generated_at": "2026-12-13T12:12:11.540Z",
    "model": "claude-sonnet-5-5",
    "effort": "low",
    "repeats": 3,
@@ -3855,6 +3855,16 @@
        "verdict": "correct",
        "decision_correct": true,
        "field_errors": [],
+       "ms": 9441,
+       "cost_usd": 0.017526
+      },
+      {
+       "outcome": "approved",
+       "owner": null,
+       "rule": null,
+       "verdict": "correct",
+       "decision_correct": true,
+       "field_errors": [],
        "ms": 9123,
        "cost_usd": 0.017526
       },
@@ -3866,16 +3876,6 @@
        "decision_correct": true,
        "field_errors": [],
        "ms": 9173,
-       "cost_usd": 0.017526
-      },
-      {
-       "outcome": "approved",
-       "owner": null,
-       "rule": null,
-       "verdict": "correct",
-       "decision_correct": true,
-       "field_errors": [],
-       "ms": 9441,
        "cost_usd": 0.017526
       }
      ]
@@ -3909,8 +3909,8 @@
        "verdict": "correct",
        "decision_correct": true,
        "field_errors": [],
-       "ms": 6043,
-       "cost_usd": 0.034288
+       "ms": 6123,
+       "cost_usd": 0.035958000000000004
       },
       {
        "outcome": "hold",
@@ -3919,8 +3919,8 @@
        "verdict": "correct",
        "decision_correct": true,
        "field_errors": [],
-       "ms": 6123,
-       "cost_usd": 0.035958000000000004
+       "ms": 6043,
+       "cost_usd": 0.034288
       }
      ]
     },
@@ -3987,7 +3987,7 @@
        "verdict": "correct",
        "decision_correct": true,
        "field_errors": [],
-       "ms": 4345,
+       "ms": 4512,
        "cost_usd": 0.016744
       },
       {
@@ -3997,7 +3997,7 @@
        "verdict": "correct",
        "decision_correct": true,
        "field_errors": [],
-       "ms": 4512,
+       "ms": 4345,
        "cost_usd": 0.016744
       },
       {
@@ -4449,8 +4449,8 @@
        "verdict": "correct",
        "decision_correct": true,
        "field_errors": [],
-       "ms": 5433,
-       "cost_usd": 0.018556
+       "ms": 6303,
+       "cost_usd": 0.018776
       },
       {
        "outcome": "approved",
@@ -4459,8 +4459,8 @@
        "verdict": "correct",
        "decision_correct": true,
        "field_errors": [],
-       "ms": 6303,
-       "cost_usd": 0.018776
+       "ms": 5433,
+       "cost_usd": 0.018556
       }
      ]
     }
@@ -4468,7 +4468,7 @@
   },
   "stress|claude-sonnet-5-5": {
    "set": "stress",
-   "generated_at": "2026-12-10T16:53:05.199Z",
+   "generated_at": "2026-12-13T12:12:14.487Z",
    "model": "claude-sonnet-5-5",
    "effort": "low",
    "repeats": 1,

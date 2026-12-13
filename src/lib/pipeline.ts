@@ -18,7 +18,8 @@ export const STAGES: { id: Stage; label: string; doing: string }[] = [
   { id: "deciding", label: "Decision", doing: "Deciding" },
 ];
 
-export const MAX_FILE_BYTES = 8 * 1024 * 1024;
+// The host refuses request bodies over 4.5 MB, so the limit sits under that.
+export const MAX_FILE_BYTES = 4 * 1024 * 1024;
 export const MAX_PAGES = 10;
 
 export async function currentPolicy(db: Db): Promise<{ version: number; policy: Policy }> {
@@ -232,8 +233,14 @@ async function runRules(db: Db, runId: string, invoiceId: string, extraction: Ex
       const [fresh] = await t.query<PurchaseOrder>("SELECT * FROM purchase_orders WHERE id = $1 FOR UPDATE", [poId]);
       const allowed = Math.min(Math.round((fresh.amount_cents * policy.tolerance_pct) / 100), policy.tolerance_abs_cents);
       if (base - (fresh.amount_cents - fresh.billed_cents) > allowed) return false;
+      // The same invoice sent twice at the same moment: the first to get here
+      // is recorded as approved inside this locked step, so the second sees it.
+      const vendorId = result.vendor?.id ?? null;
+      const number = normaliseInvoiceNumber(extraction.invoice_number.value);
+      const twin = await t.query("SELECT 1 FROM invoices WHERE id <> $1 AND vendor_id = $2 AND invoice_number_norm = $3 AND status = 'approved' LIMIT 1", [invoiceId, vendorId, number]);
+      if (twin.length) return false;
       await t.query("UPDATE purchase_orders SET billed_cents = billed_cents + $2 WHERE id = $1", [poId, base]);
-      await t.query("UPDATE invoices SET counted_on_po = true WHERE id = $1", [invoiceId]);
+      await t.query("UPDATE invoices SET counted_on_po = true, vendor_id = $2, invoice_number = $3, invoice_number_norm = $4, status = 'approved' WHERE id = $1", [invoiceId, vendorId, extraction.invoice_number.value, number]);
       return true;
     });
     if (!stillFits) {
@@ -358,6 +365,18 @@ export async function applyCorrection(invoiceId: string, input: { actor: string;
   }
   if (changed.length === 0) throw new Error("Nothing was changed. Edit at least one value.");
 
+  // Two people saving a correction at the same moment must not both run the
+  // rules: only the one that takes the invoice out of "hold" carries on.
+  const claimed = await db.query("UPDATE invoices SET status = 'processing' WHERE id = $1 AND status = 'hold' AND resolution IS NULL RETURNING id", [invoiceId]);
+  if (claimed.length === 0) throw new Error("Someone else has just changed this invoice. Reload the page and try again.");
+  try {
+    return await rerun();
+  } catch (e) {
+    await db.query("UPDATE invoices SET status = 'hold' WHERE id = $1 AND status = 'processing'", [invoiceId]);
+    throw e;
+  }
+
+  async function rerun(): Promise<{ changed: string[] }> {
   await db.query("UPDATE runs SET extraction = $2::jsonb WHERE id = $1", [row.run_id, JSON.stringify(ex)]);
   await db.query("INSERT INTO audit_log (invoice_id, actor, action, note) VALUES ($1,$2,'Corrected the reading',$3)", [
     invoiceId, input.actor, `${notes.join("; ")}. ${input.note}`,
@@ -366,6 +385,7 @@ export async function applyCorrection(invoiceId: string, input: { actor: string;
   await emit("reading", "done", `Corrected by ${label}: ${changed.join(", ")}. Everything else is as the AI read it. The checks below were run again on the corrected values.`, { extraction: ex, corrected: changed });
   await runRules(db, row.run_id, invoiceId, ex, emit, row.processing_ms ?? 0, `${row.model ?? MODEL}, with ${changed.join(", ")} entered by ${label}`);
   return { changed };
+  }
 }
 
 export { fmt };

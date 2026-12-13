@@ -67,6 +67,9 @@ CREATE TABLE IF NOT EXISTS invoices (
 );
 CREATE INDEX IF NOT EXISTS invoices_vendor_number ON invoices (vendor_id, invoice_number_norm);
 CREATE INDEX IF NOT EXISTS invoices_created ON invoices (created_at DESC);
+-- One row per run started. The demo reset leaves this alone, so resetting
+-- the demo cannot be used to get round the hourly and daily limits.
+CREATE TABLE IF NOT EXISTS run_ledger (id bigserial PRIMARY KEY, created_at timestamptz NOT NULL DEFAULT now());
 CREATE TABLE IF NOT EXISTS runs (
   id text PRIMARY KEY, invoice_id text NOT NULL REFERENCES invoices(id),
   status text NOT NULL,              -- queued | running | done | failed
@@ -119,6 +122,8 @@ async function pgliteBackend(): Promise<Backend> {
 async function postgresBackend(url: string): Promise<Backend> {
   const { Pool } = await import("pg");
   const pool = new Pool({ connectionString: url, max: 5, ssl: /localhost|127\.0\.0\.1/.test(url) ? undefined : { rejectUnauthorized: false } });
+  // An idle connection the host has dropped must not take the server down.
+  pool.on("error", () => {});
   return {
     query: async <T,>(sql: string, params: unknown[] = []) => (await pool.query(sql, params)).rows as T[],
     tx: async <T,>(fn: (db: Db) => Promise<T>) => {
@@ -200,6 +205,9 @@ export function getDb(): Promise<Db> {
 /** Wipe everything and restore the starting data. Used by the demo reset. */
 export async function resetDemoData(): Promise<void> {
   const db = (await getDb()) as Backend;
-  await db.exec("TRUNCATE audit_log, run_events, runs, invoices, files, policy_versions, rate_cards, purchase_orders, vendors RESTART IDENTITY CASCADE");
-  await db.tx(seedReferenceData);
+  // One transaction, so nobody ever sees the tables empty.
+  await db.tx(async (t) => {
+    await t.query("TRUNCATE audit_log, run_events, runs, invoices, files, policy_versions, rate_cards, purchase_orders, vendors RESTART IDENTITY CASCADE");
+    await seedReferenceData(t);
+  });
 }

@@ -44,7 +44,9 @@ export function findVendor(name: string | null, vendors: Vendor[]): Vendor | nul
   // Allow "Ridgeline Carriers" for "Ridgeline Carriers LLC Dallas" and similar.
   const partial = vendors.filter((v) => {
     const vn = normaliseName(v.name);
-    return vn.length >= 6 && (n.includes(vn) || vn.includes(n));
+    // One name must begin with the other. A stray word that merely appears
+    // in a vendor's name ("Transport", "Atlas") is not a match.
+    return vn.length >= 6 && n.length >= 6 && (n.startsWith(vn) || vn.startsWith(n));
   });
   return partial.length === 1 ? partial[0] : null;
 }
@@ -84,6 +86,10 @@ function checkAccessorials(ex: Extraction, vendor: Vendor | null, ctx: RuleConte
   const card = vendor ? ctx.rateCards.find((r) => r.vendor_id === vendor.id) : undefined;
   const linehaul = sumLines(ex.lines, (l) => lineCategory(l) === "linehaul");
   const findings: AccessorialFinding[] = [];
+  // A contract limit is for the whole invoice. Splitting a surcharge over
+  // several lines must not get each line its own allowance.
+  let fuelUsed = 0;
+  let lumperUsed = 0;
   for (const raw of ex.lines) {
     const line = { ...raw, category: lineCategory(raw) };
     if (!ACCESSORIAL.has(line.category)) continue;
@@ -104,7 +110,12 @@ function checkAccessorials(ex: Extraction, vendor: Vendor | null, ctx: RuleConte
     if (line.category === "fuel_surcharge") {
       const cap = Math.round((linehaul * card.fuel_surcharge_max_pct) / 100);
       const rate = linehaul > 0 ? (billed / linehaul) * 100 : 0;
-      const allowed = Math.min(billed, cap);
+      const allowed = Math.max(0, Math.min(billed, cap - fuelUsed));
+      fuelUsed += allowed;
+      if (allowed < billed && billed <= cap) {
+        findings.push({ label: "Fuel surcharge", billed_cents: billed, allowed_cents: allowed, explanation: `Fuel surcharge ${fmt(billed)} is billed on more than one line. Together they are over the contract limit of ${pct(card.fuel_surcharge_max_pct)} of linehaul (${fmt(cap)}).` });
+        continue;
+      }
       findings.push({
         label: "Fuel surcharge",
         billed_cents: billed,
@@ -139,7 +150,12 @@ function checkAccessorials(ex: Extraction, vendor: Vendor | null, ctx: RuleConte
             : `Detention ${fmt(billed)} billed for ${hours} hrs. ${working} Over by ${fmt(billed - cap)}.`,
       });
     } else if (line.category === "lumper") {
-      const allowed = Math.min(billed, card.lumper_max_cents);
+      const allowed = Math.max(0, Math.min(billed, card.lumper_max_cents - lumperUsed));
+      lumperUsed += allowed;
+      if (allowed < billed && billed <= card.lumper_max_cents) {
+        findings.push({ label: "Lumper fee", billed_cents: billed, allowed_cents: allowed, explanation: `Lumper fee ${fmt(billed)} is billed on more than one line. Together they are over the contract limit of ${fmt(card.lumper_max_cents)}.` });
+        continue;
+      }
       findings.push({
         label: "Lumper fee",
         billed_cents: billed,
@@ -295,8 +311,10 @@ export function evaluate(ex: Extraction, ctx: RuleContext, self?: { invoice_id?:
   for (const [key, label, field] of mustBeSure) {
     if (field.value !== null && field.confidence === "low") unsure.push([key, label]);
   }
-  if (missing.length || unsure.length) {
+  const notPayable = ex.total_cents.value !== null && ex.total_cents.value <= 0;
+  if (missing.length || unsure.length || notPayable) {
     const parts: string[] = [];
+    if (notPayable) parts.push("The total is zero or negative, so this is a credit note or a mistake, not an invoice to pay.");
     if (missing.length) parts.push(`Could not find: ${missing.map((m) => m[1]).join(", ")}.`);
     if (unsure.length) parts.push(`Not confident about: ${unsure.map((u) => u[1]).join(", ")}.`);
     add({
@@ -343,6 +361,9 @@ export function evaluate(ex: Extraction, ctx: RuleContext, self?: { invoice_id?:
     const subDiff = sub === null ? 0 : sub - lineSum;
     const tol = ctx.policy.arithmetic_tolerance_cents;
     const working = tax > 0 ? `Lines ${fmt(lineSum)} + tax ${fmt(tax)} = ${fmt(expected)}` : `Lines add up to ${fmt(lineSum)}`;
+    // Tax is paid on top of the purchase order, so it must look like tax.
+    // No sales tax in North America is above 15%; 16% leaves room for rounding.
+    const taxTooHigh = tax > 0 && lineSum > 0 && tax > lineSum * 0.16;
     // Each line must also be right in itself: quantity times rate.
     const badLine = ex.lines.find(
       (l) =>
@@ -351,7 +372,18 @@ export function evaluate(ex: Extraction, ctx: RuleContext, self?: { invoice_id?:
         l.amount_cents !== null &&
         Math.abs(Math.round(l.quantity * l.unit_price_cents) - l.amount_cents) > Math.max(tol, 1),
     );
-    if (Math.abs(diff) <= tol && Math.abs(subDiff) <= tol && badLine) {
+    if (taxTooHigh) {
+      add({
+        id: "arithmetic",
+        stage: "checking",
+        title: "The numbers add up",
+        outcome: "fail",
+        severity: "hold",
+        owner: "clerk",
+        message: `Tax of ${fmt(tax)} is ${pct((tax / lineSum) * 100)} of the ${fmt(lineSum)} charged, which is more than any sales tax rate. A person needs to check what this amount really is.`,
+        fields: ["tax_cents"],
+      });
+    } else if (Math.abs(diff) <= tol && Math.abs(subDiff) <= tol && badLine) {
       add({
         id: "arithmetic",
         stage: "checking",
@@ -431,7 +463,18 @@ export function evaluate(ex: Extraction, ctx: RuleContext, self?: { invoice_id?:
   }
 
   const last4 = ex.bank_account_last4.value?.replace(/\D/g, "").slice(-4) ?? null;
-  if (!vendor || !last4) {
+  if (vendor && ex.bank_account_last4.agreed === false) {
+    add({
+      id: "bank_details",
+      stage: "checking",
+      title: "Bank details match the vendor record",
+      outcome: "fail",
+      severity: "hold",
+      owner: "controller",
+      message: `The scan was read twice and the two readings gave different bank account numbers. The account on file for ${vendor.name} ends ${vendor.bank_last4}. Nothing is paid until a person has checked the account on the document.`,
+      fields: ["bank_account_last4"],
+    });
+  } else if (!vendor || !last4) {
     add({
       id: "bank_details",
       stage: "checking",
@@ -465,8 +508,20 @@ export function evaluate(ex: Extraction, ctx: RuleContext, self?: { invoice_id?:
   }
 
   const date = ex.invoice_date.value;
-  if (!date || Number.isNaN(Date.parse(date))) {
+  if (!date) {
     add({ id: "invoice_date", stage: "checking", title: "Invoice date is sensible", outcome: "skip", message: "Skipped: the invoice date could not be read." });
+  } else if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || Number.isNaN(Date.parse(date))) {
+    // Without a real date the age and duplicate checks cannot work.
+    add({
+      id: "invoice_date",
+      stage: "checking",
+      title: "Invoice date is sensible",
+      outcome: "fail",
+      severity: "hold",
+      owner: "clerk",
+      message: `The invoice date was read as "${date}", which is not a date the checks can use. A person needs to enter it.`,
+      fields: ["invoice_date"],
+    });
   } else {
     const age = daysBetween(date, ctx.today);
     if (age < 0) {
@@ -556,7 +611,9 @@ export function evaluate(ex: Extraction, ctx: RuleContext, self?: { invoice_id?:
       .filter((p) => p.vendor_id === vendor.id && p.amount_cents - p.billed_cents > 0)
       .map((p) => {
         const ref = squash(p.ref);
-        const refHit = ref.length >= 3 && refs.some((r) => r === ref || r.includes(ref) || ref.includes(r));
+        // The whole PO reference must appear. A short number that happens to
+        // sit inside it (a mileage, a weight) is not a match.
+        const refHit = ref.length >= 3 && refs.some((r) => r === ref || (ref.length >= 5 && r.includes(ref)));
         const remaining = p.amount_cents - p.billed_cents;
         const amountHit = base !== null && Math.abs(base - remaining) <= toleranceFor(p, ctx);
         return { po: p, refHit, amountHit, score: (refHit ? 2 : 0) + (amountHit ? 1 : 0) };

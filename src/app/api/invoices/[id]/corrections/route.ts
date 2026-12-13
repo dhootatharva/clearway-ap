@@ -8,7 +8,7 @@ const ROLES = ["clerk", "buyer", "controller"];
 // run again: the person supplies facts, the rules still decide.
 export async function POST(request: Request, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const body = (await request.json()) as { actor?: string; fields?: Correction; note?: string };
+  const body = (await request.json().catch(() => ({}))) as { actor?: string; fields?: Correction; note?: string };
   const note = (body.note ?? "").trim();
   if (!body.actor || !ROLES.includes(body.actor)) return NextResponse.json({ error: "Choose a role first." }, { status: 400 });
   if (note.length < 5) return NextResponse.json({ error: "Add a short note saying where the value came from. Every correction is recorded." }, { status: 400 });

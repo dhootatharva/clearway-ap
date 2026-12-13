@@ -69,7 +69,8 @@ export function PdfPane({ url, mark }: { url: string; mark: SourceMark }) {
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
         const infos: PageInfo[] = [];
         const draw: (() => Promise<void>)[] = [];
-        for (let n = 1; n <= pdf.numPages; n++) {
+        // Longer documents are never read, so only the first ten pages are drawn.
+        for (let n = 1; n <= Math.min(pdf.numPages, 10); n++) {
           const page = await pdf.getPage(n);
           const base = page.getViewport({ scale: 1 });
           const view = page.getViewport({ scale: (width - 2) / base.width });

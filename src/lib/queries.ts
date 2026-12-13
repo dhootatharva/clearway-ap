@@ -58,23 +58,32 @@ export interface RunView {
 const INVOICE_COLUMNS = `i.id, i.source, i.sample_key, i.file_name, i.latest_run_id, i.vendor_name, i.invoice_number, i.invoice_date,
   i.po_id, i.total_cents, i.status, i.owner, i.rule_id, i.reason, i.resolution, i.processing_ms, i.created_at, r.cost_usd`;
 
+/**
+ * A run whose server was cut off never reports back. After six minutes with
+ * no result it is marked failed and its invoice goes to a person, so nothing
+ * sits at "processing" for ever.
+ */
+async function sweepStaleRuns(db: Awaited<ReturnType<typeof getDb>>): Promise<void> {
+  const stale = await db.query<{ invoice_id: string }>(
+    `UPDATE runs SET status = 'failed', error = 'timed out', finished_at = now()
+     WHERE status IN ('queued','running') AND created_at < now() - interval '6 minutes' RETURNING invoice_id`,
+  );
+  for (const { invoice_id } of stale) {
+    await db.query(
+      "UPDATE invoices SET status = 'hold', owner = 'clerk', rule_id = 'unreadable', reason = COALESCE(reason, 'Processing did not finish. Sent to a person.') WHERE id = $1 AND status = 'processing'",
+      [invoice_id],
+    );
+  }
+}
+
 export async function getRunView(runId: string): Promise<RunView | null> {
   const db = await getDb();
-  // A run that has shown no progress for four minutes is treated as failed.
-  await db.query(
-    `UPDATE runs SET status = 'failed', error = 'timed out', finished_at = now()
-     WHERE id = $1 AND status IN ('queued','running') AND created_at < now() - interval '4 minutes'`,
-    [runId],
-  );
+  await sweepStaleRuns(db);
   const runs = await db.query<RunView["run"] & { invoice_id: string }>("SELECT * FROM runs WHERE id = $1", [runId]);
   if (runs.length === 0) return null;
   const run = runs[0];
-  if (run.status === "failed") {
-    await db.query(
-      "UPDATE invoices SET status = 'hold', owner = 'clerk', rule_id = 'unreadable', reason = COALESCE(reason, 'Processing did not finish. Sent to a person.') WHERE id = $1 AND status = 'processing'",
-      [run.invoice_id],
-    );
-  }
+  // The stored error is for debugging on the server, not for visitors.
+  if (run.error) run.error = "failed";
   const [[invoice], events, audit] = await Promise.all([
     db.query<InvoiceRow>(`SELECT ${INVOICE_COLUMNS} FROM invoices i LEFT JOIN runs r ON r.id = i.latest_run_id WHERE i.id = $1`, [run.invoice_id]),
     db.query<RunEvent>("SELECT seq, stage, status, summary, detail, at FROM run_events WHERE run_id = $1 ORDER BY seq", [runId]),
@@ -93,6 +102,7 @@ export async function getSeedInvoice(id: string): Promise<{ invoice: InvoiceRow;
 
 export async function listInvoices(limit = 200): Promise<InvoiceRow[]> {
   const db = await getDb();
+  await sweepStaleRuns(db);
   return db.query<InvoiceRow>(`SELECT ${INVOICE_COLUMNS} FROM invoices i LEFT JOIN runs r ON r.id = i.latest_run_id ORDER BY i.created_at DESC LIMIT $1`, [limit]);
 }
 
