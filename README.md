@@ -4,6 +4,8 @@ Invoice processing for a fictional US freight company (Northline Freight). A PDF
 
 **The AI reads. The rules decide. A person handles what neither can be sure of.**
 
+Live: https://clearway-ap.vercel.app
+
 ## Run it
 
 ```
@@ -23,7 +25,7 @@ The reading step calls the Claude API. Sign in with `ant auth login`, or set `AN
 | `CLEARWAY_DAILY_LIMIT` | `300` | Most invoices processed in any 24 hours, to cap model spend on a public link |
 | `CLEARWAY_READER` | not set | `rehearsal` makes sample invoices use their stored correct reading, with no AI call. For testing the rest of the system only; it is labelled on screen |
 
-`npm run dev:rehearsal` starts the app in rehearsal mode. `npm test` runs the tests.
+`npm run dev:rehearsal` starts the app in rehearsal mode. `npm test` runs the tests (69, covering the rules, money handling, the text cross-check and the PDF highlight).
 
 ## Measuring accuracy
 
@@ -47,6 +49,15 @@ Six stages, each saved to the database as it happens and shown live in the brows
 6. **Deciding** (rules): approve, hold for a named owner, or reject.
 
 Rules live in `src/lib/rules.ts` and are plain code with tests. Limits are on the Policy page and are versioned.
+
+On the run screen, "Show source" marks where a value sits on the PDF (digital PDFs only; a scan has no text to locate). A held invoice can be corrected or released by its owner with a written reason, and every action is on the audit trail.
+
+## Known limits
+
+- No logins. The role is chosen from a menu, and anyone with the link can reset the demo data or change the policy.
+- An invoice that could not be read at all can only be approved or rejected by a person, not typed in.
+- Tax is checked for arithmetic and against a 16% ceiling, not against the rate for the place. Detention hours are taken as the vendor states them.
+- "Approved" means ready for a payment run. Nothing moves money.
 
 ## Test data
 
