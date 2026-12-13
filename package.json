@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "postinstall": "node -e \"require('fs').copyFileSync('node_modules/pdfjs-dist/build/pdf.worker.min.mjs','public/pdf.worker.min.mjs')\"",
     "start": "next start",
     "lint": "eslint",
     "dev:rehearsal": "cross-env CLEARWAY_READER=rehearsal next dev",
@@ -15,6 +16,7 @@
     "@anthropic-ai/sdk": "^1.18.0",
     "@electric-sql/pglite": "^0.6.3",
     "next": "16.5.1",
+    "pdfjs-dist": "^5.4.624",
     "pg": "^8.23.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",

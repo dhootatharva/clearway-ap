@@ -8,6 +8,7 @@ import { fmt, fmtIn } from "@/lib/money";
 import type { RunEvent, RunView as RunViewData } from "@/lib/queries";
 import type { Amounts, Decision, Extraction, Field, RuleResult, Stage } from "@/lib/types";
 import { StatusBadge } from "./StatusBadge";
+import { PdfPane, type SourceMark } from "./PdfPane";
 
 const STAGES: { id: Stage; label: string }[] = [
   { id: "received", label: "Received" },
@@ -520,6 +521,12 @@ export function RunView({ initial, role }: { initial: RunViewData; role: string 
         ["bank_account_last4", "Pay to account ending", extraction.bank_account_last4, extraction.bank_account_last4.value ?? ""],
       ]
     : [];
+  // The value whose source is open is also marked on the document itself.
+  const openRow = fieldRows.find((r) => r[0] === openField);
+  const mark: SourceMark =
+    openRow && openRow[2].value !== null && !openRow[2].corrected
+      ? { text: openRow[2].source_text ?? openRow[3], page: openRow[2].page ?? null }
+      : null;
   const optional = new Set(["po_number", "subtotal_cents", "tax_cents", "bank_account_last4"]);
 
   return (
@@ -529,7 +536,7 @@ export function RunView({ initial, role }: { initial: RunViewData; role: string 
           <h2 className="text-sm font-semibold">{inv.file_name ?? "Document"}</h2>
           <a href={`/api/runs/${runId}/file`} target="_blank" rel="noreferrer" className="text-xs font-medium text-brand hover:underline">Open in new tab</a>
         </div>
-        <iframe title="The invoice document" loading="eager" src={`/api/runs/${runId}/file#toolbar=0&navpanes=0&view=FitH`} className="h-[78vh] w-full rounded-lg border border-line bg-white" />
+        <PdfPane url={`/api/runs/${runId}/file`} mark={mark} />
       </div>
 
       <div className="space-y-5">
