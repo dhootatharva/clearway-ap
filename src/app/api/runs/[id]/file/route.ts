@@ -16,7 +16,6 @@ export async function GET(_request: Request, { params }: { params: Promise<{ id:
       "Cache-Control": "private, max-age=3600",
       // An upload is only ever shown as a PDF, never run as a web page.
       "X-Content-Type-Options": "nosniff",
-      "Content-Security-Policy": "sandbox",
     },
   });
 }
